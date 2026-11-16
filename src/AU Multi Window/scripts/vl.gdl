@@ -1,0 +1,31 @@
+! Common AU layouts. shortcut: no XX pairs (OXXO), two sliders on one track would clash; add a 3rd track to allow them.
+values "cfg" "XO", "OX", "OXO", "XOX", "O", "OO", "OOO", "A", "AA", "AAA", "AO", "OA", "OAO", "AOA"
+values "transomType" "None", "O", "A"
+
+values "A" range [0.3 * n, 6.0]
+values "B" range [0.4, 3.6]
+values "transomH" range [0.2, 1.2]
+values "snapW" range [0.05, 0.5]
+values "snapWAdd" range [-0.1, 0.1]
+values "courseH" range [0.05, 0.3]
+values "frameWidth" range [0.02, 0.15]
+values "frameDepth" range [0.05, 0.25]
+values "mullionWidth" range [0.02, 0.15]
+values "sashWidth" range [0.02, 0.12]
+values "sashDepth" range [0.015, 0.1]
+values "glassThk" range [0.003, 0.03]
+values "overlap" range [0, 0.15]
+
+lock "glazedArea", "ventArea"
+if not(hasTransom) then lock "transomH"
+if not(brickSnap) then lock "snapW", "snapWAdd", "courseH"
+
+! Width = whole half-brick steps + joint allowance; height = whole courses
+if brickSnap then
+	aSnap = max(1, int((A - snapWAdd) / snapW + 0.5)) * snapW + snapWAdd
+	bSnap = max(1, int(B / courseH + 0.5)) * courseH
+	if abs(aSnap - A) > 0.0001 then parameters A = aSnap
+	if abs(bSnap - B) > 0.0001 then parameters B = bSnap
+endif
+
+parameters glazedArea = gArea, ventArea = vArea

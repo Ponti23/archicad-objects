@@ -1,0 +1,86 @@
+! Outer frame: a ring around the clear opening
+material frameMat
+prism_ 10, fd,
+	-A/2, 0, 15,	A/2, 0, 15,		A/2, B, 15,		-A/2, B, 15,	-A/2, 0, -1,
+	xL, fw, 15,		xR, fw, 15,		xR, B-fw, 15,	xL, B-fw, 15,	xL, fw, -1
+
+if hasTransom then
+	add xL, fw + ih, 0
+	block iw, mw, fd
+	del 1
+endif
+
+! Main row
+py = fw
+ph = ih
+pwid = cw
+for i = 1 to n
+	ct = strsub(cfg, i, 1)
+	px = xL + (i - 1) * pitch
+	if isSlider then
+		if ct = "X" then
+			pz = zIn
+		else
+			pz = zOut
+		endif
+		gosub "sash"
+	else
+		if i < n then
+			material frameMat
+			add px + cw, fw, 0
+			block mw, ih, fd
+			del 1
+		endif
+		if ct = "A" then
+			pz = zMid
+			gosub "sash"
+			gosub "awningLines"
+		else
+			gosub "lite"
+		endif
+	endif
+next i
+
+! Transom row: one lite across the full width
+if hasTransom then
+	px = xL
+	py = fw + ih + mw
+	pwid = iw
+	ph = th
+	if transomType = "A" then
+		pz = zMid
+		gosub "sash"
+		gosub "awningLines"
+	else
+		gosub "lite"
+	endif
+endif
+
+end
+
+! Sash with glass. In: px, py (bottom left), pwid, ph (size), pz (depth)
+"sash":
+	add px, py, pz
+	material frameMat
+	prism_ 10, sd,
+		0, 0, 15,		pwid, 0, 15,		pwid, ph, 15,		0, ph, 15,		0, 0, -1,
+		sw, sw, 15,		pwid-sw, sw, 15,	pwid-sw, ph-sw, 15,	sw, ph-sw, 15,	sw, sw, -1
+	material glassMat
+	add sw, sw, (sd - gt) / 2
+	block pwid - 2*sw, ph - 2*sw, gt
+	del 2
+return
+
+! Fixed glass straight in the frame. In: px, py, pwid, ph
+"lite":
+	material glassMat
+	add px, py, (fd - gt) / 2
+	block pwid, ph, gt
+	del 1
+return
+
+! Opening lines on the outside face, meeting at the top hinge. In: px, py, pwid, ph
+"awningLines":
+	lin_ px, py, -0.001, px + pwid/2, py + ph, -0.001
+	lin_ px + pwid, py, -0.001, px + pwid/2, py + ph, -0.001
+return

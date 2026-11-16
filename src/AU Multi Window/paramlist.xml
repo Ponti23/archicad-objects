@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ParamSection>
+	<ParamSectHeader>
+		<AutoHotspots>false</AutoHotspots>
+		<HoleBits>
+			<WDBit_3DFrame/>
+			<WDBit_ThickIsParam/>
+		</HoleBits>
+		<StatBits>
+			<STBit_UIDefault/>
+			<STBit_FixSize/>
+		</StatBits>
+		<WDLeftFrame>0</WDLeftFrame>
+		<WDRightFrame>0</WDRightFrame>
+		<WDTopFrame>0</WDTopFrame>
+		<WDBotFrame>0</WDBotFrame>
+		<LayFlags>65535</LayFlags>
+		<WDMirrorThickness>0</WDMirrorThickness>
+		<WDWallInset>0</WDWallInset>
+	</ParamSectHeader>
+	<Parameters SectVersion="27" SectionFlags="0" SubIdent="0">
+		<Length Name="A">
+			<Description><![CDATA["Width"]]></Description>
+			<Fix/>
+			<Value>1.81</Value>
+		</Length>
+		<Length Name="B">
+			<Description><![CDATA["Height"]]></Description>
+			<Fix/>
+			<Value>1.204</Value>
+		</Length>
+		<String Name="cfg">
+			<Description><![CDATA["Panels seen from outside (X = slides, O = fixed, A = awning)"]]></Description>
+			<Fix/>
+			<Flags>
+				<ParFlg_BoldName/>
+			</Flags>
+			<Value><![CDATA["XO"]]></Value>
+		</String>
+		<String Name="transomType">
+			<Description><![CDATA["Transom (None, O = fixed, A = awning)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["None"]]></Value>
+		</String>
+		<Length Name="transomH">
+			<Description><![CDATA["Transom height"]]></Description>
+			<Fix/>
+			<Value>0.4</Value>
+		</Length>
+		<Boolean Name="brickSnap">
+			<Description><![CDATA["Snap size to brickwork"]]></Description>
+			<Fix/>
+			<Flags>
+				<ParFlg_BoldName/>
+			</Flags>
+			<Value>1</Value>
+		</Boolean>
+		<Length Name="snapW">
+			<Description><![CDATA["Width step (half brick + joint)"]]></Description>
+			<Fix/>
+			<Value>0.12</Value>
+		</Length>
+		<Length Name="snapWAdd">
+			<Description><![CDATA["Width added to the brick steps"]]></Description>
+			<Fix/>
+			<Value>0.01</Value>
+		</Length>
+		<Length Name="courseH">
+			<Description><![CDATA["Brick course height"]]></Description>
+			<Fix/>
+			<Value>0.086</Value>
+		</Length>
+		<Length Name="frameWidth">
+			<Description><![CDATA["Frame width"]]></Description>
+			<Fix/>
+			<Value>0.05</Value>
+		</Length>
+		<Length Name="frameDepth">
+			<Description><![CDATA["Frame depth"]]></Description>
+			<Fix/>
+			<Value>0.1</Value>
+		</Length>
+		<Length Name="mullionWidth">
+			<Description><![CDATA["Mullion and transom bar width"]]></Description>
+			<Fix/>
+			<Value>0.05</Value>
+		</Length>
+		<Length Name="sashWidth">
+			<Description><![CDATA["Sash width"]]></Description>
+			<Fix/>
+			<Value>0.045</Value>
+		</Length>
+		<Length Name="sashDepth">
+			<Description><![CDATA["Sash depth"]]></Description>
+			<Fix/>
+			<Value>0.035</Value>
+		</Length>
+		<Length Name="glassThk">
+			<Description><![CDATA["Glass thickness"]]></Description>
+			<Fix/>
+			<Value>0.006</Value>
+		</Length>
+		<Length Name="overlap">
+			<Description><![CDATA["Sliding panel overlap"]]></Description>
+			<Fix/>
+			<Value>0.045</Value>
+		</Length>
+		<RealNum Name="glazedArea">
+			<Description><![CDATA["Glass area m2 (NCC light)"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</RealNum>
+		<RealNum Name="ventArea">
+			<Description><![CDATA["Opening sash glass area m2 (NCC air)"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</RealNum>
+		<Material Name="frameMat">
+			<Description><![CDATA["Frame and sash surface"]]></Description>
+			<Fix/>
+			<Value>15</Value>
+		</Material>
+		<Material Name="glassMat">
+			<Description><![CDATA["Glass surface"]]></Description>
+			<Fix/>
+			<Value>24</Value>
+		</Material>
+		<PenColor Name="penContour">
+			<Description><![CDATA["Plan contour pen"]]></Description>
+			<Fix/>
+			<Value>1</Value>
+		</PenColor>
+	</Parameters>
+</ParamSection>

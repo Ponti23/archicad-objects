@@ -1,0 +1,28 @@
+! Simple settings page: only the options a user normally changes.
+ui_dialog "AU Multi Window"
+
+ui_style 0, 1
+ui_outfield "Panels", 10, 5, 200, 18
+ui_style 0, 0
+ui_outfield "Layout seen from outside", 10, 30, 230, 18
+ui_outfield "(X = slides, O = fixed, A = awning)", 10, 46, 230, 16
+ui_infield "cfg", 250, 30, 120, 20
+ui_outfield "Transom on top", 10, 75, 230, 18
+ui_infield "transomType", 250, 73, 120, 20
+ui_outfield "Transom height", 10, 103, 230, 18
+ui_infield "transomH", 250, 101, 120, 20
+
+ui_separator 10, 132, 434, 132
+
+ui_outfield "Snap size to brickwork", 10, 142, 230, 18
+ui_infield "brickSnap", 250, 140, 20, 20
+
+ui_separator 10, 170, 434, 170
+
+ui_style 0, 1
+ui_outfield "NCC areas (filled in for you)", 10, 180, 300, 18
+ui_style 0, 0
+ui_outfield "Glass area (light)", 10, 205, 230, 18
+ui_outfield str(glazedArea, 6, 2) + " m2", 250, 205, 120, 18
+ui_outfield "Opening area (air)", 10, 228, 230, 18
+ui_outfield str(ventArea, 6, 2) + " m2", 250, 228, 120, 18

@@ -1,0 +1,52 @@
+! Plan view. Plan y = -(3D z): the window runs from y = 0 into the wall at negative y.
+pen penContour
+
+hotspot2 -A/2, 0
+hotspot2  A/2, 0
+
+! Frame jambs
+rect2 -A/2, 0, xL, -fd
+rect2  xR, 0, A/2, -fd
+
+for i = 1 to n
+	ct = strsub(cfg, i, 1)
+	px = xL + (i - 1) * pitch
+	if isSlider then
+		if ct = "X" then
+			pz = zIn
+		else
+			pz = zOut
+		endif
+		rect2 px, -pz, px + cw, -(pz + sd)
+		line2 px + sw, -(pz + sd/2), px + cw - sw, -(pz + sd/2)
+		if ct = "X" then
+			sdir = -1		! slide over the fixed panel next to it
+			if i < n then
+				if strsub(cfg, i + 1, 1) = "O" then sdir = 1
+			endif
+			gosub "arrow"
+		endif
+	else
+		if i < n then rect2 px + cw, 0, px + cw + mw, -fd
+		if ct = "A" then
+			rect2 px, -zMid, px + cw, -(zMid + sd)
+			line2 px + sw, -fd/2, px + cw - sw, -fd/2
+		else
+			line2 px, -fd/2, px + cw, -fd/2
+		endif
+	endif
+next i
+
+end
+
+! Arrow under a sliding panel. In: px (panel left edge), sdir (+1 right, -1 left)
+"arrow":
+	cx = px + cw / 2
+	ya = -(fd + 0.03)
+	ah = 0.03
+	x0 = cx - sdir * cw / 4
+	x1 = cx + sdir * cw / 4
+	line2 x0, ya, x1, ya
+	line2 x1, ya, x1 - sdir * ah, ya + ah
+	line2 x1, ya, x1 - sdir * ah, ya - ah
+return

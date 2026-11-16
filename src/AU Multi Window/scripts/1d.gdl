@@ -1,0 +1,60 @@
+! Master script: layout shared by the 2D, 3D and parameter scripts.
+! Window axes: x along the wall (centred), y up from the sill, z into the wall (z = 0 outside face).
+! cfg holds one letter per panel: X = sliding sash, O = fixed, A = awning sash.
+
+fw = frameWidth
+fd = frameDepth
+mw = mullionWidth
+sw = sashWidth
+sd = min(sashDepth, (fd - 0.01) / 2)	! two sashes plus a 10 mm gap must fit in the frame depth
+gt = min(glassThk, sd)
+
+n = strlen(cfg)
+isSlider = strstr(cfg, "X") > 0		! sliders overlap on two tracks; other layouts sit between mullions
+
+iw = A - 2 * fw
+ihAll = B - 2 * fw
+hasTransom = transomType <> "None"
+th = 0
+ih = ihAll
+if hasTransom then
+	th = max(0.1, min(transomH, ihAll - mw - 0.2))	! keep at least 200 mm for the main row
+	ih = ihAll - th - mw
+endif
+
+xL = -A / 2 + fw
+xR =  A / 2 - fw
+if isSlider then
+	cw = (iw + (n - 1) * overlap) / n	! panel width
+	pitch = cw - overlap
+else
+	cw = (iw - (n - 1) * mw) / n
+	pitch = cw + mw
+endif
+
+zOut = fd / 2 - 0.005 - sd	! outer track: fixed sliding panels
+zIn  = fd / 2 + 0.005		! inner track: sliding panels
+zMid = (fd - sd) / 2		! awning sashes sit in the middle of the frame
+
+! Glass areas for NCC light and air checks (glass inside sash stiles; fixed lites glazed straight into the frame)
+gArea = 0
+vArea = 0
+for i = 1 to n
+	ct = strsub(cfg, i, 1)
+	if isSlider or ct = "A" then
+		ga = (cw - 2 * sw) * (ih - 2 * sw)
+	else
+		ga = cw * ih
+	endif
+	gArea = gArea + ga
+	if ct <> "O" then vArea = vArea + ga
+next i
+if hasTransom then
+	if transomType = "A" then
+		ga = (iw - 2 * sw) * (th - 2 * sw)
+		vArea = vArea + ga
+	else
+		ga = iw * th
+	endif
+	gArea = gArea + ga
+endif
