@@ -1,0 +1,10 @@
+values "slideConfig" "XO", "OX"
+
+values "A" range [0.6, 4.8]
+values "B" range [0.4, 3.0]
+values "frameWidth" range [0.02, 0.15]
+values "frameDepth" range [0.05, 0.25]
+values "sashWidth" range [0.02, 0.12]
+values "sashDepth" range [0.015, 0.1]
+values "glassThk" range [0.003, 0.03]
+values "overlap" range [0, 0.15]

@@ -1,0 +1,42 @@
+! Plan view. Plan y = -(3D z): the window runs from y = 0 into the wall at negative y.
+pen penContour
+
+hotspot2 -A/2, 0
+hotspot2  A/2, 0
+
+! Frame jambs
+rect2 -A/2, 0, xL, -fd
+rect2  xR, 0, A/2, -fd
+
+! Left panel
+px = xL
+pz = zLeft
+gosub "panel"
+
+! Right panel
+px = xR - pw
+pz = zRight
+gosub "panel"
+
+! Arrow showing which way the sliding panel opens
+if slideDir > 0 then
+	px = xL
+else
+	px = xR - pw
+endif
+cx = px + pw / 2
+ya = -(fd + 0.03)
+ah = 0.03
+x0 = cx - slideDir * pw / 4
+x1 = cx + slideDir * pw / 4
+line2 x0, ya, x1, ya
+line2 x1, ya, x1 - slideDir * ah, ya + ah
+line2 x1, ya, x1 - slideDir * ah, ya - ah
+
+end
+
+! One sash in plan with its glass line. In: px (left edge), pz (track depth)
+"panel":
+	rect2 px, -pz, px + pw, -(pz + sd)
+	line2 px + sw, -(pz + sd/2), px + pw - sw, -(pz + sd/2)
+return

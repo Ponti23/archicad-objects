@@ -1,0 +1,30 @@
+! Outer frame: a ring around the clear opening
+material frameMat
+prism_ 10, fd,
+	-A/2, 0, 15,	A/2, 0, 15,		A/2, B, 15,		-A/2, B, 15,	-A/2, 0, -1,
+	xL, fw, 15,		xR, fw, 15,		xR, B-fw, 15,	xL, B-fw, 15,	xL, fw, -1
+
+! Left panel
+px = xL
+pz = zLeft
+gosub "panel"
+
+! Right panel
+px = xR - pw
+pz = zRight
+gosub "panel"
+
+end
+
+! One sash with glass. In: px (left edge), pz (track depth)
+"panel":
+	add px, fw, pz
+	material frameMat
+	prism_ 10, sd,
+		0, 0, 15,		pw, 0, 15,			pw, ih, 15,			0, ih, 15,		0, 0, -1,
+		sw, sw, 15,		pw-sw, sw, 15,		pw-sw, ih-sw, 15,	sw, ih-sw, 15,	sw, sw, -1
+	material glassMat
+	add sw, sw, (sd - gt) / 2
+	block pw - 2*sw, ih - 2*sw, gt
+	del 2
+return

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ParamSection>
+	<ParamSectHeader>
+		<AutoHotspots>false</AutoHotspots>
+		<HoleBits>
+			<WDBit_3DFrame/>
+			<WDBit_ThickIsParam/>
+		</HoleBits>
+		<StatBits>
+			<STBit_UIDefault/>
+			<STBit_FixSize/>
+		</StatBits>
+		<WDLeftFrame>0</WDLeftFrame>
+		<WDRightFrame>0</WDRightFrame>
+		<WDTopFrame>0</WDTopFrame>
+		<WDBotFrame>0</WDBotFrame>
+		<LayFlags>65535</LayFlags>
+		<WDMirrorThickness>0</WDMirrorThickness>
+		<WDWallInset>0</WDWallInset>
+	</ParamSectHeader>
+	<Parameters SectVersion="27" SectionFlags="0" SubIdent="0">
+		<Length Name="A">
+			<Description><![CDATA["Width"]]></Description>
+			<Fix/>
+			<Value>1.8</Value>
+		</Length>
+		<Length Name="B">
+			<Description><![CDATA["Height"]]></Description>
+			<Fix/>
+			<Value>1.2</Value>
+		</Length>
+		<String Name="slideConfig">
+			<Description><![CDATA["Panel layout seen from outside (X = slides, O = fixed)"]]></Description>
+			<Fix/>
+			<Flags>
+				<ParFlg_BoldName/>
+			</Flags>
+			<Value><![CDATA["XO"]]></Value>
+		</String>
+		<Length Name="frameWidth">
+			<Description><![CDATA["Frame width"]]></Description>
+			<Fix/>
+			<Value>0.05</Value>
+		</Length>
+		<Length Name="frameDepth">
+			<Description><![CDATA["Frame depth"]]></Description>
+			<Fix/>
+			<Value>0.1</Value>
+		</Length>
+		<Length Name="sashWidth">
+			<Description><![CDATA["Sash width"]]></Description>
+			<Fix/>
+			<Value>0.045</Value>
+		</Length>
+		<Length Name="sashDepth">
+			<Description><![CDATA["Sash depth"]]></Description>
+			<Fix/>
+			<Value>0.035</Value>
+		</Length>
+		<Length Name="glassThk">
+			<Description><![CDATA["Glass thickness"]]></Description>
+			<Fix/>
+			<Value>0.006</Value>
+		</Length>
+		<Length Name="overlap">
+			<Description><![CDATA["Meeting stile overlap"]]></Description>
+			<Fix/>
+			<Value>0.045</Value>
+		</Length>
+		<Material Name="frameMat">
+			<Description><![CDATA["Frame and sash surface"]]></Description>
+			<Fix/>
+			<Value>15</Value>
+		</Material>
+		<Material Name="glassMat">
+			<Description><![CDATA["Glass surface"]]></Description>
+			<Fix/>
+			<Value>24</Value>
+		</Material>
+		<PenColor Name="penContour">
+			<Description><![CDATA["Plan contour pen"]]></Description>
+			<Fix/>
+			<Value>1</Value>
+		</PenColor>
+	</Parameters>
+</ParamSection>

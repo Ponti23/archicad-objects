@@ -1,0 +1,28 @@
+! Master script: sizes shared by the 2D and 3D scripts.
+! Window axes: x along the wall (centred), y up from the sill, z into the wall.
+
+fw = frameWidth
+fd = frameDepth
+sw = sashWidth
+sd = min(sashDepth, (fd - 0.01) / 2)	! two sashes plus a 10 mm gap must fit in the frame depth
+gt = min(glassThk, sd)
+
+iw = A - 2 * fw				! clear opening width
+ih = B - 2 * fw				! clear opening height
+pw = (iw + overlap) / 2		! panel width; the panels overlap at the meeting stile
+xL = -A / 2 + fw			! left edge of the clear opening
+xR =  A / 2 - fw			! right edge of the clear opening
+
+zOut = fd / 2 - 0.005 - sd	! outer track
+zIn  = fd / 2 + 0.005		! inner track
+
+! X = sliding panel on the inner track, O = fixed panel on the outer track
+if slideConfig = "XO" then
+	zLeft  = zIn
+	zRight = zOut
+	slideDir = 1			! left panel slides to the right
+else
+	zLeft  = zOut
+	zRight = zIn
+	slideDir = -1			! right panel slides to the left
+endif
