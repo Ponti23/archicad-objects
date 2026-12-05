@@ -27,8 +27,9 @@ ui_infield "sillType", 250, 202, 184, 20
 
 ui_page 2
 ui_button UI_PREV, "Window settings", 10, 5, 140, 20
-ui_outfield "Snap size to brickwork", 176, 7, 178, 18
-ui_infield "brickSnap", 366, 5, 20, 20
+ui_outfield "Snap to brickwork", 158, 7, 106, 18
+ui_infield "brickSnap", 266, 5, 20, 20
+ui_button UI_NEXT, "Room areas", 294, 5, 140, 20
 
 ui_outfield "Opening size", 10, 32, 150, 18
 ui_outfield "Width", 190, 32, 110, 18
@@ -64,10 +65,9 @@ if brickSnap then
 	ui_outfield "Enter the sill or head target in Preview and Positioning.", 10, 271, 420, 18
 endif
 
-ui_button UI_NEXT, "Room areas", 250, 295, 140, 20
-
 ui_page 3
 ui_button UI_PREV, "Opening sizes", 10, 5, 140, 20
+ui_button UI_NEXT, "Performance", 294, 5, 140, 20
 ui_outfield "Room ID", 10, 34, 230, 18
 ui_infield "roomId", 250, 32, 184, 20
 ui_outfield "Room floor area (m2)", 10, 58, 230, 18
@@ -85,3 +85,54 @@ ui_outfield str(requiredVentArea, 8, 3) + " m2", 250, 184, 120, 18
 ui_outfield "Single-window area check", 10, 208, 230, 18
 ui_outfield windowAreaCheck, 250, 208, 120, 18
 ui_outfield "Compare room subtotals in the Interactive Schedule.", 10, 232, 424, 18
+
+ui_page 4
+ui_button UI_PREV, "Room areas", 10, 5, 140, 20
+
+ui_style 0, 1
+ui_outfield "Performance", 158, 7, 276, 18
+ui_outfield "Product", 10, 32, 206, 18
+ui_outfield "Bushfire", 228, 32, 206, 18
+ui_outfield "AS 2047", 10, 164, 206, 18
+ui_outfield "NatHERS", 228, 164, 206, 18
+ui_style 0, 0
+
+ui_outfield "Supplier", 10, 53, 110, 18
+ui_infield "supplier", 122, 51, 94, 20
+ui_outfield "Series", 10, 75, 110, 18
+ui_infield "supplierSeries", 122, 73, 94, 20
+ui_outfield "Product code", 10, 97, 110, 18
+ui_infield "productCode", 122, 95, 94, 20
+
+ui_outfield "Required BAL", 228, 53, 110, 18
+ui_infield "balRequired", 340, 51, 94, 20
+ui_outfield "Product BAL", 228, 75, 110, 18
+ui_infield "balProduct", 340, 73, 94, 20
+ui_outfield "Evidence / detail", 228, 97, 110, 18
+ui_infield "balEvidence", 340, 95, 94, 20
+ui_outfield "Screen / mesh", 228, 119, 110, 18
+ui_infield "screenMesh", 340, 117, 94, 20
+ui_outfield "BAL rating check", 228, 141, 110, 18
+ui_outfield balCheck, 340, 141, 94, 18
+
+ui_outfield "Wind class", 10, 185, 110, 18
+ui_infield "windClass", 122, 183, 94, 20
+ui_outfield "Serviceability (Pa)", 10, 207, 110, 18
+ui_infield "serviceabilityPa", 122, 205, 94, 20
+ui_outfield "Ultimate (Pa)", 10, 229, 110, 18
+ui_infield "ultimatePa", 122, 227, 94, 20
+ui_outfield "Water entry (Pa)", 10, 251, 110, 18
+ui_infield "waterPenetrationPa", 122, 249, 94, 20
+ui_outfield "Evidence ref.", 10, 273, 110, 18
+ui_infield "as2047Evidence", 122, 271, 94, 20
+
+ui_outfield "U-value (W/m²K)", 228, 185, 110, 18
+ui_infield "nathersUValue", 340, 183, 94, 20
+ui_outfield "SHGC", 228, 207, 110, 18
+ui_infield "nathersSHGC", 340, 205, 94, 20
+ui_outfield "Opening (%)", 228, 229, 110, 18
+ui_infield "nathersOpeningPct", 340, 227, 94, 20
+ui_outfield "Product / default code", 228, 251, 110, 18
+ui_infield "nathersCode", 340, 249, 94, 20
+ui_outfield "Assessor target notes", 228, 273, 110, 18
+ui_infield "nathersAssessorNotes", 340, 271, 94, 20

@@ -251,5 +251,95 @@
 			</Flags>
 			<Value>1</Value>
 		</Integer>
+		<String Name="supplier">
+			<Description><![CDATA["Supplier"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="supplierSeries">
+			<Description><![CDATA["Supplier series"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="productCode">
+			<Description><![CDATA["Product code"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="windClass">
+			<Description><![CDATA["AS 2047 wind class"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="serviceabilityPa">
+			<Description><![CDATA["AS 2047 serviceability (Pa)"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="ultimatePa">
+			<Description><![CDATA["AS 2047 ultimate (Pa)"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="waterPenetrationPa">
+			<Description><![CDATA["AS 2047 water penetration (Pa)"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="as2047Evidence">
+			<Description><![CDATA["AS 2047 evidence reference"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="balRequired">
+			<Description><![CDATA["Required BAL"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="balProduct">
+			<Description><![CDATA["Product BAL"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="balEvidence">
+			<Description><![CDATA["BAL evidence / detail reference"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="screenMesh">
+			<Description><![CDATA["Bushfire screen / mesh"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="balCheck">
+			<Description><![CDATA["BAL rating check"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="nathersUValue">
+			<Description><![CDATA["NatHERS whole-window U-value (W/m²K)"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="nathersSHGC">
+			<Description><![CDATA["NatHERS SHGC"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="nathersOpeningPct">
+			<Description><![CDATA["NatHERS opening (%)"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="nathersCode">
+			<Description><![CDATA["NatHERS product / default code"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="nathersAssessorNotes">
+			<Description><![CDATA["NatHERS assessor target notes"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
 	</Parameters>
 </ParamSection>

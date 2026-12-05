@@ -1,5 +1,6 @@
 """Check schedule defaults and interpret the derived strings with AC20 after building."""
 
+from itertools import product
 from pathlib import Path
 import subprocess
 import sys
@@ -56,6 +57,13 @@ ROOM_CASES = (
     ("A", 10, "1.000", "0.500", "CHECK"),  # ventilation passes, light falls short
     ("O", 10, "1.000", "0.500", "CHECK"),  # fixed glass contributes no ventilation
 )
+BAL_RATINGS = ("", "Low", "12.5", "19", "29", "40", "FZ")
+PERFORMANCE_FIELDS = (
+    "supplier", "supplierSeries", "productCode",
+    "windClass", "serviceabilityPa", "ultimatePa", "waterPenetrationPa", "as2047Evidence",
+    "balRequired", "balProduct", "balEvidence", "screenMesh", "balCheck",
+    "nathersUValue", "nathersSHGC", "nathersOpeningPct", "nathersCode", "nathersAssessorNotes",
+)
 
 
 def run_ac20(*args, capture_output=False):
@@ -93,6 +101,10 @@ def main():
             value = params[name].getElementsByTagName("Value")[0]
             assert value.firstChild.data == (f'"{expected}"' if isinstance(expected, str) else str(expected)), name
         print("OK   AC20 GSM schedule defaults", flush=True)
+        for name in PERFORMANCE_FIELDS:
+            assert params[name].tagName == "String", name
+            assert params[name].getElementsByTagName("Value")[0].firstChild.data == '""', name
+        print(f"OK   {len(PERFORMANCE_FIELDS)} blank AC20 performance schedule defaults", flush=True)
         assert float(params["ac_wido_sill"].getElementsByTagName("Value")[0].firstChild.data) == 0.05
         assert params["sillType"].getElementsByTagName("Value")[0].firstChild.data == '"Sloped brick"'
         print("OK   AC20 GSM reveal and sill defaults", flush=True)
@@ -155,6 +167,16 @@ def main():
                 "A": str(len(layout) + 0.1), "B": "1.1",
                 "frameGapX": "0", "frameGapY": "0", "overlap": "0", "sashWidth": "0.05",
             }, f'"Room|{i}|", str(_requiredLight, 5, 3), "|", str(_requiredVent, 5, 3), "|", _areaCheck')
+        expected_bal_rows = set()
+        for (required_rank, required), (product_rank, supplied) in product(enumerate(BAL_RATINGS), repeat=2):
+            write_probe(f"bal-{required_rank}-{product_rank}", {
+                "balRequired": f'"{required}"', "balProduct": f'"{supplied}"',
+                "balCheck": '"CHECK"',  # The missing-input cases must clear a previous result.
+            }, '"BAL|", balRequired, "|", balProduct, "|", _balCheck')
+            status = ""
+            if required and supplied:
+                status = "OK" if product_rank >= required_rank else "CHECK"
+            expected_bal_rows.add(f">BAL|{required}|{supplied}|{status}")
         result = run_ac20("raw", "convertlibrary", "-l", "UTF8", "-interpret", "-reportlevel", "2",
                           probes, work / "gsm", capture_output=True)
         rows = {line.strip() for line in result.stdout.splitlines() if ">Schedule|" in line}
@@ -186,6 +208,9 @@ def main():
                          for i, (_, _, light, vent, status) in enumerate(ROOM_CASES)}
         assert rows == expected_rows, (rows - expected_rows, expected_rows - rows)
         print(f"OK   {len(ROOM_CASES)} room requirement and single-window PASS/CHECK cases in AC20 GDL")
+        rows = {line.strip() for line in result.stdout.splitlines() if ">BAL|" in line}
+        assert rows == expected_bal_rows, (rows - expected_bal_rows, expected_bal_rows - rows)
+        print(f"OK   {len(expected_bal_rows)} required/product BAL combinations in AC20 GDL")
 
 
 if __name__ == "__main__":

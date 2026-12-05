@@ -1,6 +1,33 @@
 values "cfg" "XO", "OX", "OXO", "XOX", "OXXO", "O", "OO", "OOO", "A", "AA", "AAA", "AO", "OA", "OAO", "AOA"
 values "transomType" "None", "O", "A"
 values "sillType" "None", "Sloped brick", "Timber"
+values "windClass" "", "N1", "N2", "N3", "N4", "N5", "N6", "C1", "C2", "C3", "C4"
+
+dim _balRatings[7]
+_balRatings[1] = ""
+_balRatings[2] = "Low"
+_balRatings[3] = "12.5"
+_balRatings[4] = "19"
+_balRatings[5] = "29"
+_balRatings[6] = "40"
+_balRatings[7] = "FZ"
+values "balRequired", _balRatings
+values "balProduct", _balRatings
+
+_requiredRank = 0
+_productRank = 0
+for i = 2 to vardim1(_balRatings)
+	if balRequired = _balRatings[i] then _requiredRank = i
+	if balProduct = _balRatings[i] then _productRank = i
+next i
+
+_balCheck = ""
+if _requiredRank > 0 and _productRank > 0 then
+	_balCheck = "CHECK"
+	if _productRank >= _requiredRank then _balCheck = "OK"
+endif
+parameters balCheck = _balCheck
+lock "balCheck"
 
 values "A" range [_minWidth, _maxWidth]
 values "B" range [_minHeight, _maxHeight]
