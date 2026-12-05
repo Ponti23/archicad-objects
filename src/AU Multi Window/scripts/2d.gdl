@@ -5,8 +5,8 @@ hotspot2 -A/2, 0
 hotspot2  A/2, 0
 
 ! Frame jambs
-rect2 -A/2, 0, xL, -fd
-rect2  xR, 0, A/2, -fd
+rect2 -_frameW/2, 0, xL, -fd
+rect2  xR, 0, _frameW/2, -fd
 
 for i = 1 to n
 	ct = strsub(cfg, i, 1)

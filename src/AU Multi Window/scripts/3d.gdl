@@ -1,8 +1,10 @@
+! A and B make the native wall opening; centre the frame inside the fitting gaps.
+addy studInsetY + frameGapY
 ! Outer frame: a ring around the clear opening
 material frameMat
 prism_ 10, fd,
-	-A/2, 0, 15,	A/2, 0, 15,		A/2, B, 15,		-A/2, B, 15,	-A/2, 0, -1,
-	xL, fw, 15,		xR, fw, 15,		xR, B-fw, 15,	xL, B-fw, 15,	xL, fw, -1
+	-_frameW/2, 0, 15,	_frameW/2, 0, 15,	_frameW/2, _frameH, 15,	-_frameW/2, _frameH, 15,	-_frameW/2, 0, -1,
+	xL, fw, 15,		xR, fw, 15,		xR, _frameH-fw, 15,	xL, _frameH-fw, 15,	xL, fw, -1
 
 if hasTransom then
 	add xL, fw + ih, 0
@@ -56,6 +58,7 @@ if hasTransom then
 	endif
 endif
 
+del 1
 end
 
 ! Sash with glass. In: px, py (bottom left), pwid, ph (size), pz (depth)

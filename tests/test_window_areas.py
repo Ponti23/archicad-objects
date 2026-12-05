@@ -42,6 +42,8 @@ if __name__ == "__main__":
         width, height, frame, stile, overlap = map(float, (values[p] for p in (
             "A", "B", "frameWidth", "sashWidth", "overlap",
         )))
+        width -= 2 * (float(values["studInsetX"]) + float(values["frameGapX"]))
+        height -= 2 * (float(values["studInsetY"]) + float(values["frameGapY"]))
         panel_width = (width - 2 * frame + (len(layout) - 1) * overlap) / len(layout)
         check((float(values["glazedArea"]), float(values["ventArea"])),
               areas(layout, panel_width, height - 2 * frame, stile, overlap))

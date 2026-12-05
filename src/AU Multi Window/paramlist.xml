@@ -20,14 +20,14 @@
 	</ParamSectHeader>
 	<Parameters SectVersion="27" SectionFlags="0" SubIdent="0">
 		<Length Name="A">
-			<Description><![CDATA["Width"]]></Description>
+			<Description><![CDATA["Masonry opening width"]]></Description>
 			<Fix/>
 			<Value>1.81</Value>
 		</Length>
 		<Length Name="B">
-			<Description><![CDATA["Height"]]></Description>
+			<Description><![CDATA["Masonry opening height"]]></Description>
 			<Fix/>
-			<Value>1.204</Value>
+			<Value>1.2</Value>
 		</Length>
 		<String Name="cfg">
 			<Description><![CDATA["Panels seen from outside (X = slides, O = fixed, A = awning)"]]></Description>
@@ -66,7 +66,7 @@
 			<Value>0.01</Value>
 		</Length>
 		<Length Name="courseH">
-			<Description><![CDATA["Brick course height"]]></Description>
+			<Description><![CDATA["Brick course height (86 mm gauges to 600 mm / 7)"]]></Description>
 			<Fix/>
 			<Value>0.086</Value>
 		</Length>
@@ -108,12 +108,12 @@
 		<RealNum Name="glazedArea">
 			<Description><![CDATA["NCC light total (m2) - net visible glass"]]></Description>
 			<Fix/>
-			<Value>1.59705</Value>
+			<Value>1.53945</Value>
 		</RealNum>
 		<RealNum Name="ventArea">
 			<Description><![CDATA["NCC ventilation total (m2) - openable sash"]]></Description>
 			<Fix/>
-			<Value>0.96876</Value>
+			<Value>0.9369</Value>
 		</RealNum>
 		<Material Name="frameMat">
 			<Description><![CDATA["Frame and sash surface"]]></Description>
@@ -143,7 +143,7 @@
 		<String Name="frameSizeMM">
 			<Description><![CDATA["Frame width x height (mm)"]]></Description>
 			<Fix/>
-			<Value><![CDATA["1810 x 1204"]]></Value>
+			<Value><![CDATA["1790 x 1180"]]></Value>
 		</String>
 		<String Name="glassSpec">
 			<Description><![CDATA["Glass specification"]]></Description>
@@ -155,5 +155,63 @@
 			<Fix/>
 			<Value><![CDATA[""]]></Value>
 		</String>
+		<Length Name="studInsetX">
+			<Description><![CDATA["Stud inset at each jamb"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Length>
+		<Length Name="studInsetY">
+			<Description><![CDATA["Stud inset at sill and head (each)"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Length>
+		<Length Name="frameGapX">
+			<Description><![CDATA["Frame fitting gap at each jamb"]]></Description>
+			<Fix/>
+			<Value>0.01</Value>
+		</Length>
+		<Length Name="frameGapY">
+			<Description><![CDATA["Frame fitting gap at sill and head (each)"]]></Description>
+			<Fix/>
+			<Value>0.01</Value>
+		</Length>
+		<String Name="masonrySizeMM">
+			<Description><![CDATA["Masonry opening width x height (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["1810 x 1200"]]></Value>
+		</String>
+		<String Name="studSizeMM">
+			<Description><![CDATA["Stud opening width x height (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["1810 x 1200"]]></Value>
+		</String>
+		<Integer Name="brickCourseCount">
+			<Description><![CDATA["Masonry height in whole courses (0 = custom height)"]]></Description>
+			<Fix/>
+			<Value>14</Value>
+		</Integer>
+		<String Name="brickSetout">
+			<Description><![CDATA["Brick setout (mm / courses)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["1810 / 14C"]]></Value>
+		</String>
+		<Length Name="courseDatum">
+			<Description><![CDATA["Brick course datum above native anchor reference"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Length>
+		<Integer Name="sillCourse">
+			<Description><![CDATA["Masonry sill course above datum"]]></Description>
+			<Fix/>
+			<Value>7</Value>
+		</Integer>
+		<Integer Name="gs_ui_current_page">
+			<Description><![CDATA["Current settings page"]]></Description>
+			<Fix/>
+			<Flags>
+				<ParFlg_Hidden/>
+			</Flags>
+			<Value>1</Value>
+		</Integer>
 	</Parameters>
 </ParamSection>

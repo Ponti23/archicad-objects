@@ -12,8 +12,38 @@ gt = min(glassThk, sd)
 n = strlen(cfg)
 isSlider = strstr(cfg, "X") > 0		! sliders overlap on two tracks; other layouts sit between mullions
 
-iw = A - 2 * fw
-ihAll = B - 2 * fw
+_minWidth = 0.3 * n
+_maxWidth = 6.0
+_minHeight = 0.4
+_maxHeight = 3.6
+_eps = 0.000001
+
+! The existing nominal 86 mm setting gauges to exactly 600 mm over seven courses.
+_courseGauge = courseH
+if abs(courseH - 0.086) < _eps then _courseGauge = 0.6 / 7
+
+_masonryW = A
+_masonryH = B
+_nearestCourse = int(B / _courseGauge + 0.5 + _eps)
+! Resolve native size edits before calculating the frame and schedule in the same pass.
+if brickSnap and GLOB_SCRIPT_TYPE = 5 then
+	_minStep = -int(-(_minWidth - snapWAdd) / snapW + _eps)
+	_maxStep = int((_maxWidth - snapWAdd) / snapW + _eps)
+	_widthStep = int((A - snapWAdd) / snapW + 0.5 + _eps)
+	_masonryW = min(_maxStep, max(_minStep, _widthStep)) * snapW + snapWAdd
+	_minCourse = -int(-_minHeight / _courseGauge + _eps)
+	_maxCourse = int(_maxHeight / _courseGauge + _eps)
+	_nearestCourse = min(_maxCourse, max(_minCourse, _nearestCourse))
+	_masonryH = _nearestCourse * _courseGauge
+endif
+
+_studW = _masonryW - 2 * studInsetX
+_studH = _masonryH - 2 * studInsetY
+_frameW = _studW - 2 * frameGapX
+_frameH = _studH - 2 * frameGapY
+
+iw = _frameW - 2 * fw
+ihAll = _frameH - 2 * fw
 hasTransom = transomType <> "None"
 th = 0
 ih = ihAll
@@ -22,8 +52,8 @@ if hasTransom then
 	ih = ihAll - th - mw
 endif
 
-xL = -A / 2 + fw
-xR =  A / 2 - fw
+xL = -_frameW / 2 + fw
+xR =  _frameW / 2 - fw
 if isSlider then
 	cw = (iw + (n - 1) * overlap) / n	! panel width
 	pitch = cw - overlap

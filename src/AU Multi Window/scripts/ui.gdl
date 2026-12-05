@@ -1,5 +1,6 @@
-! Simple settings page: only the options a user normally changes.
 ui_dialog "AU Multi Window"
+ui_current_page gs_ui_current_page
+ui_page 1
 
 ui_style 0, 1
 ui_outfield "Panels", 10, 5, 200, 18
@@ -12,8 +13,7 @@ ui_infield "transomType", 250, 73, 120, 20
 ui_outfield "Transom height", 10, 103, 230, 18
 ui_infield "transomH", 250, 101, 120, 20
 
-ui_outfield "Snap size to brickwork", 10, 130, 230, 18
-ui_infield "brickSnap", 250, 128, 20, 20
+ui_button UI_NEXT, "Opening sizes", 250, 128, 140, 20
 
 ui_outfield "Glass specification", 10, 154, 230, 18
 ui_infield "glassSpec", 250, 152, 184, 20
@@ -29,3 +29,42 @@ ui_outfield "Frame and sash surface", 10, 250, 230, 18
 ui_infield "frameMat", 250, 248, 184, 20
 ui_outfield "Glass surface", 10, 274, 230, 18
 ui_infield "glassMat", 250, 272, 184, 20
+
+ui_page 2
+ui_button UI_PREV, "Window settings", 10, 5, 140, 20
+ui_outfield "Snap size to brickwork", 176, 7, 178, 18
+ui_infield "brickSnap", 366, 5, 20, 20
+
+ui_outfield "Opening size", 10, 32, 150, 18
+ui_outfield "Width", 190, 32, 110, 18
+ui_outfield "Height", 310, 32, 110, 18
+ui_outfield "Masonry opening", 10, 54, 170, 18
+ui_infield "A", 190, 52, 110, 20
+ui_infield "B", 310, 52, 110, 20
+ui_outfield "Stud opening (mm)", 10, 78, 170, 18
+ui_outfield studSizeMM, 190, 78, 234, 18
+ui_outfield "Window frame (mm)", 10, 100, 170, 18
+ui_outfield frameSizeMM, 190, 100, 234, 18
+ui_outfield "Brick setout", 10, 122, 170, 18
+ui_outfield brickSetout, 190, 122, 234, 18
+
+ui_outfield "Clearance per edge", 10, 149, 170, 18
+ui_outfield "Jamb", 190, 149, 110, 18
+ui_outfield "Sill / head", 310, 149, 110, 18
+ui_outfield "Masonry to stud", 10, 173, 170, 18
+ui_infield "studInsetX", 190, 171, 110, 20
+ui_infield "studInsetY", 310, 171, 110, 20
+ui_outfield "Stud to frame", 10, 197, 170, 18
+ui_infield "frameGapX", 190, 195, 110, 20
+ui_infield "frameGapY", 310, 195, 110, 20
+
+if brickSnap then
+	_sillTarget = courseDatum + sillCourse * _courseGauge
+	ui_outfield "Course datum", 10, 223, 95, 18
+	ui_infield "courseDatum", 109, 221, 77, 20
+	ui_outfield "Sill course", 214, 223, 84, 18
+	ui_infield "sillCourse", 310, 221, 77, 20
+	ui_outfield "Sill / head above anchor reference (mm)", 10, 249, 270, 18
+	ui_outfield str(_sillTarget * 1000, 8, 1) + " / " + str((_sillTarget + B) * 1000, 8, 1), 285, 249, 148, 18
+	ui_outfield "Enter the sill or head target in Preview and Positioning.", 10, 271, 420, 18
+endif
