@@ -36,25 +36,31 @@ zOut = fd / 2 - 0.005 - sd	! outer track: fixed sliding panels
 zIn  = fd / 2 + 0.005		! inner track: sliding panels
 zMid = (fd - sd) / 2		! awning sashes sit in the middle of the frame
 
-! Glass areas for NCC light and air checks (glass inside sash stiles; fixed lites glazed straight into the frame)
+! NCC light uses visible glass. NCC ventilation uses the outer size of each openable sash.
+glassH = max(0, ih - 2 * sw)
 gArea = 0
 vArea = 0
 for i = 1 to n
 	ct = strsub(cfg, i, 1)
 	if isSlider or ct = "A" then
-		ga = (cw - 2 * sw) * (ih - 2 * sw)
+		ga = max(0, cw - 2 * sw) * glassH
 	else
-		ga = cw * ih
+		ga = max(0, cw) * max(0, ih)
 	endif
 	gArea = gArea + ga
-	if ct <> "O" then vArea = vArea + ga
+	if ct = "X" or ct = "A" then vArea = vArea + max(0, cw) * max(0, ih)
 next i
+if isSlider then
+	! At each meeting stile, deduct blocked glass on both panes and count shared clear glass once.
+	seamDeduction = 2 * max(0, overlap - sw) - max(0, overlap - 2 * sw)
+	gArea = max(0, gArea - (n - 1) * seamDeduction * glassH)
+endif
 if hasTransom then
 	if transomType = "A" then
-		ga = (iw - 2 * sw) * (th - 2 * sw)
-		vArea = vArea + ga
+		ga = max(0, iw - 2 * sw) * max(0, th - 2 * sw)
+		vArea = vArea + max(0, iw) * max(0, th)
 	else
-		ga = iw * th
+		ga = max(0, iw) * max(0, th)
 	endif
 	gArea = gArea + ga
 endif

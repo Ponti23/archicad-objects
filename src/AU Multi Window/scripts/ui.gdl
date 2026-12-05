@@ -22,9 +22,9 @@ ui_separator 10, 170, 434, 170
 ui_style 0, 1
 ui_outfield "NCC areas (filled in for you)", 10, 180, 300, 18
 ui_style 0, 0
-ui_outfield "Glass area (light)", 10, 205, 230, 18
+ui_outfield "Net visible glass area (light)", 10, 205, 230, 18
 ui_outfield str(glazedArea, 6, 2) + " m2", 250, 205, 120, 18
-ui_outfield "Opening area (air)", 10, 228, 230, 18
+ui_outfield "Openable sash area (ventilation)", 10, 228, 230, 18
 ui_outfield str(ventArea, 6, 2) + " m2", 250, 228, 120, 18
 
 ui_separator 10, 256, 434, 256

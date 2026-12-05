@@ -106,14 +106,14 @@
 			<Value>0.045</Value>
 		</Length>
 		<RealNum Name="glazedArea">
-			<Description><![CDATA["Glass area m2 (NCC light)"]]></Description>
+			<Description><![CDATA["NCC light total (m2) - net visible glass"]]></Description>
 			<Fix/>
-			<Value>0</Value>
+			<Value>1.59705</Value>
 		</RealNum>
 		<RealNum Name="ventArea">
-			<Description><![CDATA["Opening sash glass area m2 (NCC air)"]]></Description>
+			<Description><![CDATA["NCC ventilation total (m2) - openable sash"]]></Description>
 			<Fix/>
-			<Value>0</Value>
+			<Value>0.96876</Value>
 		</RealNum>
 		<Material Name="frameMat">
 			<Description><![CDATA["Frame and sash surface"]]></Description>
