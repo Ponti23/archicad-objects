@@ -30,7 +30,7 @@
 			<Value>1.2</Value>
 		</Length>
 		<String Name="cfg">
-			<Description><![CDATA["Panels seen from outside (X = slides, O = fixed, A = awning)"]]></Description>
+			<Description><![CDATA["Panels seen from outside (X slide, O fixed, A awning, C casement, D double-hung, L louvre)"]]></Description>
 			<Fix/>
 			<Flags>
 				<ParFlg_BoldName/>
@@ -38,7 +38,7 @@
 			<Value><![CDATA["XO"]]></Value>
 		</String>
 		<String Name="transomType">
-			<Description><![CDATA["Transom (None, O = fixed, A = awning)"]]></Description>
+			<Description><![CDATA["Transom on top (panel codes O, A, C, D, L)"]]></Description>
 			<Fix/>
 			<Value><![CDATA["None"]]></Value>
 		</String>
@@ -47,6 +47,10 @@
 			<Fix/>
 			<Value>0.4</Value>
 		</Length>
+		<String Name="casementHinge">
+			<Description><![CDATA["Casement hinge (exterior view)"]]></Description>
+			<Value><![CDATA["Left"]]></Value>
+		</String>
 		<Length Name="ac_wido_sill">
 			<Description><![CDATA["Reveal depth (frame setback)"]]></Description>
 			<Fix/>

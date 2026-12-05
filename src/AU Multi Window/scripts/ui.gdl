@@ -6,15 +6,15 @@ ui_style 0, 1
 ui_outfield "Panels", 10, 5, 200, 18
 ui_style 0, 0
 ui_outfield "Layout seen from outside", 10, 30, 230, 18
-ui_outfield "(X = slides, O = fixed, A = awning)", 10, 46, 230, 16
+ui_outfield "X = slides, O = fixed, A = awning", 10, 46, 230, 16
 ui_infield "cfg", 250, 30, 120, 20
-ui_outfield "Wider sliders: OXO (FSF), XOX (SFS), OXXO (FSSF)", 10, 62, 424, 18
+ui_outfield "C = casement, D = double-hung, L = louvre", 10, 62, 424, 18
 ui_outfield "Transom on top", 10, 90, 230, 18
 ui_infield "transomType", 250, 88, 120, 20
 ui_outfield "Transom height", 10, 114, 230, 18
 ui_infield "transomH", 250, 112, 120, 20
 
-ui_button UI_NEXT, "Opening sizes", 250, 224, 140, 20
+ui_button UI_NEXT, "Opening sizes", 250, 250, 140, 20
 
 ui_outfield "Glass specification", 10, 138, 230, 18
 ui_infield "glassSpec", 250, 136, 184, 20
@@ -24,6 +24,10 @@ ui_outfield "Glass surface", 10, 182, 230, 18
 ui_infield "glassMat", 250, 180, 184, 20
 ui_outfield "Exterior sill type", 10, 204, 230, 18
 ui_infield "sillType", 250, 202, 184, 20
+if hasCasement then
+	ui_outfield "Casement hinge (exterior view)", 10, 226, 230, 18
+	ui_infield "casementHinge", 250, 224, 120, 20
+endif
 
 ui_page 2
 ui_button UI_PREV, "Window settings", 10, 5, 140, 20
@@ -76,7 +80,7 @@ ui_outfield "Enter the floor area on one window per room. Leave the rest at 0.",
 
 ui_outfield "NCC light (net visible glass)", 10, 112, 230, 18
 ui_outfield str(glazedArea, 8, 3) + " m2", 250, 112, 120, 18
-ui_outfield "NCC ventilation (openable sash)", 10, 136, 230, 18
+ui_outfield "NCC ventilation area", 10, 136, 230, 18
 ui_outfield str(ventArea, 8, 3) + " m2", 250, 136, 120, 18
 ui_outfield "Required light (10%)", 10, 160, 230, 18
 ui_outfield str(requiredLightArea, 8, 3) + " m2", 250, 160, 120, 18

@@ -1,6 +1,6 @@
 ! Master script: layout shared by the 2D, 3D and parameter scripts.
 ! Window axes: x along the wall (centred), y up from the sill, z into the wall from the frame face.
-! cfg holds one letter per panel: X = sliding sash, O = fixed, A = awning sash.
+! cfg holds one letter per panel: X = sliding, O = fixed, A = awning, C = casement, D = double-hung, L = louvre.
 
 fw = frameWidth
 fd = frameDepth
@@ -11,6 +11,14 @@ gt = min(glassThk, sd)
 
 n = strlen(cfg)
 isSlider = strstr(cfg, "X") > 0		! sliders overlap on two tracks; other layouts sit between mullions
+hasTransom = transomType <> "None"
+newMainRow = strstr(cfg, "C") + strstr(cfg, "D") + strstr(cfg, "L") > 0
+hasCasement = strstr(cfg, "C") > 0 or transomType = "C"
+casementDir = 1
+if casementHinge = "Right" then casementDir = -1
+galleryJamb = 0.025
+nominalBladePitch = 0.1
+bladeJoint = 0.001
 
 _minWidth = 0.3 * n
 _maxWidth = 6.0
@@ -42,9 +50,16 @@ _studH = _masonryH - 2 * studInsetY
 _frameW = _studW - 2 * frameGapX
 _frameH = _studH - 2 * frameGapY
 
+! Keep a clear cell for new layouts even with the largest profiles and fitting gaps.
+if newMainRow or (hasTransom and transomType <> "O" and transomType <> "A") then
+	_minClearH = 0.02
+	if hasTransom then _minClearH = 0.14
+	fw = min(fw, (_frameW - 0.02 * n) / 2, (_frameH - _minClearH) / 2)
+	if not(isSlider) and n > 1 then mw = min(mw, (_frameW - 2 * fw - 0.02 * n) / (n - 1))
+	if hasTransom then mw = min(mw, _frameH - 2 * fw - 0.12)
+endif
 iw = _frameW - 2 * fw
 ihAll = _frameH - 2 * fw
-hasTransom = transomType <> "None"
 th = 0
 ih = ihAll
 if hasTransom then
@@ -91,31 +106,46 @@ sillProjection = 0
 if sillType = "Sloped brick" then sillProjection = 0.03
 if sillType = "Timber" then sillProjection = 0.02
 
-! NCC light uses visible glass. NCC ventilation uses the outer size of each openable sash.
+! Light uses visible glass. Ventilation uses sash size except for louvres.
 glassH = max(0, ih - 2 * sw)
 gArea = 0
 vArea = 0
-for i = 1 to n
-	ct = strsub(cfg, i, 1)
-	if isSlider or ct = "A" then
-		ga = max(0, cw - 2 * sw) * glassH
+dim hungSashH[], bladeCount[], galleryWidth[]
+for i = 1 to n + hasTransom
+	if i <= n then
+		ct = strsub(cfg, i, 1)
+		cellW = cw
+		cellH = ih
 	else
-		ga = max(0, cw) * max(0, ih)
+		ct = transomType
+		cellW = iw
+		cellH = th
+	endif
+	ga = max(0, cellW) * max(0, cellH)
+	va = 0
+	if ct = "A" or ct = "C" or ct = "X" then va = ga
+	if (i <= n and isSlider) or ct = "A" or ct = "C" then
+		ga = max(0, cellW - 2 * sw) * max(0, cellH - 2 * sw)
+	endif
+	if ct = "D" then
+		! Equal sashes overlap at the meeting rail. Only one sash contributes ventilation.
+		hungSashH[i] = (cellH + min(sw, cellH / 4)) / 2
+		ga = 2 * max(0, cellW - 2 * sw) * max(0, hungSashH[i] - 2 * sw)
+		va = max(0, cellW) * hungSashH[i]
+	endif
+	if ct = "L" then
+		galleryWidth[i] = min(galleryJamb, cellW / 4)
+		bladeCount[i] = max(1, int(cellH / nominalBladePitch + 0.5 + _eps))
+		clearW = cellW - 2 * galleryWidth[i]
+		ga = clearW * max(0, cellH - bladeCount[i] * bladeJoint)
+		! Fully open blades are edge-on. Deduct their thickness and both galleries.
+		va = clearW * max(0, cellH - bladeCount[i] * gt)
 	endif
 	gArea = gArea + ga
-	if ct = "X" or ct = "A" then vArea = vArea + max(0, cw) * max(0, ih)
+	vArea = vArea + va
+	if isSlider and i = n then
+		! At each meeting stile, deduct blocked glass on both panes and count shared clear glass once.
+		seamDeduction = 2 * max(0, panelOverlap - sw) - max(0, panelOverlap - 2 * sw)
+		gArea = max(0, gArea - overlapCount * seamDeduction * glassH)
+	endif
 next i
-if isSlider then
-	! At each meeting stile, deduct blocked glass on both panes and count shared clear glass once.
-	seamDeduction = 2 * max(0, panelOverlap - sw) - max(0, panelOverlap - 2 * sw)
-	gArea = max(0, gArea - overlapCount * seamDeduction * glassH)
-endif
-if hasTransom then
-	if transomType = "A" then
-		ga = max(0, iw - 2 * sw) * max(0, th - 2 * sw)
-		vArea = vArea + max(0, iw) * max(0, th)
-	else
-		ga = max(0, iw) * max(0, th)
-	endif
-	gArea = gArea + ga
-endif

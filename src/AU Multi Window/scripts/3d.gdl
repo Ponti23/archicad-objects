@@ -26,6 +26,8 @@ endif
 py = fw
 ph = ih
 pwid = cw
+reverseRow = newMainRow and not(WIDO_REVEAL_SIDE)
+if reverseRow then mulx -1
 for i = 1 to n
 	ct = strsub(cfg, i, 1)
 	px = panelLeft[i]
@@ -40,32 +42,76 @@ for i = 1 to n
 			block mw, ih, fd
 			del 1
 		endif
-		if ct = "A" then
-			gosub "sash"
-			if showOperation then gosub "awningLines"
-		else
-			gosub "lite"
-		endif
+		gosub "drawPanel"
 	endif
 next i
+if reverseRow then del 1
 
-! Transom row: one lite across the full width
+! Transom row: one panel across the full width
 if hasTransom then
+	i = n + 1
+	ct = transomType
 	px = xL
 	py = fw + ih + mw
 	pwid = iw
 	ph = th
-	if transomType = "A" then
-		pz = zMid
-		gosub "sash"
-		if showOperation then gosub "awningLines"
-	else
-		gosub "lite"
-	endif
+	pz = zMid
+	reverseHighlight = ct = "C" and not(WIDO_REVEAL_SIDE)
+	if reverseHighlight then mulx -1
+	gosub "drawPanel"
+	if reverseHighlight then del 1
 endif
 
 del 1
 end
+
+"drawPanel":
+	if ct = "O" then gosub "lite"
+	if ct = "A" or ct = "C" then
+		gosub "sash"
+		if showOperation and ct = "A" then gosub "awningLines"
+		if showOperation and ct = "C" then gosub "casementLines"
+	endif
+	if ct = "D" then gosub "doubleHung"
+	if ct = "L" then gosub "louvre"
+return
+
+"doubleHung":
+	fullH = ph
+	sillY = py
+	ph = hungSashH[i]
+	pz = zIn
+	gosub "sash"
+	arrowDir = 1
+	if showOperation then gosub "hungArrow"
+
+	py = sillY + fullH - ph
+	pz = zOut
+	gosub "sash"
+	arrowDir = -1
+	if showOperation then gosub "hungArrow"
+	py = sillY
+	ph = fullH
+return
+
+"louvre":
+	jamb = galleryWidth[i]
+	clearW = pwid - 2 * jamb
+	material frameMat
+	add px, py, zMid
+	block jamb, ph, sd
+	addx pwid - jamb
+	block jamb, ph, sd
+	del 2
+
+	material glassMat
+	bladePitch = ph / bladeCount[i]
+	for blade = 0 to bladeCount[i] - 1
+		add px + jamb, py + blade * bladePitch + bladeJoint / 2, (fd - gt) / 2
+		block clearW, bladePitch - bladeJoint, gt
+		del 1
+	next blade
+return
 
 ! Sash with glass. In: px, py (bottom left), pwid, ph (size), pz (depth)
 "sash":
@@ -118,6 +164,34 @@ return
 	lin_ x0, yArrow, opZ, x1, yArrow, opZ
 	lin_ x1, yArrow, opZ, x1 - sdir * ah, yArrow + ah/2, opZ
 	lin_ x1, yArrow, opZ, x1 - sdir * ah, yArrow - ah/2, opZ
+return
+
+"casementLines":
+	if pwid <= 2 * sw or ph <= 2 * sw then return
+	inset = min(sw, pwid/8, ph/8)
+	hingeX = px + inset + (pwid - 2 * inset) * (1 - casementDir) / 2
+	dx = casementDir * (pwid - 2 * inset)
+	dy = ph/2 - inset
+	midY = py + ph/2
+	dashes = max(3, int(sqr(dx^2 + dy^2) / (0.004 * max(1, GLOB_SCALE)) + 0.5))
+	for dash = 0 to dashes - 1
+		t0 = dash / (dashes - 0.6)
+		t1 = (dash + 0.4) / (dashes - 0.6)
+		lin_ hingeX + dx*t0, midY + dy*t0, opZ, hingeX + dx*t1, midY + dy*t1, opZ
+		lin_ hingeX + dx*t0, midY - dy*t0, opZ, hingeX + dx*t1, midY - dy*t1, opZ
+	next dash
+return
+
+"hungArrow":
+	if pwid <= 2 * sw or ph <= 2 * sw then return
+	glassHeight = ph - 2 * sw
+	ah = min((pwid - 2 * sw)/8, glassHeight/6, 0.0008 * max(1, GLOB_SCALE))
+	xArrow = px + pwid/2
+	y0 = py + ph/2 - arrowDir * glassHeight/4
+	y1 = py + ph/2 + arrowDir * glassHeight/4
+	lin_ xArrow, y0, opZ, xArrow, y1, opZ
+	lin_ xArrow, y1, opZ, xArrow - ah/2, y1 - arrowDir * ah, opZ
+	lin_ xArrow, y1, opZ, xArrow + ah/2, y1 - arrowDir * ah, opZ
 return
 
 "exteriorSill":

@@ -1,5 +1,7 @@
-values "cfg" "XO", "OX", "OXO", "XOX", "OXXO", "O", "OO", "OOO", "A", "AA", "AAA", "AO", "OA", "OAO", "AOA"
-values "transomType" "None", "O", "A"
+values "cfg" "XO", "OX", "OXO", "XOX", "OXXO", "O", "OO", "OOO", "A", "AA", "AAA", "AO", "OA", "OAO", "AOA",
+	"C", "CO", "OC", "OCO", "CC", "D", "DO", "OD", "ODO", "DD", "L", "LO", "OL", "OLO", "LL", "CDL"
+values "transomType" "None", "O", "A", "C", "D", "L"
+values "casementHinge" "Left", "Right"
 values "sillType" "None", "Sloped brick", "Timber"
 values "windClass" "", "N1", "N2", "N3", "N4", "N5", "N6", "C1", "C2", "C3", "C4"
 
@@ -52,6 +54,7 @@ lock "glazedArea", "ventArea", "layoutDescription", "operationCode", "frameSizeM
 lock "masonrySizeMM", "studSizeMM", "brickCourseCount", "brickSetout"
 lock "requiredLightArea", "requiredVentArea", "windowAreaCheck"
 if not(hasTransom) then lock "transomH"
+if not(hasCasement) then lock "casementHinge"
 if not(brickSnap) then lock "snapW", "snapWAdd", "courseH", "courseDatum", "sillCourse"
 if brickSnap then parameters A = _masonryW, B = _masonryH
 
@@ -62,6 +65,7 @@ for i = 1 to n
 	_panelCode = strsub(cfg, i, 1)
 	if _panelCode = "X" then _panelCode = "S"
 	if _panelCode = "O" then _panelCode = "F"
+	if _panelCode = "D" then _panelCode = "DH"
 	_compactCode = _compactCode + _panelCode
 	if i > 1 then _operation = _operation + "-"
 	_operation = _operation + _panelCode
@@ -71,19 +75,44 @@ _description = "Fixed"
 if isSlider then
 	_description = "Sliding " + _compactCode
 else
-	if strstr(cfg, "A") > 0 then
-		_description = "Awning"
-		if strstr(cfg, "O") > 0 then _description = _description + " + fixed"
+	_description = ""
+	if strstr(cfg, "A") > 0 then _description = "Awning"
+	if strstr(cfg, "C") > 0 then
+		if _description <> "" then _description = _description + " + "
+		_description = _description + "Casement"
+	endif
+	if strstr(cfg, "D") > 0 then
+		if _description <> "" then _description = _description + " + "
+		_description = _description + "Double-hung"
+	endif
+	if strstr(cfg, "L") > 0 then
+		if _description <> "" then _description = _description + " + "
+		_description = _description + "Louvre"
+	endif
+	if strstr(cfg, "O") > 0 then
+		if _description = "" then
+			_description = "Fixed"
+		else
+			_description = _description + " + fixed"
+		endif
 	endif
 endif
 
-if transomType = "O" then
-	_description = _description + " + fixed highlight"
-	_operation = _operation + " / F"
-endif
-if transomType = "A" then
-	_description = _description + " + awning highlight"
-	_operation = _operation + " / A"
+if hasTransom then
+	_highlightCode = transomType
+	if transomType = "O" then
+		_highlightName = "fixed"
+		_highlightCode = "F"
+	endif
+	if transomType = "A" then _highlightName = "awning"
+	if transomType = "C" then _highlightName = "casement"
+	if transomType = "D" then
+		_highlightName = "double-hung"
+		_highlightCode = "DH"
+	endif
+	if transomType = "L" then _highlightName = "louvre"
+	_description = _description + " + " + _highlightName + " highlight"
+	_operation = _operation + " / " + _highlightCode
 endif
 
 _masonrySize = str(_masonryW * 1000, 1, 0) + " x " + str(_masonryH * 1000, 1, 0)

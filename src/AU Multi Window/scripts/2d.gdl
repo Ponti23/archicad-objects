@@ -31,18 +31,33 @@ else
 	line2 xR, 0, xR, -fd
 endif
 
+! The exterior looks along +Z in the normal placement, with local +X at its left.
+reverseRow = newMainRow and not(WIDO_REVEAL_SIDE)
+if reverseRow then mul2 -1, 1
 for i = 1 to n
 	ct = strsub(cfg, i, 1)
 	px = panelLeft[i]
 	pz = panelDepth[i]
 
-	if detailPlan and (isSlider or ct = "A") then
-		stile = min(sw, cw / 2)
-		rect2 px, -pz, px + stile, -(pz + sd)
-		rect2 px + cw - stile, -pz, px + cw, -(pz + sd)
-		if cw > 2 * stile then line2 px + stile, -(pz + sd/2), px + cw - stile, -(pz + sd/2)
+	if detailPlan and (isSlider or ct = "A" or ct = "C") then
+		gosub "planSash"
+		if ct = "C" then gosub "casementSwing"
 	else
-		line2 px, -(pz + sd/2), px + cw, -(pz + sd/2)
+		if detailPlan and ct = "D" then
+			pz = zOut
+			gosub "planSash"
+			pz = zIn
+			gosub "planSash"
+		else
+			if detailPlan and ct = "L" then
+				jamb = galleryWidth[i]
+				rect2 px, -zMid, px + jamb, -(zMid + sd)
+				rect2 px + cw - jamb, -zMid, px + cw, -(zMid + sd)
+				line2 px + jamb, -fd/2, px + cw - jamb, -fd/2
+			else
+				line2 px, -(pz + sd/2), px + cw, -(pz + sd/2)
+			endif
+		endif
 	endif
 
 	if not(isSlider) and i < n then
@@ -54,9 +69,29 @@ for i = 1 to n
 	endif
 	if detailPlan and slideDir[i] <> 0 then gosub "arrow"
 next i
+if reverseRow then del 1
 
 if WIDO_REVEAL_SIDE then del 1
 end
+
+"planSash":
+	stile = min(sw, cw / 2)
+	rect2 px, -pz, px + stile, -(pz + sd)
+	rect2 px + cw - stile, -pz, px + cw, -(pz + sd)
+	if cw > 2 * stile then line2 px + stile, -(pz + sd/2), px + cw - stile, -(pz + sd/2)
+return
+
+"casementSwing":
+	if cw <= 2 * sw or ih <= 2 * sw then return
+	hingeX = px + cw * (1 - casementDir) / 2
+	outward = 1
+	if WIDO_REVEAL_SIDE then outward = -1
+	add2 hingeX, -(pz + sd/2)
+	mul2 casementDir, outward
+	arc2 0, 0, cw, 0, 45
+	line2 0, 0, cw * cos(45), cw * sin(45)
+	del 2
+return
 
 "arrow":
 	sdir = slideDir[i]

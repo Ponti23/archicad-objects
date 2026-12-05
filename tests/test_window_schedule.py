@@ -20,6 +20,29 @@ CASES = (
     ("OXXO", "O", "Sliding FSSF + fixed highlight", "F-S-S-F / F", 3010, 1500),
     ("AO", "None", "Awning + fixed", "A-F", 1200, 1100),
     ("O", "A", "Fixed + awning highlight", "F / A", 850, 900),
+    ("C", "None", "Casement", "C", 800, 1100),
+    ("CO", "None", "Casement + fixed", "C-F", 1300, 1100),
+    ("OC", "None", "Casement + fixed", "F-C", 1300, 1100),
+    ("D", "None", "Double-hung", "DH", 800, 1100),
+    ("DD", "None", "Double-hung", "DH-DH", 1600, 1100),
+    ("L", "None", "Louvre", "L", 800, 1100),
+    ("CDL", "None", "Casement + Double-hung + Louvre", "C-DH-L", 2300, 1100),
+    ("O", "C", "Fixed + casement highlight", "F / C", 800, 1100),
+    ("O", "D", "Fixed + double-hung highlight", "F / DH", 800, 1100),
+    ("O", "L", "Fixed + louvre highlight", "F / L", 800, 1100),
+)
+PANEL_AREA_CASES = (
+    # 700 mm panel width, 50 mm sash profiles and 1 m between head and sill at B = 1.1.
+    # With a highlight, the fixed main row is 550 mm high and the highlight 400 mm high.
+    ("C", "None", 0.8, 1.1, 0.006, "Left", "0.54000", "0.70000", 0, 1),
+    ("C", "None", 0.8, 1.1, 0.006, "Right", "0.54000", "0.70000", 0, -1),
+    ("D", "None", 0.8, 1.1, 0.006, "Left", "0.51000", "0.36750", 0, 1),
+    ("L", "None", 0.8, 1.1, 0.006, "Left", "0.64350", "0.61100", 10, 1),
+    ("L", "None", 0.8, 1.15, 0.01, "Left", "0.67535", "0.61100", 11, 1),
+    ("CDL", "None", 2.3, 1.1, 0.006, "Left", "1.69350", "1.67850", 10, 1),
+    ("O", "C", 0.8, 1.1, 0.006, "Right", "0.56500", "0.28000", 0, -1),
+    ("O", "D", 0.8, 1.1, 0.006, "Left", "0.53500", "0.15750", 0, 1),
+    ("O", "L", 0.8, 1.1, 0.006, "Left", "0.64240", "0.24440", 4, 1),
 )
 BRICK_CASES = (
     # Width/height entered, snap, stud and frame gaps per edge, expected openings and setout.
@@ -56,6 +79,8 @@ ROOM_CASES = (
     ("A", 8.1, "0.810", "0.405", "PASS"),  # exactly enough light
     ("A", 10, "1.000", "0.500", "CHECK"),  # ventilation passes, light falls short
     ("O", 10, "1.000", "0.500", "CHECK"),  # fixed glass contributes no ventilation
+    ("D", 7, "0.700", "0.350", "PASS"),
+    ("D", 8, "0.800", "0.400", "CHECK"),
 )
 BAL_RATINGS = ("", "Low", "12.5", "19", "29", "40", "FZ")
 PERFORMANCE_FIELDS = (
@@ -96,6 +121,7 @@ def main():
             "studSizeMM": "1810 x 1200",
             "brickSetout": "1810 / 14C",
             "brickCourseCount": 14,
+            "casementHinge": "Left",
         }
         for name, expected in defaults.items():
             value = params[name].getElementsByTagName("Value")[0]
@@ -132,6 +158,14 @@ def main():
                 "cfg": f'"{layout}"', "transomType": f'"{highlight}"', "brickSnap": "0",
                 "A": str(width_mm / 1000), "B": str(height_mm / 1000), "frameGapX": "0", "frameGapY": "0",
             }, '"Schedule|", cfg, "|", transomType, "|", _description, "|", _operation, "|", _frameSize')
+        for index, (layout, highlight, width, height, glass, hinge, _, _, blades, _) in enumerate(PANEL_AREA_CASES):
+            blade_result = 'str(bladeCount[n + hasTransom], 1, 0)' if blades else '"0"'
+            write_probe(f"panel-area-{index}", {
+                "cfg": f'"{layout}"', "transomType": f'"{highlight}"', "brickSnap": "0",
+                "A": str(width), "B": str(height), "frameGapX": "0", "frameGapY": "0",
+                "sashWidth": "0.05", "glassThk": str(glass), "casementHinge": f'"{hinge}"',
+            }, f'"PanelArea|{index}|", str(gArea, 7, 5), "|", str(vArea, 7, 5), "|", '
+               f'{blade_result}, "|", str(casementDir, 1, 0)')
         for index, (width, height, snap, stud_x, stud_y, gap_x, gap_y, *_) in enumerate(BRICK_CASES):
             inputs = {"brickSnap": str(snap)}
             for key, mm in zip(("A", "B", "studInsetX", "studInsetY", "frameGapX", "frameGapY"),
@@ -186,6 +220,11 @@ def main():
         }
         assert rows == expected_rows, (rows, expected_rows)
         print(f"OK   {len(CASES)} layout, operation and frame size cases in AC20 GDL")
+        rows = {line.strip() for line in result.stdout.splitlines() if ">PanelArea|" in line}
+        expected_rows = {f">PanelArea|{index}|{light}|{vent}|{blades}|{direction}"
+                         for index, (*_, light, vent, blades, direction) in enumerate(PANEL_AREA_CASES)}
+        assert rows == expected_rows, (rows - expected_rows, expected_rows - rows)
+        print(f"OK   {len(PANEL_AREA_CASES)} sash and highlight area, blade count and hinge cases in AC20 GDL")
         rows = {line.strip() for line in result.stdout.splitlines() if ">Brick|" in line}
         expected_rows = {
             f">Brick|{index}|{masonry}|{stud}|{frame}|{courses}|{setout}"
