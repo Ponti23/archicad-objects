@@ -16,3 +16,107 @@ final GSMs to `build-ac20/`. Converter paths are defined in `ac20.py`.
 `extract` exports readable XML with embedded GDL scripts. `check` verifies that
 the Archicad 20 converter can read, rebuild, and reread the GSM. Place the
 windows in an Archicad 20 project to verify their behavior and geometry.
+
+## Room light and ventilation totals in Archicad 20
+
+In **AU Multi Window** settings, click **Opening sizes** → **Room areas**.
+Give every window serving the room the same **Room ID**, unique within the
+project (for example, `G-LIVING`). Enter the room floor area in m² on one
+window only, such as the lowest-numbered window mark. Leave the others at
+`0` so the required areas are counted once. If you delete the window carrying
+the area, transfer the entry to another window in the room.
+
+The window with a floor area reports required light at 10% and required
+ventilation at 5%. Its **Single-window area check** shows `PASS` when that
+window alone meets both targets and `CHECK` when either falls short.
+At zero floor area, both requirements are zero and the check is blank.
+
+1. Open **Document → Schedules and Lists → Schedules → Scheme Settings**.
+   Click **New**, choose **Construction Elements**, and name it
+   **Room window areas**.
+2. Under **Criteria**, set **Element Type** to **Window** and add
+   **Library Part Name** is **AU Multi Window**.
+3. Under **Fields**, add **Element ID**. Use the arrow beside **Add Fields →
+   Library Part Parameters**, choose **Folder View**, then select
+   **AU Multi Window**. Add the fields below. Drag **Room ID** to the top of
+   the field list.
+4. Choose ascending sort and the flag on **Room ID**. Select **Σ** (sum) on
+   each numeric area field indicated below. Click **OK**, then double-click
+   **Room window areas** under **Navigator → Project Map → Schedules**.
+   Turn off **Merge Uniform Items** so each window keeps its own row.
+5. Compare the light and ventilation subtotals to their matching required
+   subtotals in each room group. For a 20 m² room, the targets are 2.00 m²
+   light and 1.00 m² ventilation. Check that the room ID is filled on every
+   row and exactly one row in each group has a positive floor area.
+
+| Library part field | Setting |
+| --- | --- |
+| Room ID (`roomId`) | Ascending + flag |
+| Room floor area (m2, enter once per room) (`roomFloorArea`) | Σ |
+| NCC light total (m2) - net visible glass (`glazedArea`) | Σ |
+| NCC ventilation total (m2) - openable sash (`ventArea`) | Σ |
+| Required light area (m2) (`requiredLightArea`) | Σ |
+| Required ventilation area (m2) (`requiredVentArea`) | Σ |
+| Window layout description (`layoutDescription`), Operation code (exterior view) (`operationCode`) | Optional |
+| Single-window area check (`windowAreaCheck`) | Optional, applies to its own row |
+
+The flag gives room subtotals and Σ also gives a grand total. Compare the
+room subtotals manually. AC20's Interactive Schedule cannot put a formula
+comparing two subtotals into the room row. Room IDs are entered by hand.
+The results cover the scheduled windows and the direct-window light and
+natural ventilation area checks. [Graphisoft AC20 scheme settings](https://help.graphisoft.com/AC/20/INT/AC20Help/Appendix_Settings/Appendix_Settings-100.htm)
+
+## Wider sliders
+
+Choose **Layout seen from outside** in **AU Multi Window** settings. All
+three layouts are available in Australian product ranges. [Wintec Fraser 48 configuration chart](https://wintecsystems.com.au/wp-content/uploads/2021/05/Wintec-Systems-Sliding-Window-Fabrication-Reference-Fraser48-Full-Book.pdf#page=12)
+
+| Layout | Schedule description and operation | Opening direction in exterior elevation |
+| --- | --- | --- |
+| `OXO` | Sliding FSF · F-S-F | Centre sash slides towards one fixed panel, according to placement handing |
+| `XOX` | Sliding SFS · S-F-S | End sashes slide towards the fixed centre |
+| `OXXO` | Sliding FSSF · F-S-S-F | Centre sashes meet when closed and slide outwards |
+
+Panels are equal width on a generic two-track frame, with sliding sashes on
+the inner track. The overlap is limited on narrow three-panel frames to keep
+the two end panels from overlapping on their common track. Actual supplier
+panel proportions can vary. The ventilation field uses the sum of openable
+sash areas. Clear opening at full travel depends on the track and hardware.
+Use **Floor Plan and Section → Floor Plan Display → Symbolic** at 1:100 or
+larger to see the plan arrows. [Graphisoft AC20 window display settings](https://help.graphisoft.com/AC/20/INT/AC20Help/Appendix_Tools/Appendix_Tools-30.htm)
+
+### AC20 owner check (9 minutes)
+
+Start in a sample project with an exterior wall at least 7 m long and an
+exterior elevation facing it. Keep the library part's stock fitting gaps,
+brick snap, and **Transom on top** set to **None**.
+
+1. **1 minute.** Click **File → Libraries and Objects → Library Manager →
+   Add → Add Linked Library**. Choose `build-ac20`, then click **OK**. If
+   that folder is already linked, click **Reload & Apply** and close the
+   manager.
+2. **2 minutes.** On the floor plan, double-click the **Window** tool and
+   select **AU Multi Window**. In its custom settings, set **Layout seen from
+   outside** to `OXO`. Click **Opening sizes** and set **Masonry opening** to
+   2410 × 1200 mm. Click **Room areas**, enter `G-LIVING` and `20`, then
+   click **OK**. Click the wall near one end and click to confirm the preview
+   with the reveal side facing the exterior.
+3. **1 minute.** Double-click the **Window** tool again, return to the first
+   custom settings page via **Opening sizes → Window settings**, and select
+   `OXXO`. Set **Opening sizes** to 3010 × 1200 mm and **Room areas** to
+   `G-LIVING` and `0`. Click **OK** and place it farther along the same wall.
+4. **3 minutes.** Follow the schedule setup above and include **Operation
+   code** and **Single-window area check**. Verify `F-S-F` and `F-S-S-F`, and
+   the first window's `CHECK`. The `G-LIVING` subtotal is about
+   **4.683 m² light / 2.466 m² vent** against **2.000 / 1.000 m²** required.
+   In plan, set the scale to **1:50**. Then double-click the exterior
+   elevation under **Navigator → Project Map → Elevations**. Verify the FSF
+   centre arrow points towards a fixed panel and the FSSF arrows point
+   outwards, with the two centre sashes meeting on the same track in plan.
+5. **2 minutes.** On the floor plan, select the `OXO` window and press
+   **Ctrl+T**. On the first custom settings page, switch the layout to
+   `XOX`. Click **Opening sizes**, change the masonry width to 2530 mm, then
+   click **OK**. Check the inward arrows in plan and elevation. Reopen
+   **Room window areas** and verify `S-F-S`, `PASS`, and subtotals of about
+   **4.802 m² light / 3.409 m² vent**, against the same **2.000 / 1.000 m²**.
+   [Graphisoft AC20 Library Manager](https://help.graphisoft.com/AC/20/INT/AC20Help/01_Configuration/01_Configuration-66.htm)

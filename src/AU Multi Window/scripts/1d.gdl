@@ -55,10 +55,12 @@ endif
 xL = -_frameW / 2 + fw
 xR =  _frameW / 2 - fw
 if isSlider then
+	panelOverlap = overlap
+	if n = 3 then panelOverlap = min(overlap, iw / 4)	! keep the two end panels apart on their shared track
 	overlapCount = n - 1
 	if cfg = "OXXO" then overlapCount = 2	! centre sashes meet on the same track
-	cw = (iw + overlapCount * overlap) / n
-	pitch = cw - overlap
+	cw = (iw + overlapCount * panelOverlap) / n
+	pitch = cw - panelOverlap
 else
 	cw = (iw - (n - 1) * mw) / n
 	pitch = cw + mw
@@ -68,12 +70,15 @@ zOut = fd / 2 - 0.005 - sd	! outer track: fixed sliding panels
 zIn  = fd / 2 + 0.005		! inner track: sliding panels
 zMid = (fd - sd) / 2		! awning sashes sit in the middle of the frame
 
-dim panelLeft[], slideDir[]
+dim panelLeft[], panelDepth[], slideDir[]
 for i = 1 to n
 	panelLeft[i] = xL + (i - 1) * pitch
-	if cfg = "OXXO" and i > 2 then panelLeft[i] = panelLeft[i] + overlap
+	if cfg = "OXXO" and i > 2 then panelLeft[i] = panelLeft[i] + panelOverlap
+	panelDepth[i] = zMid
+	if isSlider then panelDepth[i] = zOut
 	slideDir[i] = 0
 	if strsub(cfg, i, 1) = "X" then
+		panelDepth[i] = zIn
 		slideDir[i] = -1
 		if i < n then
 			if strsub(cfg, i + 1, 1) = "O" then slideDir[i] = 1
@@ -102,7 +107,7 @@ for i = 1 to n
 next i
 if isSlider then
 	! At each meeting stile, deduct blocked glass on both panes and count shared clear glass once.
-	seamDeduction = 2 * max(0, overlap - sw) - max(0, overlap - 2 * sw)
+	seamDeduction = 2 * max(0, panelOverlap - sw) - max(0, panelOverlap - 2 * sw)
 	gArea = max(0, gArea - overlapCount * seamDeduction * glassH)
 endif
 if hasTransom then

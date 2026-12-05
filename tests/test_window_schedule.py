@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 CASES = (
     ("XO", "None", "Sliding SF", "S-F", 1810, 1204),
     ("OX", "None", "Sliding FS", "F-S", 1450, 1200),
+    ("OXO", "None", "Sliding FSF", "F-S-F", 2410, 1200),
+    ("XOX", "None", "Sliding SFS", "S-F-S", 2410, 1200),
+    ("OXXO", "None", "Sliding FSSF", "F-S-S-F", 3010, 1200),
     ("OXO", "O", "Sliding FSF + fixed highlight", "F-S-F / F", 2410, 1500),
     ("OXXO", "O", "Sliding FSSF + fixed highlight", "F-S-S-F / F", 3010, 1500),
     ("AO", "None", "Awning + fixed", "A-F", 1200, 1100),
@@ -37,6 +40,22 @@ DRAWING_CASES = (
     ("OXXO", "0,-1,1,0"),
     ("AO", "0,0"),
 )
+WIDE_CASES = (
+    # Opening width, adjacent panel gaps, track depths, light and vent at 120 mm overlap.
+    ("OXO", 2.26, "-120,-120", "10,55,10", "1.7199", "0.8000"),
+    ("XOX", 2.26, "-120,-120", "55,10,55", "1.7199", "1.6000"),
+    ("OXXO", 3.06, "-120,0,-120", "10,55,55,10", "2.3660", "1.6000"),
+)
+ROOM_CASES = (
+    # One-metre-square clear panels, no overlap. FSF with 50 mm stiles has 2.43 m2 light and 1 m2 vent.
+    ("OXO", 0, "0.000", "0.000", ""),
+    ("OXO", 18.5, "1.850", "0.925", "PASS"),
+    ("OXO", 20, "2.000", "1.000", "PASS"),  # exactly enough ventilation
+    ("OXO", 21, "2.100", "1.050", "CHECK"),  # light passes, ventilation falls short
+    ("A", 8.1, "0.810", "0.405", "PASS"),  # exactly enough light
+    ("A", 10, "1.000", "0.500", "CHECK"),  # ventilation passes, light falls short
+    ("O", 10, "1.000", "0.500", "CHECK"),  # fixed glass contributes no ventilation
+)
 
 
 def run_ac20(*args, capture_output=False):
@@ -61,6 +80,10 @@ def main():
             "frameSizeMM": "1790 x 1180",
             "glassSpec": "6.38 lam clear",
             "roomId": "",
+            "roomFloorArea": 0,
+            "requiredLightArea": 0,
+            "requiredVentArea": 0,
+            "windowAreaCheck": "",
             "masonrySizeMM": "1810 x 1200",
             "studSizeMM": "1810 x 1200",
             "brickSetout": "1810 / 14C",
@@ -111,6 +134,27 @@ def main():
             if layout == "OXXO":
                 output += ', "|", str((panelLeft[3] - panelLeft[2] - cw) * 1000, 1, 0)'
             write_probe(f"drawing-{layout}", {"cfg": f'"{layout}"'}, f'"Drawing|", cfg, "|", {output}')
+        for layout, width, *_ in WIDE_CASES:
+            gaps = ', ",",\n'.join(
+                f'str((panelLeft[{i + 1}] - panelLeft[{i}] - cw) * 1000, 1, 0)'
+                for i in range(1, len(layout))
+            )
+            tracks = ', ",",\n'.join(f'str(panelDepth[{i}] * 1000, 1, 0)' for i in range(1, len(layout) + 1))
+            write_probe(f"wide-{layout}", {
+                "cfg": f'"{layout}"', "brickSnap": "0", "A": str(width), "B": "1.1",
+                "frameGapX": "0", "frameGapY": "0", "overlap": "0.12",
+            }, f'"Wide|", cfg, "|", {gaps}, "|",\n{tracks}, "|", str(cw, 5, 3), "|",\n'
+               'str((panelLeft[n] + cw - xR) * 1000, 1, 0), "|", str(gArea, 6, 4), "|", str(vArea, 6, 4)')
+        write_probe("wide-narrow", {
+            "cfg": '"XOX"', "brickSnap": "0", "A": "0.9", "frameWidth": "0.15",
+            "frameGapX": "0.025", "studInsetX": "0.025", "overlap": "0.15",
+        }, '"Narrow|", str(panelOverlap * 1000, 1, 0), "|", str((panelLeft[3] - panelLeft[1] - cw) * 1000, 1, 0)')
+        for i, (layout, area, *_) in enumerate(ROOM_CASES):
+            write_probe(f"room-{i}", {
+                "cfg": f'"{layout}"', "roomFloorArea": str(area), "brickSnap": "0",
+                "A": str(len(layout) + 0.1), "B": "1.1",
+                "frameGapX": "0", "frameGapY": "0", "overlap": "0", "sashWidth": "0.05",
+            }, f'"Room|{i}|", str(_requiredLight, 5, 3), "|", str(_requiredVent, 5, 3), "|", _areaCheck')
         result = run_ac20("raw", "convertlibrary", "-l", "UTF8", "-interpret", "-reportlevel", "2",
                           probes, work / "gsm", capture_output=True)
         rows = {line.strip() for line in result.stdout.splitlines() if ">Schedule|" in line}
@@ -132,6 +176,16 @@ def main():
                          for layout, directions in DRAWING_CASES}
         assert rows == expected_rows, (rows - expected_rows, expected_rows - rows)
         print(f"OK   {len(DRAWING_CASES)} drawing direction cases and the four-panel centre seam in AC20 GDL")
+        rows = {line.strip() for line in result.stdout.splitlines() if ">Wide|" in line or ">Narrow|" in line}
+        expected_rows = {f">Wide|{layout}|{gaps}|{tracks}|0.800|0|{light}|{vent}"
+                         for layout, _, gaps, tracks, light, vent in WIDE_CASES} | {">Narrow|125|0"}
+        assert rows == expected_rows, (rows - expected_rows, expected_rows - rows)
+        print("OK   wider slider tracks, seams, equal widths and areas in AC20 GDL")
+        rows = {line.strip() for line in result.stdout.splitlines() if ">Room|" in line}
+        expected_rows = {f">Room|{i}|{light}|{vent}|{status}"
+                         for i, (_, _, light, vent, status) in enumerate(ROOM_CASES)}
+        assert rows == expected_rows, (rows - expected_rows, expected_rows - rows)
+        print(f"OK   {len(ROOM_CASES)} room requirement and single-window PASS/CHECK cases in AC20 GDL")
 
 
 if __name__ == "__main__":

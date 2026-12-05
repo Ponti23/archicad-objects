@@ -8,30 +8,22 @@ ui_style 0, 0
 ui_outfield "Layout seen from outside", 10, 30, 230, 18
 ui_outfield "(X = slides, O = fixed, A = awning)", 10, 46, 230, 16
 ui_infield "cfg", 250, 30, 120, 20
-ui_outfield "Transom on top", 10, 75, 230, 18
-ui_infield "transomType", 250, 73, 120, 20
-ui_outfield "Transom height", 10, 103, 230, 18
-ui_infield "transomH", 250, 101, 120, 20
+ui_outfield "Wider sliders: OXO (FSF), XOX (SFS), OXXO (FSSF)", 10, 62, 424, 18
+ui_outfield "Transom on top", 10, 90, 230, 18
+ui_infield "transomType", 250, 88, 120, 20
+ui_outfield "Transom height", 10, 114, 230, 18
+ui_infield "transomH", 250, 112, 120, 20
 
-ui_button UI_NEXT, "Opening sizes", 250, 128, 140, 20
+ui_button UI_NEXT, "Opening sizes", 250, 224, 140, 20
 
-ui_outfield "Glass specification", 10, 154, 230, 18
-ui_infield "glassSpec", 250, 152, 184, 20
-ui_outfield "Room ID", 10, 178, 230, 18
-ui_infield "roomId", 250, 176, 184, 20
-
-ui_outfield "NCC light (net visible glass)", 10, 202, 230, 18
-ui_outfield str(glazedArea, 6, 2) + " m2", 250, 202, 120, 18
-ui_outfield "NCC ventilation (openable sash)", 10, 226, 230, 18
-ui_outfield str(ventArea, 6, 2) + " m2", 250, 226, 120, 18
-
-ui_outfield "Frame and sash surface", 10, 250, 230, 18
-ui_infield "frameMat", 250, 248, 184, 20
-ui_outfield "Glass surface", 10, 274, 230, 18
-ui_infield "glassMat", 250, 272, 184, 20
-
-ui_outfield "Exterior sill type", 10, 298, 230, 18
-ui_infield "sillType", 250, 296, 184, 20
+ui_outfield "Glass specification", 10, 138, 230, 18
+ui_infield "glassSpec", 250, 136, 184, 20
+ui_outfield "Frame and sash surface", 10, 160, 230, 18
+ui_infield "frameMat", 250, 158, 184, 20
+ui_outfield "Glass surface", 10, 182, 230, 18
+ui_infield "glassMat", 250, 180, 184, 20
+ui_outfield "Exterior sill type", 10, 204, 230, 18
+ui_infield "sillType", 250, 202, 184, 20
 
 ui_page 2
 ui_button UI_PREV, "Window settings", 10, 5, 140, 20
@@ -71,3 +63,25 @@ if brickSnap then
 	ui_outfield str(_sillTarget * 1000, 8, 1) + " / " + str((_sillTarget + B) * 1000, 8, 1), 285, 249, 148, 18
 	ui_outfield "Enter the sill or head target in Preview and Positioning.", 10, 271, 420, 18
 endif
+
+ui_button UI_NEXT, "Room areas", 250, 295, 140, 20
+
+ui_page 3
+ui_button UI_PREV, "Opening sizes", 10, 5, 140, 20
+ui_outfield "Room ID", 10, 34, 230, 18
+ui_infield "roomId", 250, 32, 184, 20
+ui_outfield "Room floor area (m2)", 10, 58, 230, 18
+ui_infield "roomFloorArea", 250, 56, 120, 20
+ui_outfield "Enter the floor area on one window per room. Leave the rest at 0.", 10, 82, 424, 18
+
+ui_outfield "NCC light (net visible glass)", 10, 112, 230, 18
+ui_outfield str(glazedArea, 8, 3) + " m2", 250, 112, 120, 18
+ui_outfield "NCC ventilation (openable sash)", 10, 136, 230, 18
+ui_outfield str(ventArea, 8, 3) + " m2", 250, 136, 120, 18
+ui_outfield "Required light (10%)", 10, 160, 230, 18
+ui_outfield str(requiredLightArea, 8, 3) + " m2", 250, 160, 120, 18
+ui_outfield "Required ventilation (5%)", 10, 184, 230, 18
+ui_outfield str(requiredVentArea, 8, 3) + " m2", 250, 184, 120, 18
+ui_outfield "Single-window area check", 10, 208, 230, 18
+ui_outfield windowAreaCheck, 250, 208, 120, 18
+ui_outfield "Compare room subtotals in the Interactive Schedule.", 10, 232, 424, 18

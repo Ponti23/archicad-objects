@@ -34,11 +34,7 @@ endif
 for i = 1 to n
 	ct = strsub(cfg, i, 1)
 	px = panelLeft[i]
-	pz = zMid
-	if isSlider then
-		pz = zOut
-		if ct = "X" then pz = zIn
-	endif
+	pz = panelDepth[i]
 
 	if detailPlan and (isSlider or ct = "A") then
 		stile = min(sw, cw / 2)

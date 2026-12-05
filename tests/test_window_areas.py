@@ -19,7 +19,8 @@ def areas(layout, width, height, stile, overlap=0):
             vent += width * height
     if sliding:
         deduction = 2 * max(0, overlap - stile) - max(0, overlap - 2 * stile)
-        light = max(0, light - (len(layout) - 1) * deduction * glass_height)
+        seams = 2 if layout == "OXXO" else len(layout) - 1
+        light = max(0, light - seams * deduction * glass_height)
     return light, vent
 
 
@@ -32,6 +33,9 @@ if __name__ == "__main__":
     check(areas("O", 0.6, 0.9, 0.05), (0.54, 0.0))
     check(areas("A", 0.08, 0.08, 0.05), (0.0, 0.0064))
     check(areas("XO", 0.7, 1.0, 0.05, 0.12), (0.972, 0.70))
+    check(areas("OXO", 0.8, 1.0, 0.045, 0.12), (1.7199, 0.8))
+    check(areas("XOX", 0.8, 1.0, 0.045, 0.12), (1.7199, 1.6))
+    check(areas("OXXO", 0.8, 1.0, 0.045, 0.12), (2.366, 1.6))
 
     source = Path(__file__).resolve().parents[1] / "src" / "AU Multi Window" / "paramlist.xml"
     for path in (source, *map(Path, sys.argv[1:])):
@@ -48,4 +52,4 @@ if __name__ == "__main__":
         check((float(values["glazedArea"]), float(values["ventArea"])),
               areas(layout, panel_width, height - 2 * frame, stile, overlap))
         print(f"OK   {path.name}: schedule defaults match area formulas")
-    print("OK   awning, fixed, zero visible glass, and slider overlap")
+    print("OK   awning, fixed, zero visible glass, and two-, three- and four-panel slider areas")

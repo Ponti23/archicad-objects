@@ -29,12 +29,8 @@ pwid = cw
 for i = 1 to n
 	ct = strsub(cfg, i, 1)
 	px = panelLeft[i]
+	pz = panelDepth[i]
 	if isSlider then
-		if ct = "X" then
-			pz = zIn
-		else
-			pz = zOut
-		endif
 		gosub "sash"
 		if showOperation and slideDir[i] <> 0 then gosub "slidingArrow"
 	else
@@ -45,7 +41,6 @@ for i = 1 to n
 			del 1
 		endif
 		if ct = "A" then
-			pz = zMid
 			gosub "sash"
 			if showOperation then gosub "awningLines"
 		else

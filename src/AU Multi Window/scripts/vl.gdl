@@ -19,9 +19,11 @@ values "sashWidth" range [0.02, 0.12]
 values "sashDepth" range [0.015, 0.1]
 values "glassThk" range [0.003, 0.03]
 values "overlap" range [0, 0.15]
+values "roomFloorArea" range [0,]
 
 lock "glazedArea", "ventArea", "layoutDescription", "operationCode", "frameSizeMM"
 lock "masonrySizeMM", "studSizeMM", "brickCourseCount", "brickSetout"
+lock "requiredLightArea", "requiredVentArea", "windowAreaCheck"
 if not(hasTransom) then lock "transomH"
 if not(brickSnap) then lock "snapW", "snapWAdd", "courseH", "courseDatum", "sillCourse"
 if brickSnap then parameters A = _masonryW, B = _masonryH
@@ -66,7 +68,17 @@ if abs(_masonryH - _nearestCourse * _courseGauge) < _eps then
 	_courseCount = _nearestCourse
 	_brickSize = str(_masonryW * 1000, 1, 0) + " / " + str(_courseCount, 1, 0) + "C"
 endif
+
+_requiredLight = max(0, roomFloorArea) * 0.10
+_requiredVent = max(0, roomFloorArea) * 0.05
+_areaCheck = ""
+if roomFloorArea > 0 then
+	_areaCheck = "CHECK"
+	if gArea + 0.000000001 >= _requiredLight and vArea + 0.000000001 >= _requiredVent then _areaCheck = "PASS"
+endif
+
 parameters glazedArea = gArea, ventArea = vArea,
+	requiredLightArea = _requiredLight, requiredVentArea = _requiredVent, windowAreaCheck = _areaCheck,
 	layoutDescription = _description, operationCode = _operation,
 	masonrySizeMM = _masonrySize, studSizeMM = _studSize, frameSizeMM = _frameSize,
 	brickCourseCount = _courseCount, brickSetout = _brickSize

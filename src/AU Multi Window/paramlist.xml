@@ -173,6 +173,26 @@
 			<Fix/>
 			<Value><![CDATA[""]]></Value>
 		</String>
+		<RealNum Name="roomFloorArea">
+			<Description><![CDATA["Room floor area (m2, enter once per room)"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</RealNum>
+		<RealNum Name="requiredLightArea">
+			<Description><![CDATA["Required light area (m2)"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</RealNum>
+		<RealNum Name="requiredVentArea">
+			<Description><![CDATA["Required ventilation area (m2)"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</RealNum>
+		<String Name="windowAreaCheck">
+			<Description><![CDATA["Single-window area check"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
 		<Length Name="studInsetX">
 			<Description><![CDATA["Stud inset at each jamb"]]></Description>
 			<Fix/>
