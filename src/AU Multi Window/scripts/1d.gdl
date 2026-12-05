@@ -1,5 +1,5 @@
 ! Master script: layout shared by the 2D, 3D and parameter scripts.
-! Window axes: x along the wall (centred), y up from the sill, z into the wall (z = 0 outside face).
+! Window axes: x along the wall (centred), y up from the sill, z into the wall from the frame face.
 ! cfg holds one letter per panel: X = sliding sash, O = fixed, A = awning sash.
 
 fw = frameWidth
@@ -55,7 +55,9 @@ endif
 xL = -_frameW / 2 + fw
 xR =  _frameW / 2 - fw
 if isSlider then
-	cw = (iw + (n - 1) * overlap) / n	! panel width
+	overlapCount = n - 1
+	if cfg = "OXXO" then overlapCount = 2	! centre sashes meet on the same track
+	cw = (iw + overlapCount * overlap) / n
 	pitch = cw - overlap
 else
 	cw = (iw - (n - 1) * mw) / n
@@ -65,6 +67,24 @@ endif
 zOut = fd / 2 - 0.005 - sd	! outer track: fixed sliding panels
 zIn  = fd / 2 + 0.005		! inner track: sliding panels
 zMid = (fd - sd) / 2		! awning sashes sit in the middle of the frame
+
+dim panelLeft[], slideDir[]
+for i = 1 to n
+	panelLeft[i] = xL + (i - 1) * pitch
+	if cfg = "OXXO" and i > 2 then panelLeft[i] = panelLeft[i] + overlap
+	slideDir[i] = 0
+	if strsub(cfg, i, 1) = "X" then
+		slideDir[i] = -1
+		if i < n then
+			if strsub(cfg, i + 1, 1) = "O" then slideDir[i] = 1
+		endif
+	endif
+next i
+
+! A native setback already moves both script origins. Only the sill needs the distance back to the wall face.
+sillProjection = 0
+if sillType = "Sloped brick" then sillProjection = 0.03
+if sillType = "Timber" then sillProjection = 0.02
 
 ! NCC light uses visible glass. NCC ventilation uses the outer size of each openable sash.
 glassH = max(0, ih - 2 * sw)
@@ -83,7 +103,7 @@ next i
 if isSlider then
 	! At each meeting stile, deduct blocked glass on both panes and count shared clear glass once.
 	seamDeduction = 2 * max(0, overlap - sw) - max(0, overlap - 2 * sw)
-	gArea = max(0, gArea - (n - 1) * seamDeduction * glassH)
+	gArea = max(0, gArea - overlapCount * seamDeduction * glassH)
 endif
 if hasTransom then
 	if transomType = "A" then

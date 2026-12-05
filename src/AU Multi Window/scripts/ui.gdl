@@ -30,6 +30,9 @@ ui_infield "frameMat", 250, 248, 184, 20
 ui_outfield "Glass surface", 10, 274, 230, 18
 ui_infield "glassMat", 250, 272, 184, 20
 
+ui_outfield "Exterior sill type", 10, 298, 230, 18
+ui_infield "sillType", 250, 296, 184, 20
+
 ui_page 2
 ui_button UI_PREV, "Window settings", 10, 5, 140, 20
 ui_outfield "Snap size to brickwork", 176, 7, 178, 18

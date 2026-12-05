@@ -1,52 +1,74 @@
-! Plan view. Plan y = -(3D z): the window runs from y = 0 into the wall at negative y.
+! Plan y = -(3D z). Archicad mirrors the whole symbol with the window.
 pen penContour
+detailPlan = GLOB_SCALE <= 100
 
+! The sill stays on the reveal side when the frame is flipped.
+sillRun = WIDO_SILL + sillProjection
+if sillProjection > 0 and sillRun > _eps then
+	if WIDO_REVEAL_SIDE then
+		add2 0, -WIDO_FRAME_THICKNESS
+		mul2 1, -1
+	endif
+	line2 -A/2, sillRun, A/2, sillRun
+	if detailPlan then
+		line2 -A/2, sillRun, -A/2, max(0, WIDO_SILL)
+		line2  A/2, sillRun,  A/2, max(0, WIDO_SILL)
+	endif
+	if WIDO_REVEAL_SIDE then del 2
+endif
+
+if WIDO_REVEAL_SIDE then add2 0, fd - WIDO_FRAME_THICKNESS
 hotspot2 -A/2, 0
 hotspot2  A/2, 0
 
-! Frame jambs
-rect2 -_frameW/2, 0, xL, -fd
-rect2  xR, 0, _frameW/2, -fd
+if detailPlan then
+	rect2 -_frameW/2, 0, xL, -fd
+	rect2  xR, 0, _frameW/2, -fd
+	line2 xL, 0, xR, 0
+	line2 xL, -fd, xR, -fd
+else
+	line2 xL, 0, xL, -fd
+	line2 xR, 0, xR, -fd
+endif
 
 for i = 1 to n
 	ct = strsub(cfg, i, 1)
-	px = xL + (i - 1) * pitch
+	px = panelLeft[i]
+	pz = zMid
 	if isSlider then
-		if ct = "X" then
-			pz = zIn
-		else
-			pz = zOut
-		endif
-		rect2 px, -pz, px + cw, -(pz + sd)
-		line2 px + sw, -(pz + sd/2), px + cw - sw, -(pz + sd/2)
-		if ct = "X" then
-			sdir = -1		! slide over the fixed panel next to it
-			if i < n then
-				if strsub(cfg, i + 1, 1) = "O" then sdir = 1
-			endif
-			gosub "arrow"
-		endif
+		pz = zOut
+		if ct = "X" then pz = zIn
+	endif
+
+	if detailPlan and (isSlider or ct = "A") then
+		stile = min(sw, cw / 2)
+		rect2 px, -pz, px + stile, -(pz + sd)
+		rect2 px + cw - stile, -pz, px + cw, -(pz + sd)
+		if cw > 2 * stile then line2 px + stile, -(pz + sd/2), px + cw - stile, -(pz + sd/2)
 	else
-		if i < n then rect2 px + cw, 0, px + cw + mw, -fd
-		if ct = "A" then
-			rect2 px, -zMid, px + cw, -(zMid + sd)
-			line2 px + sw, -fd/2, px + cw - sw, -fd/2
+		line2 px, -(pz + sd/2), px + cw, -(pz + sd/2)
+	endif
+
+	if not(isSlider) and i < n then
+		if detailPlan then
+			rect2 px + cw, 0, px + cw + mw, -fd
 		else
-			line2 px, -fd/2, px + cw, -fd/2
+			line2 px + cw, -fd/2, px + cw + mw, -fd/2
 		endif
 	endif
+	if detailPlan and slideDir[i] <> 0 then gosub "arrow"
 next i
 
+if WIDO_REVEAL_SIDE then del 1
 end
 
-! Arrow under a sliding panel. In: px (panel left edge), sdir (+1 right, -1 left)
 "arrow":
-	cx = px + cw / 2
-	ya = -(fd + 0.03)
-	ah = 0.03
-	x0 = cx - sdir * cw / 4
-	x1 = cx + sdir * cw / 4
+	sdir = slideDir[i]
+	ah = min(cw / 8, GLOB_SCALE * 0.0006)
+	ya = -fd - ah
+	x0 = px + cw/2 - sdir * cw/4
+	x1 = px + cw/2 + sdir * cw/4
 	line2 x0, ya, x1, ya
-	line2 x1, ya, x1 - sdir * ah, ya + ah
-	line2 x1, ya, x1 - sdir * ah, ya - ah
+	line2 x1, ya, x1 - sdir * ah, ya + ah/2
+	line2 x1, ya, x1 - sdir * ah, ya - ah/2
 return

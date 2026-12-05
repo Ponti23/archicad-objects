@@ -1,6 +1,6 @@
-! Common AU layouts. shortcut: no XX pairs (OXXO), two sliders on one track would clash; add a 3rd track to allow them.
-values "cfg" "XO", "OX", "OXO", "XOX", "O", "OO", "OOO", "A", "AA", "AAA", "AO", "OA", "OAO", "AOA"
+values "cfg" "XO", "OX", "OXO", "XOX", "OXXO", "O", "OO", "OOO", "A", "AA", "AAA", "AO", "OA", "OAO", "AOA"
 values "transomType" "None", "O", "A"
+values "sillType" "None", "Sloped brick", "Timber"
 
 values "A" range [_minWidth, _maxWidth]
 values "B" range [_minHeight, _maxHeight]

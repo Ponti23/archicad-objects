@@ -13,6 +13,7 @@ CASES = (
     ("XO", "None", "Sliding SF", "S-F", 1810, 1204),
     ("OX", "None", "Sliding FS", "F-S", 1450, 1200),
     ("OXO", "O", "Sliding FSF + fixed highlight", "F-S-F / F", 2410, 1500),
+    ("OXXO", "O", "Sliding FSSF + fixed highlight", "F-S-S-F / F", 3010, 1500),
     ("AO", "None", "Awning + fixed", "A-F", 1200, 1100),
     ("O", "A", "Fixed + awning highlight", "F / A", 850, 900),
 )
@@ -26,6 +27,15 @@ BRICK_CASES = (
     (1795, 615, 0, 5, 8, 10, 10, "1795 x 615", "1785 x 599", "1765 x 579", 0, "1795 x 615"),
     (600, 400, 1, 0, 0, 10, 10, "610 x 429", "610 x 429", "590 x 409", 5, "610 / 5C"),
     (6000, 3600, 1, 0, 0, 10, 10, "5890 x 3600", "5890 x 3600", "5870 x 3580", 42, "5890 / 42C"),
+)
+DRAWING_CASES = (
+    # X arrows point to the fixed neighbour. Zero means no sliding arrow.
+    ("XO", "1,0"),
+    ("OX", "0,-1"),
+    ("OXO", "0,1,0"),
+    ("XOX", "1,0,-1"),
+    ("OXXO", "0,-1,1,0"),
+    ("AO", "0,0"),
 )
 
 
@@ -60,6 +70,9 @@ def main():
             value = params[name].getElementsByTagName("Value")[0]
             assert value.firstChild.data == (f'"{expected}"' if isinstance(expected, str) else str(expected)), name
         print("OK   AC20 GSM schedule defaults", flush=True)
+        assert float(params["ac_wido_sill"].getElementsByTagName("Value")[0].firstChild.data) == 0.05
+        assert params["sillType"].getElementsByTagName("Value")[0].firstChild.data == '"Sloped brick"'
+        print("OK   AC20 GSM reveal and sill defaults", flush=True)
 
         probes = work / "probes"
         probes.mkdir()
@@ -92,6 +105,12 @@ def main():
             write_probe(f"brick-{index}", inputs,
                         f'"Brick|{index}|", _masonrySize, "|", _studSize, "|", _frameSize, "|", '
                         'str(_courseCount, 1, 0), "|", _brickSize')
+        for layout, _ in DRAWING_CASES:
+            # Read the same directions used by both view scripts.
+            output = ', ",", '.join(f'str(slideDir[{i}], 1, 0)' for i in range(1, len(layout) + 1))
+            if layout == "OXXO":
+                output += ', "|", str((panelLeft[3] - panelLeft[2] - cw) * 1000, 1, 0)'
+            write_probe(f"drawing-{layout}", {"cfg": f'"{layout}"'}, f'"Drawing|", cfg, "|", {output}')
         result = run_ac20("raw", "convertlibrary", "-l", "UTF8", "-interpret", "-reportlevel", "2",
                           probes, work / "gsm", capture_output=True)
         rows = {line.strip() for line in result.stdout.splitlines() if ">Schedule|" in line}
@@ -108,6 +127,11 @@ def main():
         }
         assert rows == expected_rows, (rows - expected_rows, expected_rows - rows)
         print(f"OK   {len(BRICK_CASES)} masonry snap, fitting clearance and setout cases in AC20 GDL")
+        rows = {line.strip() for line in result.stdout.splitlines() if ">Drawing|" in line}
+        expected_rows = {f">Drawing|{layout}|{directions}" + ("|0" if layout == "OXXO" else "")
+                         for layout, directions in DRAWING_CASES}
+        assert rows == expected_rows, (rows - expected_rows, expected_rows - rows)
+        print(f"OK   {len(DRAWING_CASES)} drawing direction cases and the four-panel centre seam in AC20 GDL")
 
 
 if __name__ == "__main__":

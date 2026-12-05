@@ -1,5 +1,15 @@
+sillRun = WIDO_SILL + sillProjection
+if sillProjection > 0 and sillRun > _eps then gosub "exteriorSill"
+
 ! A and B make the native wall opening; centre the frame inside the fitting gaps.
-addy studInsetY + frameGapY
+frameOriginZ = 0
+opZ = -0.001
+if WIDO_REVEAL_SIDE then
+	frameOriginZ = WIDO_FRAME_THICKNESS - fd
+	opZ = fd + 0.001
+endif
+add 0, studInsetY + frameGapY, frameOriginZ
+showOperation = GLOB_VIEW_TYPE = 3 or GLOB_VIEW_TYPE = 5 or GLOB_VIEW_TYPE = 6
 ! Outer frame: a ring around the clear opening
 material frameMat
 prism_ 10, fd,
@@ -18,7 +28,7 @@ ph = ih
 pwid = cw
 for i = 1 to n
 	ct = strsub(cfg, i, 1)
-	px = xL + (i - 1) * pitch
+	px = panelLeft[i]
 	if isSlider then
 		if ct = "X" then
 			pz = zIn
@@ -26,6 +36,7 @@ for i = 1 to n
 			pz = zOut
 		endif
 		gosub "sash"
+		if showOperation and slideDir[i] <> 0 then gosub "slidingArrow"
 	else
 		if i < n then
 			material frameMat
@@ -36,7 +47,7 @@ for i = 1 to n
 		if ct = "A" then
 			pz = zMid
 			gosub "sash"
-			gosub "awningLines"
+			if showOperation then gosub "awningLines"
 		else
 			gosub "lite"
 		endif
@@ -52,7 +63,7 @@ if hasTransom then
 	if transomType = "A" then
 		pz = zMid
 		gosub "sash"
-		gosub "awningLines"
+		if showOperation then gosub "awningLines"
 	else
 		gosub "lite"
 	endif
@@ -65,6 +76,11 @@ end
 "sash":
 	add px, py, pz
 	material frameMat
+	if pwid <= 2 * sw or ph <= 2 * sw then
+		block pwid, ph, sd
+		del 1
+		return
+	endif
 	prism_ 10, sd,
 		0, 0, 15,		pwid, 0, 15,		pwid, ph, 15,		0, ph, 15,		0, 0, -1,
 		sw, sw, 15,		pwid-sw, sw, 15,	pwid-sw, ph-sw, 15,	sw, ph-sw, 15,	sw, sw, -1
@@ -82,8 +98,54 @@ return
 	del 1
 return
 
-! Opening lines on the outside face, meeting at the top hinge. In: px, py, pwid, ph
+! Start at the top hinge corners and converge just above the bottom handle.
 "awningLines":
-	lin_ px, py, -0.001, px + pwid/2, py + ph, -0.001
-	lin_ px + pwid, py, -0.001, px + pwid/2, py + ph, -0.001
+	inset = min(sw, pwid/8, ph/8)
+	dx = pwid/2 - inset
+	dy = ph - 2 * inset
+	dashes = max(3, int(sqr(dx^2 + dy^2) / (0.004 * max(1, GLOB_SCALE)) + 0.5))
+	for dash = 0 to dashes - 1
+		t0 = dash / (dashes - 0.6)
+		t1 = (dash + 0.4) / (dashes - 0.6)
+		lin_ px + inset + dx*t0, py + ph - inset - dy*t0, opZ,
+		     px + inset + dx*t1, py + ph - inset - dy*t1, opZ
+		lin_ px + pwid - inset - dx*t0, py + ph - inset - dy*t0, opZ,
+		     px + pwid - inset - dx*t1, py + ph - inset - dy*t1, opZ
+	next dash
+return
+
+"slidingArrow":
+	sdir = slideDir[i]
+	ah = min(pwid/8, ph/6, 0.0008 * max(1, GLOB_SCALE))
+	yArrow = py + ph/2
+	x0 = px + pwid/2 - sdir * pwid/4
+	x1 = px + pwid/2 + sdir * pwid/4
+	lin_ x0, yArrow, opZ, x1, yArrow, opZ
+	lin_ x1, yArrow, opZ, x1 - sdir * ah, yArrow + ah/2, opZ
+	lin_ x1, yArrow, opZ, x1 - sdir * ah, yArrow - ah/2, opZ
+return
+
+"exteriorSill":
+	! Cross-section extruded across the masonry opening, bearing on the native wall below.
+	sillBack = studInsetY + frameGapY + min(0.05, fw * 0.8)
+	sillFront = sillBack
+	sillSurface = frameMat
+	if sillType = "Sloped brick" then
+		sillFront = max(sillBack/2, sillBack - sillRun/8)
+		wallSurface = WALL_MAT_B
+		if WIDO_REVEAL_SIDE then wallSurface = WALL_MAT_A
+		if wallSurface > 0 then sillSurface = wallSurface
+	endif
+	if WIDO_REVEAL_SIDE then
+		addz WIDO_FRAME_THICKNESS
+		mulz -1
+	endif
+	material sillSurface
+	addx -A/2
+	roty 90
+	prism_ 5, A,
+		0, 0, 15, sillRun, 0, 15,
+		sillRun, sillFront, 15, 0, sillBack, 15, 0, 0, -1
+	del 2
+	if WIDO_REVEAL_SIDE then del 2
 return
