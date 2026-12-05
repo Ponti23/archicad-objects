@@ -16,7 +16,7 @@ values "sashDepth" range [0.015, 0.1]
 values "glassThk" range [0.003, 0.03]
 values "overlap" range [0, 0.15]
 
-lock "glazedArea", "ventArea"
+lock "glazedArea", "ventArea", "layoutDescription", "operationCode", "frameSizeMM"
 if not(hasTransom) then lock "transomH"
 if not(brickSnap) then lock "snapW", "snapWAdd", "courseH"
 
@@ -28,4 +28,37 @@ if brickSnap then
 	if abs(bSnap - B) > 0.0001 then parameters B = bSnap
 endif
 
-parameters glazedArea = gArea, ventArea = vArea
+! Use the same left-to-right exterior layout convention as cfg.
+_compactCode = ""
+_operation = ""
+for i = 1 to n
+	_panelCode = strsub(cfg, i, 1)
+	if _panelCode = "X" then _panelCode = "S"
+	if _panelCode = "O" then _panelCode = "F"
+	_compactCode = _compactCode + _panelCode
+	if i > 1 then _operation = _operation + "-"
+	_operation = _operation + _panelCode
+next i
+
+_description = "Fixed"
+if isSlider then
+	_description = "Sliding " + _compactCode
+else
+	if strstr(cfg, "A") > 0 then
+		_description = "Awning"
+		if strstr(cfg, "O") > 0 then _description = _description + " + fixed"
+	endif
+endif
+
+if transomType = "O" then
+	_description = _description + " + fixed highlight"
+	_operation = _operation + " / F"
+endif
+if transomType = "A" then
+	_description = _description + " + awning highlight"
+	_operation = _operation + " / A"
+endif
+
+_frameSize = str(A * 1000, 1, 0) + " x " + str(B * 1000, 1, 0)
+parameters glazedArea = gArea, ventArea = vArea,
+	layoutDescription = _description, operationCode = _operation, frameSizeMM = _frameSize

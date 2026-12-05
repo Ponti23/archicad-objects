@@ -12,27 +12,20 @@ ui_infield "transomType", 250, 73, 120, 20
 ui_outfield "Transom height", 10, 103, 230, 18
 ui_infield "transomH", 250, 101, 120, 20
 
-ui_separator 10, 132, 434, 132
+ui_outfield "Snap size to brickwork", 10, 130, 230, 18
+ui_infield "brickSnap", 250, 128, 20, 20
 
-ui_outfield "Snap size to brickwork", 10, 142, 230, 18
-ui_infield "brickSnap", 250, 140, 20, 20
+ui_outfield "Glass specification", 10, 154, 230, 18
+ui_infield "glassSpec", 250, 152, 184, 20
+ui_outfield "Room ID", 10, 178, 230, 18
+ui_infield "roomId", 250, 176, 184, 20
 
-ui_separator 10, 170, 434, 170
+ui_outfield "NCC light (net visible glass)", 10, 202, 230, 18
+ui_outfield str(glazedArea, 6, 2) + " m2", 250, 202, 120, 18
+ui_outfield "NCC ventilation (openable sash)", 10, 226, 230, 18
+ui_outfield str(ventArea, 6, 2) + " m2", 250, 226, 120, 18
 
-ui_style 0, 1
-ui_outfield "NCC areas (filled in for you)", 10, 180, 300, 18
-ui_style 0, 0
-ui_outfield "Net visible glass area (light)", 10, 205, 230, 18
-ui_outfield str(glazedArea, 6, 2) + " m2", 250, 205, 120, 18
-ui_outfield "Openable sash area (ventilation)", 10, 228, 230, 18
-ui_outfield str(ventArea, 6, 2) + " m2", 250, 228, 120, 18
-
-ui_separator 10, 256, 434, 256
-
-ui_style 0, 1
-ui_outfield "Surfaces", 10, 266, 200, 18
-ui_style 0, 0
-ui_outfield "Frame and sash", 10, 291, 230, 18
-ui_infield "frameMat", 250, 289, 184, 20
-ui_outfield "Glass", 10, 316, 230, 18
-ui_infield "glassMat", 250, 314, 184, 20
+ui_outfield "Frame and sash surface", 10, 250, 230, 18
+ui_infield "frameMat", 250, 248, 184, 20
+ui_outfield "Glass surface", 10, 274, 230, 18
+ui_infield "glassMat", 250, 272, 184, 20

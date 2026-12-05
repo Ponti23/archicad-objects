@@ -130,5 +130,30 @@
 			<Fix/>
 			<Value>1</Value>
 		</PenColor>
+		<String Name="layoutDescription">
+			<Description><![CDATA["Window layout description"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Sliding SF"]]></Value>
+		</String>
+		<String Name="operationCode">
+			<Description><![CDATA["Operation code (exterior view)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["S-F"]]></Value>
+		</String>
+		<String Name="frameSizeMM">
+			<Description><![CDATA["Frame width x height (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["1810 x 1204"]]></Value>
+		</String>
+		<String Name="glassSpec">
+			<Description><![CDATA["Glass specification"]]></Description>
+			<Fix/>
+			<Value><![CDATA["6.38 lam clear"]]></Value>
+		</String>
+		<String Name="roomId">
+			<Description><![CDATA["Room ID"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
 	</Parameters>
 </ParamSection>
