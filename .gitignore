@@ -1,3 +1,18 @@
 build/
 build-ac20/
 __pycache__/
+
+# AC20 Bridge add-on build outputs and the login-gated DevKit
+addon/build/
+addon/devkit/
+addon/DevKit/
+DevKit/
+AC20DevKit/
+API.Development.Kit*/
+.vs/
+*.user
+*.suo
+*.apx
+*.pdb
+*.ilk
+*.exp
