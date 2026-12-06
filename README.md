@@ -19,20 +19,30 @@ windows in an Archicad 20 project to verify their behavior and geometry.
 
 ### Driving the running Archicad 20 (ac20ctl)
 
-AC20 has no JSON API, so `tools/ac20ctl.py` (via `tools\ac20ctl.cmd`) drives
-the Archicad 20 instance that is already open through the Win32 API. See
-[docs/ac20ctl.md](docs/ac20ctl.md).
+AC20 has no modern JSON API, so `tools/ac20ctl.py` (via `tools\ac20ctl.cmd`)
+prefers a native C++ add-on, `addon/AC20Bridge.apx`. It serves a JSON line
+socket on `127.0.0.1:19720` and runs every Archicad API call on Archicad's main
+thread, so agents can drive the model without moving the owner's mouse or
+keyboard. Until the add-on is built and loaded, the original Win32 backend is
+available explicitly with `--gui`. See [docs/ac20ctl.md](docs/ac20ctl.md) and
+[addon/README.md](addon/README.md).
 
 ```powershell
 tools\ac20ctl.cmd status
-tools\ac20ctl.cmd screenshot showcase\live\shot.png
 tools\ac20ctl.cmd wall 0 0 4000 0
-tools\ac20ctl.cmd view axo
+tools\ac20ctl.cmd list window
+tools\ac20ctl.cmd place-window <wallGuid> 2000 --name "AU Multi Window"
+tools\ac20ctl.cmd set-param <windowGuid> b 1200
+tools\ac20ctl.cmd screenshot showcase\live\shot.png
+tools\ac20ctl.cmd status --gui
 ```
 
-Proof screenshots drawn and placed against the live Archicad 20 are in
-`showcase/live/`. Phase 2 (a native C++ add-on on a local socket) is assessed
-in [docs/phase2-addon-research.md](docs/phase2-addon-research.md).
+Building the add-on needs the login-gated ARCHICAD 20 API Development Kit and a
+C++ toolset; the exact owner steps are in
+[addon/README.md](addon/README.md). Proof screenshots drawn and placed against
+the live Archicad 20 are in `showcase/live/`. Phase 2 research and the
+implementation status are in
+[docs/phase2-addon-research.md](docs/phase2-addon-research.md).
 
 ## Room light and ventilation totals in Archicad 20
 
