@@ -17,6 +17,23 @@ final GSMs to `build-ac20/`. Converter paths are defined in `ac20.py`.
 the Archicad 20 converter can read, rebuild, and reread the GSM. Place the
 windows in an Archicad 20 project to verify their behavior and geometry.
 
+### Driving the running Archicad 20 (ac20ctl)
+
+AC20 has no JSON API, so `tools/ac20ctl.py` (via `tools\ac20ctl.cmd`) drives
+the Archicad 20 instance that is already open through the Win32 API. See
+[docs/ac20ctl.md](docs/ac20ctl.md).
+
+```powershell
+tools\ac20ctl.cmd status
+tools\ac20ctl.cmd screenshot showcase\live\shot.png
+tools\ac20ctl.cmd wall 0 0 4000 0
+tools\ac20ctl.cmd view axo
+```
+
+Proof screenshots drawn and placed against the live Archicad 20 are in
+`showcase/live/`. Phase 2 (a native C++ add-on on a local socket) is assessed
+in [docs/phase2-addon-research.md](docs/phase2-addon-research.md).
+
 ## Room light and ventilation totals in Archicad 20
 
 In **AU Multi Window** settings, click **Opening sizes** → **Room areas**.
