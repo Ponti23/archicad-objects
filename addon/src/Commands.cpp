@@ -228,7 +228,7 @@ static json::Json ElementToJson (const API_Element& element)
 static json::Json CmdStatus (const json::Json& request, const std::wstring& windowTitle)
 {
 	API_ServerApplicationInfo serverInfo = {};
-	ACAPI_GetReleaseNumber (&serverInfo);
+	ACAPI_Environment (APIEnv_ApplicationID, &serverInfo, nullptr);
 
 	const std::string title = W2U8 (windowTitle);
 
