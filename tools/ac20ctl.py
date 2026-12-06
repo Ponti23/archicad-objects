@@ -1,15 +1,20 @@
 #!/usr/bin/env python
-"""ac20ctl - drive the Archicad 20 instance that is already running.
+"""ac20ctl - drive the running Archicad 20.
 
-AC20 has no JSON API and no Python palette, so this talks to the live window
-through the Win32 API: it finds the main window, captures it with PrintWindow
-(works without focus), raises it when asked, and injects keys/clicks. The
-higher level commands (wall, place-window, view) drive AC20's own tools and
-tracker, which accept typed coordinates.
+By default, model commands talk to the native AC20 Bridge add-on over a
+localhost JSON line socket (127.0.0.1:19720). The add-on makes Archicad API
+calls on Archicad's main thread, so no simulated mouse or keyboard input is
+used and the owner can keep using the computer.
+
+The old Win32 backend (PrintWindow, SendInput keys/clicks, toolbox template
+matching) is kept as an explicit fallback with --gui. `screenshot` always uses
+the Win32 PrintWindow capture because it is safe and works without focus.
 
 Run with the `py` launcher, e.g.:
     py tools/ac20ctl.py status
+    py tools/ac20ctl.py wall 0 0 4000 0
     py tools/ac20ctl.py screenshot showcase/live/ac.png
+    py tools/ac20ctl.py status --gui
 or through the wrapper:
     tools\\ac20ctl.cmd status
 """
@@ -18,7 +23,10 @@ from __future__ import annotations
 import argparse
 import ctypes
 import ctypes.wintypes as wt
+import itertools
+import json
 import math
+import socket
 import struct
 import sys
 import time
@@ -54,6 +62,73 @@ def _enable_dpi_awareness():
 
 
 _enable_dpi_awareness()
+
+# ---------------------------------------------------------------- add-on client
+
+ADDON_HOST = "127.0.0.1"
+ADDON_PORT = 19720
+ADDON_TIMEOUT = 30.0
+_REQUEST_IDS = itertools.count(1)
+
+
+class AddOnError(RuntimeError):
+    """The add-on replied with ok=false, or the socket exchange failed."""
+
+
+def _addon_params(args):
+    return (
+        getattr(args, "host", None) or ADDON_HOST,
+        int(getattr(args, "port", None) or ADDON_PORT),
+        float(getattr(args, "timeout", None) or ADDON_TIMEOUT),
+    )
+
+
+def addon_request(payload: dict, host: str = ADDON_HOST, port: int = ADDON_PORT,
+                  timeout: float = ADDON_TIMEOUT) -> dict:
+    """Send one JSON request line to the add-on and return its result object."""
+    request = dict(payload)
+    request.setdefault("id", next(_REQUEST_IDS))
+    try:
+        with socket.create_connection((host, port), timeout=timeout) as conn:
+            conn.sendall((json.dumps(request, ensure_ascii=False) + "\n").encode("utf-8"))
+            buffer = b""
+            while b"\n" not in buffer:
+                chunk = conn.recv(65536)
+                if not chunk:
+                    break
+                buffer += chunk
+    except OSError as exc:
+        raise AddOnError(
+            f"cannot reach the AC20 Bridge at {host}:{port} ({exc}).\n"
+            "The native add-on is not loaded. Build/install addon/AC20Bridge.apx "
+            "and restart Archicad, or use --gui for the legacy Win32 backend."
+        ) from exc
+
+    line = buffer.split(b"\n", 1)[0].strip()
+    if not line:
+        raise AddOnError(f"the AC20 Bridge at {host}:{port} closed the connection without a reply")
+    try:
+        response = json.loads(line.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError) as exc:
+        raise AddOnError(f"invalid reply from the AC20 Bridge: {line[:200]!r}") from exc
+
+    if not response.get("ok"):
+        raise AddOnError(response.get("error", "the AC20 Bridge reported an unknown error"))
+    result = response.get("result")
+    if not isinstance(result, dict):
+        raise AddOnError("the AC20 Bridge reply has no result object")
+    return result
+
+
+def _print_json(result) -> None:
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+
+
+def _fmt_num(value, digits: int = 0) -> str:
+    if isinstance(value, (int, float)):
+        return f"{value:.{digits}f}"
+    return "?"
+
 
 # ---------------------------------------------------------------- Win32 setup
 
@@ -682,7 +757,7 @@ def select_tool(hwnd, name: str) -> int:
 
 # ---------------------------------------------------------------- commands
 
-def cmd_status(args) -> int:
+def gui_cmd_status(args) -> int:
     hwnd, title = find_main_window()
     if not hwnd:
         print("running : no")
@@ -747,7 +822,7 @@ def _type_coord(x: int, y: int) -> None:
     send_keys(f"x{int(x)}\t{int(y)}\r")
 
 
-def cmd_wall(args) -> int:
+def gui_cmd_wall(args) -> int:
     hwnd, _ = require_window()
     select_tool(hwnd, "wall")
     cx, cy = _canvas_point(hwnd)
@@ -769,7 +844,7 @@ def cmd_wall(args) -> int:
     return 0
 
 
-def cmd_place_window(args) -> int:
+def gui_cmd_place_window(args) -> int:
     hwnd, _ = require_window()
     select_tool(hwnd, "window")
     time.sleep(0.2)
@@ -780,6 +855,115 @@ def cmd_place_window(args) -> int:
     send_keys("{esc}")
     print(f"window  : placed near client ({args.x},{args.y})")
     print("          current Window tool part is used; set AU Multi Window first")
+    return 0
+
+
+def cmd_status(args) -> int:
+    if getattr(args, "gui", False):
+        return gui_cmd_status(args)
+    result = addon_request({"cmd": "status"}, *_addon_params(args))
+    if getattr(args, "json", False):
+        _print_json(result)
+        return 0
+    addon = f"{result.get('addon', 'AC20 Bridge')} {result.get('addonVersion', '')}".strip()
+    print(f"addon    : alive  {addon}")
+    print(f"archicad : {result.get('archicadVersion', '?')}.{result.get('release', '?')} "
+          f"(build {result.get('build', '?')})")
+    print(f"project  : {result.get('project') or '(untitled)'}")
+    print(f"title    : {result.get('title', '')}")
+    print(f"endpoint : {result.get('endpoint', '')}")
+    print(f"main-thread API calls: {'yes' if result.get('mainThread') else 'no'}")
+    return 0
+
+
+def cmd_wall(args) -> int:
+    if args.gui:
+        return gui_cmd_wall(args)
+    payload = {"cmd": "wall", "x1": args.x1, "y1": args.y1, "x2": args.x2, "y2": args.y2}
+    if args.height is not None:
+        payload["height"] = args.height
+    if args.thickness is not None:
+        payload["thickness"] = args.thickness
+    result = addon_request(payload, *_addon_params(args))
+    if args.json:
+        _print_json(result)
+        return 0
+    print(f"wall    : {result.get('guid', '?')}  "
+          f"({args.x1},{args.y1}) -> ({args.x2},{args.y2}) mm  "
+          f"length={_fmt_num(result.get('length'))}")
+    return 0
+
+
+def _list_details(item: dict) -> str:
+    kind = item.get("type")
+    if kind == "wall":
+        return (f"({_fmt_num(item.get('x1'))},{_fmt_num(item.get('y1'))}) -> "
+                f"({_fmt_num(item.get('x2'))},{_fmt_num(item.get('y2'))})  "
+                f"L={_fmt_num(item.get('length'))} H={_fmt_num(item.get('height'))} "
+                f"T={_fmt_num(item.get('thickness'))}")
+    if kind in ("window", "door"):
+        return (f"wall={item.get('owner', '?')} offset={_fmt_num(item.get('offset'))} "
+                f"{_fmt_num(item.get('width'))}x{_fmt_num(item.get('height'))} "
+                f"{item.get('libraryPart', '')}").strip()
+    return f"floor={item.get('floor', '?')} layer={item.get('layer', '?')}"
+
+
+def cmd_list(args) -> int:
+    result = addon_request({"cmd": "list", "type": args.type}, *_addon_params(args))
+    if args.json:
+        _print_json(result)
+        return 0
+    items = result.get("items") or []
+    print(f"list    : {result.get('type', 'all')}  count={result.get('count', len(items))}")
+    print(f"{'type':8} {'guid':36} details")
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        print(f"{str(item.get('type', '?')):8} {str(item.get('guid', '')):36} {_list_details(item)}")
+    return 0
+
+
+def cmd_place_window(args) -> int:
+    values = list(args.args)
+    if args.gui:
+        if len(values) != 2:
+            raise SystemExit("place-window --gui needs: place-window <x> <y> --gui")
+        try:
+            x, y = int(values[0]), int(values[1])
+        except ValueError:
+            raise SystemExit("place-window --gui needs integer client coordinates")
+        return gui_cmd_place_window(argparse.Namespace(x=x, y=y, side=args.side))
+
+    if len(values) != 2:
+        raise SystemExit(
+            'place-window needs: place-window <wallGuid> <offset_mm> [--name "AU Multi Window"]')
+    wall_guid, offset_text = values
+    try:
+        offset = int(offset_text)
+    except ValueError:
+        raise SystemExit("place-window offset must be an integer number of millimetres")
+
+    payload = {"cmd": "place-window", "wall": wall_guid, "offset": offset, "name": args.name}
+    result = addon_request(payload, *_addon_params(args))
+    if args.json:
+        _print_json(result)
+        return 0
+    print(f"window  : {result.get('guid', '?')}  on {result.get('wall', '?')} "
+          f"at {_fmt_num(result.get('offset'))} mm "
+          f"({result.get('libraryPart', '')} "
+          f"{_fmt_num(result.get('width'))}x{_fmt_num(result.get('height'))})")
+    return 0
+
+
+def cmd_set_param(args) -> int:
+    payload = {"cmd": "set-param", "guid": args.guid, "name": args.name, "value": args.value}
+    result = addon_request(payload, *_addon_params(args))
+    if args.json:
+        _print_json(result)
+        return 0
+    print(f"param   : {result.get('guid', '?')} {result.get('name', '?')} = "
+          f"{result.get('value', '?')} "
+          f"({result.get('element', '?')}, param type {result.get('paramType', '?')})")
     return 0
 
 
@@ -826,46 +1010,82 @@ def cmd_click(args) -> int:
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="ac20ctl", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--host", default=None, help="add-on host (default 127.0.0.1)")
+    p.add_argument("--port", type=int, default=None, help="add-on port (default 19720)")
+    p.add_argument("--timeout", type=float, default=None, help="socket timeout in seconds")
     sub = p.add_subparsers(dest="command", required=True)
 
-    sub.add_parser("status", help="is Archicad running, window title, project")
+    # Same options after the subcommand, without overwriting global values when
+    # they are absent. This lets both `ac20ctl --port N status` and
+    # `ac20ctl status --port N` work.
+    addon_opts = argparse.ArgumentParser(add_help=False)
+    addon_opts.add_argument("--host", default=argparse.SUPPRESS)
+    addon_opts.add_argument("--port", type=int, default=argparse.SUPPRESS)
+    addon_opts.add_argument("--timeout", type=float, default=argparse.SUPPRESS)
 
-    s = sub.add_parser("screenshot", help="capture the Archicad window to a PNG")
+    st = sub.add_parser("status", parents=[addon_opts],
+                        help="add-on status (use --gui for the old window status)")
+    st.add_argument("--gui", action="store_true", help="legacy Win32 window status")
+    st.add_argument("--json", action="store_true", help="print the raw JSON result")
+
+    s = sub.add_parser("screenshot", help="capture the Archicad window to a PNG (PrintWindow)")
     s.add_argument("out")
     s.add_argument("--screen", action="store_true",
                    help="screen grab (includes menus/dialogs; needs foreground)")
 
-    sub.add_parser("focus", help="bring the Archicad window to the foreground")
+    sub.add_parser("focus", help="legacy GUI: bring the Archicad window to the foreground")
 
-    k = sub.add_parser("keys", help="send a key spec to Archicad")
+    k = sub.add_parser("keys", help="legacy GUI: send a key spec to Archicad")
     k.add_argument("text")
     k.add_argument("--delay", type=float, default=0.02)
 
-    t = sub.add_parser("tool", help="activate a toolbox tool")
+    t = sub.add_parser("tool", help="legacy GUI: activate a toolbox tool")
     t.add_argument("name", help="arrow, wall, door or window")
 
-    w = sub.add_parser("wall", help="draw a straight wall by typed coordinates")
+    w = sub.add_parser("wall", parents=[addon_opts],
+                       help="create a wall from model coordinates in mm")
     w.add_argument("x1", type=int)
     w.add_argument("y1", type=int)
     w.add_argument("x2", type=int)
     w.add_argument("y2", type=int)
+    w.add_argument("--height", type=int, default=None, help="wall height in mm (add-on only)")
+    w.add_argument("--thickness", type=int, default=None, help="wall thickness in mm (add-on only)")
+    w.add_argument("--gui", action="store_true", help="legacy Win32 tracker backend")
+    w.add_argument("--json", action="store_true", help="print the raw JSON result")
 
-    pw = sub.add_parser("place-window", help="place the active window part on a wall")
-    pw.add_argument("x", type=int, help="client x on the wall")
-    pw.add_argument("y", type=int, help="client y on the wall")
+    l = sub.add_parser("list", parents=[addon_opts],
+                       help="list elements and basic geometry (add-on only)")
+    l.add_argument("type", nargs="?", default="all",
+                   help="wall, window, door, object, slab, roof, column, beam, zone, mesh, all")
+    l.add_argument("--json", action="store_true", help="print the raw JSON result")
+
+    pw = sub.add_parser("place-window", parents=[addon_opts],
+                        help="place a window part on a wall (or legacy x y with --gui)")
+    pw.add_argument("args", nargs="+",
+                    help="wallGuid offset_mm (add-on), or x y (--gui)")
+    pw.add_argument("--name", default="AU Multi Window", help="library part name")
     pw.add_argument("--side", type=int, default=22,
-                    help="pixels toward the exterior for the orientation click")
+                    help="--gui only: pixels toward the exterior for the orientation click")
+    pw.add_argument("--gui", action="store_true", help="legacy Win32 placement")
+    pw.add_argument("--json", action="store_true", help="print the raw JSON result")
 
-    v = sub.add_parser("view", help="switch view: plan, 3d, axo, perspective, elevation")
+    sp = sub.add_parser("set-param", parents=[addon_opts],
+                        help="set a GDL parameter of a placed library-part element")
+    sp.add_argument("guid")
+    sp.add_argument("name")
+    sp.add_argument("value")
+    sp.add_argument("--json", action="store_true", help="print the raw JSON result")
+
+    v = sub.add_parser("view", help="legacy GUI: switch view (plan, 3d, axo, perspective, elevation)")
     v.add_argument("kind")
     v.add_argument("--tab-x", type=int, default=760)
     v.add_argument("--tab-y", type=int, default=104)
 
-    m = sub.add_parser("move", help="move the pointer to client coordinates")
+    m = sub.add_parser("move", help="legacy GUI: move the pointer to client coordinates")
     m.add_argument("x", type=int)
     m.add_argument("y", type=int)
 
-    c = sub.add_parser("click", help="click in Archicad client coordinates")
+    c = sub.add_parser("click", help="legacy GUI: click in Archicad client coordinates")
     c.add_argument("x", type=int)
     c.add_argument("y", type=int)
     c.add_argument("--button", choices=["left", "right"], default="left")
@@ -875,10 +1095,18 @@ def main(argv=None) -> int:
     handlers = {
         "status": cmd_status, "screenshot": cmd_screenshot, "focus": cmd_focus,
         "keys": cmd_keys, "move": cmd_move, "click": cmd_click,
-        "tool": cmd_tool, "wall": cmd_wall, "place-window": cmd_place_window,
+        "tool": cmd_tool, "wall": cmd_wall, "list": cmd_list,
+        "place-window": cmd_place_window, "set-param": cmd_set_param,
         "view": cmd_view,
     }
-    return handlers[args.command](args)
+    try:
+        return handlers[args.command](args)
+    except AddOnError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    except OSError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":
