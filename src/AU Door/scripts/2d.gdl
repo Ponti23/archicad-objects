@@ -1,0 +1,104 @@
+! Plan y = -(3D z). Archicad mirrors the whole symbol with the door.
+pen penContour
+detailPlan = GLOB_SCALE <= 100
+
+if WIDO_REVEAL_SIDE then add2 0, fd - WIDO_FRAME_THICKNESS
+hotspot2 -A/2, 0
+hotspot2  A/2, 0
+
+! Frame jambs.
+if detailPlan then
+	rect2 -_frameW/2, 0, xL, -fd
+	rect2  xR, 0, _frameW/2, -fd
+	line2 xL, 0, xR, 0
+	line2 xL, -fd, xR, -fd
+else
+	line2 xL, 0, xL, -fd
+	line2 xR, 0, xR, -fd
+endif
+
+if isGarage then
+	! Garage: door line across the opening plus side tracks.
+	line2 doorX0, -fd/2, doorX0 + doorW, -fd/2
+	line2 doorX0 - 0.06, -fd/2, doorX0, -fd/2
+	line2 doorX0 + doorW, -fd/2, doorX0 + doorW + 0.06, -fd/2
+else
+	if isCavity then
+		! Leaf plus the wall pocket it slides into.
+		for i = 1 to n
+			lx = leafX[i]
+			lw = leafW[i]
+			rect2 lx, -fd/2, lx + lw, -(fd/2 + lt)
+			! Pocket beyond the opening.
+			if i = 1 then
+				if hingeDir > 0 then
+					rect2 doorX0 - lw, -fd/2 - 0.002, doorX0, -(fd/2 + lt) + 0.002
+				else
+					rect2 doorX0 + doorW, -fd/2 - 0.002, doorX0 + doorW + lw, -(fd/2 + lt) + 0.002
+				endif
+			endif
+		next i
+	else
+		if isSliding then
+			for i = 1 to n
+				lx = leafX[i]
+				lw = leafW[i]
+				rect2 lx, -(leafDepth[i] + lt/2), lx + lw, -(leafDepth[i] + lt/2) + lt
+				if detailPlan and slideDir[i] <> 0 then gosub "arrow"
+			next i
+		else
+			! Hinged and bi-fold: draw each leaf and its swing.
+			for i = 1 to n
+				lx = leafX[i]
+				lw = leafW[i]
+				lz = leafDepth[i]
+				rect2 lx, -lz - lt/2, lx + lw, -lz + lt/2
+				if isHinged and detailPlan then gosub "swing"
+			next i
+			if isBifold and detailPlan then gosub "bifoldLines"
+		endif
+	endif
+endif
+
+! Threshold line on the plan.
+if threshold then
+	line2 doorX0, 0, doorX0 + doorW, 0
+endif
+
+if WIDO_REVEAL_SIDE then del 1
+end
+
+! Swing arc for a hinged leaf. Leaf spans lx..lx+lw at depth lz.
+"swing":
+	hingeX = lx + lw * (1 - hingeDir) / 2
+	latchX = lx + lw * (1 + hingeDir) / 2
+	outward = 1
+	if WIDO_REVEAL_SIDE then outward = -1
+	add2 hingeX, -lz
+	mul2 hingeDir, outward
+	arc2 0, 0, lw, 0, 90
+	line2 lw, 0, lw * cos(90), lw * sin(90)
+	del 2
+return
+
+"bifoldLines":
+	! Fold direction: leaves stack toward the hinge side.
+	for i = 1 to n
+		lx = leafX[i]
+		lw = leafW[i]
+		if i > 1 then
+			line2 lx, -(leafDepth[1] + lt/2), lx, -(leafDepth[1] + lt/2) + lt
+		endif
+	next i
+return
+
+"arrow":
+	sdir = slideDir[i]
+	ah = min(leafW[i] / 8, GLOB_SCALE * 0.0006)
+	ya = -fd - ah
+	x0 = leafX[i] + leafW[i]/2 - sdir * leafW[i]/4
+	x1 = leafX[i] + leafW[i]/2 + sdir * leafW[i]/4
+	line2 x0, ya, x1, ya
+	line2 x1, ya, x1 - sdir * ah, ya + ah/2
+	line2 x1, ya, x1 - sdir * ah, ya - ah/2
+return

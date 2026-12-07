@@ -1,0 +1,152 @@
+values "doorType" "Hinged", "Sliding", "Stacker", "Cavity Slider", "Bifold", "Garage"
+values "cfg" "H", "HH", "Hh", "XO", "OX", "OXO", "XOX", "OXXO", "XXX", "XXXX", "C", "CC", "G"
+values "hingeSide" "Left", "Right"
+values "leafType" "Solid", "Glazed", "Glazed panel"
+values "sidelights" "None", "Left", "Right", "Both"
+values "transomType" "None", "O"
+values "windClass" "", "N1", "N2", "N3", "N4", "N5", "N6", "C1", "C2", "C3", "C4"
+
+dim _balRatings[7]
+_balRatings[1] = ""
+_balRatings[2] = "Low"
+_balRatings[3] = "12.5"
+_balRatings[4] = "19"
+_balRatings[5] = "29"
+_balRatings[6] = "40"
+_balRatings[7] = "FZ"
+values "balRequired", _balRatings
+values "balProduct", _balRatings
+
+_requiredRank = 0
+_productRank = 0
+for i = 2 to vardim1(_balRatings)
+	if balRequired = _balRatings[i] then _requiredRank = i
+	if balProduct = _balRatings[i] then _productRank = i
+next i
+
+_balCheck = ""
+if _requiredRank > 0 and _productRank > 0 then
+	_balCheck = "CHECK"
+	if _productRank >= _requiredRank then _balCheck = "OK"
+endif
+parameters balCheck = _balCheck
+lock "balCheck"
+
+values "A" range [_minWidth, _maxWidth]
+values "B" range [_minHeight, _maxHeight]
+values "leafCount" range [2, 6]
+values "transomH" range [0.2, 1.2]
+values "sidelightWidth" range [0.15, 1.0]
+values "thresholdH" range [0, 0.15]
+values "snapW" range [0.05, 0.5]
+values "snapWAdd" range [-0.1, 0.1]
+values "courseH" range [0.05, 0.3]
+values "studInsetX" range [0, 0.025]
+values "studInsetY" range [0, 0.025]
+values "frameGapX" range [0, 0.025]
+values "frameGapY" range [0, 0.025]
+values "frameWidth" range [0.02, 0.15]
+values "frameDepth" range [0.05, 0.25]
+values "mullionWidth" range [0.02, 0.15]
+values "sashWidth" range [0.02, 0.12]
+values "leafThk" range [0.02, 0.08]
+values "glassThk" range [0.003, 0.03]
+values "overlap" range [0, 0.15]
+values "roomFloorArea" range [0,]
+
+lock "glazedArea", "ventArea", "layoutDescription", "operationCode", "frameSizeMM", "leafSizeMM"
+lock "masonrySizeMM", "studSizeMM", "brickCourseCount", "brickSetout"
+lock "requiredLightArea", "requiredVentArea", "doorAreaCheck"
+if not(hasTransom) then lock "transomH"
+if not(hasSidelights) then lock "sidelightWidth"
+if not(threshold) then lock "thresholdH"
+if not(isBifold) then lock "leafCount"
+if not(brickSnap) then lock "snapW", "snapWAdd", "courseH", "courseDatum", "sillCourse"
+if brickSnap then parameters A = _masonryW, B = _masonryH
+
+! Description and operation codes.
+_hinge = "LH"
+if hingeSide = "Right" then _hinge = "RH"
+
+_description = "Single hinged"
+_operation = "H-" + _hinge
+if isHinged and n = 2 then
+	_description = "Double hinged (pair)"
+	if cfg = "Hh" then _description = "Double hinged (uneven)"
+	_operation = "H-" + _hinge + "-PAIR"
+endif
+if isSliding then
+	_compact = ""
+	_op = ""
+	for i = 1 to n
+		_p = strsub(cfg, i, 1)
+		if _p = "X" then _p = "S"
+		if _p = "O" then _p = "F"
+		_compact = _compact + _p
+		if i > 1 then _op = _op + "-"
+		_op = _op + _p
+	next i
+	if isStacker then _description = "Stacker " + _compact
+	if dt = "Sliding" then _description = "Sliding " + _compact
+	_operation = _op
+endif
+if isCavity then
+	_description = "Cavity slider"
+	_operation = "CS"
+	if n = 2 then
+		_description = "Double cavity slider"
+		_operation = "CS-PAIR"
+	endif
+endif
+if isBifold then
+	_description = "Bi-fold " + str(n, 1, 0) + " leaf"
+	_operation = "BF-" + str(n, 1, 0)
+endif
+if isGarage then
+	_description = "Sectional garage"
+	_operation = "GD"
+endif
+
+if hasTransom then
+	_hl = " fixed"
+	_description = _description + " +" + _hl + " highlight"
+	_operation = _operation + " / F"
+endif
+if hasSidelights then
+	_sl = ""
+	if hasSideLeft then _sl = "left"
+	if hasSideRight then
+		if _sl <> "" then _sl = _sl + "+"
+		_sl = _sl + "right"
+	endif
+	_description = _description + " + sidelight " + _sl
+	_operation = _operation + " / SL"
+endif
+
+_masonrySize = str(_masonryW * 1000, 1, 0) + " x " + str(_masonryH * 1000, 1, 0)
+_studSize = str(_studW * 1000, 1, 0) + " x " + str(_studH * 1000, 1, 0)
+_frameSize = str(_frameW * 1000, 1, 0) + " x " + str(_frameH * 1000, 1, 0)
+_leafSize = str(leafW[1] * 1000, 1, 0)
+if n > 1 then _leafSize = _leafSize + "/" + str(leafW[n] * 1000, 1, 0)
+_leafSize = _leafSize + " x " + str(ih * 1000, 1, 0)
+
+_courseCount = 0
+_brickSize = _masonrySize
+if abs(_masonryH - _nearestCourse * _courseGauge) < _eps then
+	_courseCount = _nearestCourse
+	_brickSize = str(_masonryW * 1000, 1, 0) + " / " + str(_courseCount, 1, 0) + "C"
+endif
+
+_requiredLight = max(0, roomFloorArea) * 0.10
+_requiredVent = max(0, roomFloorArea) * 0.05
+_areaCheck = ""
+if roomFloorArea > 0 then
+	_areaCheck = "CHECK"
+	if gArea + 0.000000001 >= _requiredLight and vArea + 0.000000001 >= _requiredVent then _areaCheck = "PASS"
+endif
+
+parameters glazedArea = gArea, ventArea = vArea,
+	requiredLightArea = _requiredLight, requiredVentArea = _requiredVent, doorAreaCheck = _areaCheck,
+	layoutDescription = _description, operationCode = _operation,
+	masonrySizeMM = _masonrySize, studSizeMM = _studSize, frameSizeMM = _frameSize, leafSizeMM = _leafSize,
+	brickCourseCount = _courseCount, brickSetout = _brickSize

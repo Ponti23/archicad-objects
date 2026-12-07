@@ -1,0 +1,190 @@
+! Master script: layout shared by the 2D, 3D and parameter scripts.
+! Door axes: x along the wall (centred), y up from the floor, z into the wall from the frame face.
+! doorType picks the family; cfg holds the leaf / panel layout:
+!   Hinged  "H" single, "HH" pair, "Hh" uneven pair
+!   Sliding / Stacker  X = slide, O = fixed (XO, OX, OXO, XOX, OXXO, XXX, XXXX)
+!   Cavity Slider      "C" single, "CC" double
+!   Bifold             leafCount leaves (2-6)
+!   Garage             "G" sectional panel-lift
+
+fw = frameWidth
+fd = frameDepth
+mw = mullionWidth
+sw = sashWidth
+lt = leafThk
+gt = min(glassThk, lt)
+
+dt = doorType
+isHinged = dt = "Hinged"
+isSliding = dt = "Sliding" or dt = "Stacker"
+isStacker = dt = "Stacker"
+isCavity = dt = "Cavity Slider"
+isBifold = dt = "Bifold"
+isGarage = dt = "Garage"
+
+n = strlen(cfg)
+if isBifold then n = max(2, min(6, leafCount))
+if isGarage then n = 1
+
+hasTransom = transomType <> "None"
+isGlazed = leafType = "Glazed" or leafType = "Glazed panel" or isSliding or isStacker
+hasSidelights = sidelights <> "None"
+hasSideLeft = sidelights = "Left" or sidelights = "Both"
+hasSideRight = sidelights = "Right" or sidelights = "Both"
+
+hingeDir = 1
+if hingeSide = "Right" then hingeDir = -1
+
+_minWidth = 0.4
+_maxWidth = 6.0
+_minHeight = 0.5
+_maxHeight = 3.6
+_eps = 0.000001
+
+! The existing nominal 86 mm setting gauges to exactly 600 mm over seven courses.
+_courseGauge = courseH
+if abs(courseH - 0.086) < _eps then _courseGauge = 0.6 / 7
+
+_masonryW = A
+_masonryH = B
+_nearestCourse = int(B / _courseGauge + 0.5 + _eps)
+! Resolve native size edits before calculating the frame and schedule in the same pass.
+if brickSnap and GLOB_SCRIPT_TYPE = 5 then
+	_minStep = -int(-(_minWidth - snapWAdd) / snapW + _eps)
+	_maxStep = int((_maxWidth - snapWAdd) / snapW + _eps)
+	_widthStep = int((A - snapWAdd) / snapW + 0.5 + _eps)
+	_masonryW = min(_maxStep, max(_minStep, _widthStep)) * snapW + snapWAdd
+	_minCourse = -int(-_minHeight / _courseGauge + _eps)
+	_maxCourse = int(_maxHeight / _courseGauge + _eps)
+	_nearestCourse = min(_maxCourse, max(_minCourse, _nearestCourse))
+	_masonryH = _nearestCourse * _courseGauge
+endif
+
+_studW = _masonryW - 2 * studInsetX
+_studH = _masonryH - 2 * studInsetY
+_frameW = _studW - 2 * frameGapX
+_frameH = _studH - 2 * frameGapY
+
+iw = _frameW - 2 * fw
+ihAll = _frameH - 2 * fw
+
+! Threshold sits at the floor; a highlight/transom sits above the leaf row.
+thrBase = 0
+if threshold then thrBase = thresholdH
+th = 0
+ih = ihAll - thrBase
+if hasTransom then
+	th = max(0.1, min(transomH, ih - mw - 0.2))
+	ih = ih - th - mw
+endif
+
+xL = -_frameW / 2 + fw
+xR =  _frameW / 2 - fw
+
+! Sidelights reduce the leaf opening width.
+slLeft = 0
+slRight = 0
+if hasSidelights then
+	if hasSideLeft then slLeft = min(sidelightWidth, iw / 3)
+	if hasSideRight then slRight = min(sidelightWidth, iw / 3)
+endif
+doorW = iw - slLeft - slRight
+doorX0 = xL + slLeft
+
+! Leaf / panel widths.
+meetGap = 0.002
+dim leafW[], leafX[], leafDepth[], slideDir[]
+if isHinged then
+	if n = 1 then
+		leafW[1] = doorW
+	else
+		if cfg = "Hh" then
+			leafW[1] = (doorW - meetGap) * 0.6
+			leafW[2] = (doorW - meetGap) * 0.4
+		else
+			leafW[1] = (doorW - meetGap) / 2
+			leafW[2] = (doorW - meetGap) / 2
+		endif
+	endif
+	leafX[1] = doorX0
+	for i = 2 to n
+		leafX[i] = leafX[i - 1] + leafW[i - 1] + meetGap
+	next i
+	for i = 1 to n
+		leafDepth[i] = (fd - lt) / 2
+	next i
+else
+	if isSliding then
+		panelOverlap = overlap
+		overlapCount = n - 1
+		if cfg = "OXXO" then overlapCount = 2
+		cw = (doorW + overlapCount * panelOverlap) / n
+		pitch = cw - panelOverlap
+		zOut = fd / 2 - 0.005 - lt
+		zIn  = fd / 2 + 0.005
+		for i = 1 to n
+			leafW[i] = cw
+			leafX[i] = doorX0 + (i - 1) * pitch
+			if cfg = "OXXO" and i > 2 then leafX[i] = leafX[i] + panelOverlap
+			leafDepth[i] = zOut
+			slideDir[i] = 0
+			if strsub(cfg, i, 1) = "X" then
+				leafDepth[i] = zIn
+				slideDir[i] = -1
+				if i < n then
+					if strsub(cfg, i + 1, 1) = "O" then slideDir[i] = 1
+				endif
+			endif
+		next i
+	else
+		if isCavity or isBifold then
+			for i = 1 to n
+				leafW[i] = doorW / n
+				leafX[i] = doorX0 + (i - 1) * (doorW / n)
+				leafDepth[i] = fd / 2
+			next i
+		else
+			! Garage: one panel across the full opening.
+			leafW[1] = doorW
+			leafX[1] = doorX0
+			leafDepth[1] = fd / 2
+		endif
+	endif
+endif
+
+! Light and ventilation. Light uses visible glass; ventilation uses the openable leaf / panel.
+gArea = 0
+vArea = 0
+if isGarage then
+	! Garage doors are opaque and closed to weather; no glazing area.
+else
+	if isSliding then
+		for i = 1 to n
+			ga = max(0, leafW[i] - 2 * sw) * max(0, ih - 2 * sw)
+			va = 0
+			if strsub(cfg, i, 1) = "X" then va = leafW[i] * ih
+			gArea = gArea + ga
+			vArea = vArea + va
+		next i
+		seamDeduction = 2 * max(0, panelOverlap - sw) - max(0, panelOverlap - 2 * sw)
+		gArea = max(0, gArea - overlapCount * seamDeduction * max(0, ih - 2 * sw))
+	else
+		if isGlazed then
+			for i = 1 to n
+				gArea = gArea + max(0, leafW[i] - 2 * sw) * max(0, ih - 2 * sw)
+				vArea = vArea + leafW[i] * ih
+			next i
+		endif
+	endif
+	if hasTransom then
+		gArea = gArea + max(0, iw - 2 * sw) * max(0, th - 2 * sw)
+	endif
+	if hasSidelights then
+		_slH = ih + (th + mw) * (hasTransom)
+		if hasSideLeft then gArea = gArea + max(0, slLeft - 2 * sw) * max(0, _slH - 2 * sw)
+		if hasSideRight then gArea = gArea + max(0, slRight - 2 * sw) * max(0, _slH - 2 * sw)
+	endif
+endif
+
+! A native setback already moves both script origins. Doors have no exterior sill by default.
+sillProjection = 0

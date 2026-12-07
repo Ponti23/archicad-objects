@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ParamSection>
+	<ParamSectHeader>
+		<AutoHotspots>false</AutoHotspots>
+		<HoleBits>
+			<WDBit_3DFrame/>
+			<WDBit_ThickIsParam/>
+		</HoleBits>
+		<StatBits>
+			<STBit_UIDefault/>
+			<STBit_FixSize/>
+		</StatBits>
+		<WDLeftFrame>0</WDLeftFrame>
+		<WDRightFrame>0</WDRightFrame>
+		<WDTopFrame>0</WDTopFrame>
+		<WDBotFrame>0</WDBotFrame>
+		<LayFlags>65535</LayFlags>
+		<WDMirrorThickness>0</WDMirrorThickness>
+		<WDWallInset>0</WDWallInset>
+	</ParamSectHeader>
+	<Parameters SectVersion="27" SectionFlags="0" SubIdent="0">
+		<Length Name="A">
+			<Description><![CDATA["Masonry opening width"]]></Description>
+			<Fix/>
+			<Value>0.97</Value>
+		</Length>
+		<Length Name="B">
+			<Description><![CDATA["Masonry opening height"]]></Description>
+			<Fix/>
+			<Value>2.4</Value>
+		</Length>
+		<String Name="doorType">
+			<Description><![CDATA["Door family"]]></Description>
+			<Fix/>
+			<Flags>
+				<ParFlg_BoldName/>
+			</Flags>
+			<Value><![CDATA["Hinged"]]></Value>
+		</String>
+		<String Name="cfg">
+			<Description><![CDATA["Leaf / panel layout (H hinged, X slide, O fixed, C cavity)"]]></Description>
+			<Fix/>
+			<Flags>
+				<ParFlg_BoldName/>
+			</Flags>
+			<Value><![CDATA["H"]]></Value>
+		</String>
+		<Integer Name="leafCount">
+			<Description><![CDATA["Bi-fold leaf count (2-6)"]]></Description>
+			<Fix/>
+			<Value>4</Value>
+		</Integer>
+		<String Name="hingeSide">
+			<Description><![CDATA["Hinge side (exterior view)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Left"]]></Value>
+		</String>
+		<String Name="leafType">
+			<Description><![CDATA["Leaf panel type"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Solid"]]></Value>
+		</String>
+		<String Name="sidelights">
+			<Description><![CDATA["Sidelights"]]></Description>
+			<Fix/>
+			<Value><![CDATA["None"]]></Value>
+		</String>
+		<Length Name="sidelightWidth">
+			<Description><![CDATA["Sidelight width"]]></Description>
+			<Fix/>
+			<Value>0.3</Value>
+		</Length>
+		<String Name="transomType">
+			<Description><![CDATA["Highlight / transom on top (None, O fixed glass)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["None"]]></Value>
+		</String>
+		<Length Name="transomH">
+			<Description><![CDATA["Highlight / transom height"]]></Description>
+			<Fix/>
+			<Value>0.4</Value>
+		</Length>
+		<Boolean Name="threshold">
+			<Description><![CDATA["Threshold"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Boolean>
+		<Length Name="thresholdH">
+			<Description><![CDATA["Threshold height"]]></Description>
+			<Fix/>
+			<Value>0.02</Value>
+		</Length>
+		<Length Name="ac_wido_sill">
+			<Description><![CDATA["Reveal depth (frame setback)"]]></Description>
+			<Fix/>
+			<Value>0.05</Value>
+		</Length>
+		<Integer Name="AC_WallContours">
+			<Description><![CDATA["Draw native opening jambs in plan"]]></Description>
+			<Fix/>
+			<Flags>
+				<ParFlg_Hidden/>
+			</Flags>
+			<Value>2</Value>
+		</Integer>
+		<Boolean Name="brickSnap">
+			<Description><![CDATA["Snap size to brickwork"]]></Description>
+			<Fix/>
+			<Flags>
+				<ParFlg_BoldName/>
+			</Flags>
+			<Value>1</Value>
+		</Boolean>
+		<Length Name="snapW">
+			<Description><![CDATA["Width step (half brick + joint)"]]></Description>
+			<Fix/>
+			<Value>0.12</Value>
+		</Length>
+		<Length Name="snapWAdd">
+			<Description><![CDATA["Width added to the brick steps"]]></Description>
+			<Fix/>
+			<Value>0.01</Value>
+		</Length>
+		<Length Name="courseH">
+			<Description><![CDATA["Brick course height (86 mm gauges to 600 mm / 7)"]]></Description>
+			<Fix/>
+			<Value>0.086</Value>
+		</Length>
+		<Length Name="frameWidth">
+			<Description><![CDATA["Frame width"]]></Description>
+			<Fix/>
+			<Value>0.05</Value>
+		</Length>
+		<Length Name="frameDepth">
+			<Description><![CDATA["Frame depth"]]></Description>
+			<Fix/>
+			<Value>0.1</Value>
+		</Length>
+		<Length Name="mullionWidth">
+			<Description><![CDATA["Mullion and transom bar width"]]></Description>
+			<Fix/>
+			<Value>0.05</Value>
+		</Length>
+		<Length Name="sashWidth">
+			<Description><![CDATA["Leaf stile / sash width"]]></Description>
+			<Fix/>
+			<Value>0.045</Value>
+		</Length>
+		<Length Name="leafThk">
+			<Description><![CDATA["Leaf thickness"]]></Description>
+			<Fix/>
+			<Value>0.035</Value>
+		</Length>
+		<Length Name="glassThk">
+			<Description><![CDATA["Glass thickness"]]></Description>
+			<Fix/>
+			<Value>0.006</Value>
+		</Length>
+		<Length Name="overlap">
+			<Description><![CDATA["Sliding panel overlap"]]></Description>
+			<Fix/>
+			<Value>0.045</Value>
+		</Length>
+		<RealNum Name="glazedArea">
+			<Description><![CDATA["NCC light total (m2) - net visible glass"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</RealNum>
+		<RealNum Name="ventArea">
+			<Description><![CDATA["NCC ventilation total (m2) - openable door"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</RealNum>
+		<Material Name="frameMat">
+			<Description><![CDATA["Frame surface"]]></Description>
+			<Fix/>
+			<Value>15</Value>
+		</Material>
+		<Material Name="leafMat">
+			<Description><![CDATA["Leaf panel surface"]]></Description>
+			<Fix/>
+			<Value>13</Value>
+		</Material>
+		<Material Name="glassMat">
+			<Description><![CDATA["Glass surface"]]></Description>
+			<Fix/>
+			<Value>24</Value>
+		</Material>
+		<PenColor Name="penContour">
+			<Description><![CDATA["Plan contour pen"]]></Description>
+			<Fix/>
+			<Value>1</Value>
+		</PenColor>
+		<String Name="layoutDescription">
+			<Description><![CDATA["Door layout description"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Single hinged"]]></Value>
+		</String>
+		<String Name="operationCode">
+			<Description><![CDATA["Operation code (exterior view)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["H-LH"]]></Value>
+		</String>
+		<String Name="typeCode">
+			<Description><![CDATA["Door type code"]]></Description>
+			<Fix/>
+			<Value><![CDATA["D1"]]></Value>
+		</String>
+		<String Name="frameSizeMM">
+			<Description><![CDATA["Frame width x height (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["950 x 2380"]]></Value>
+		</String>
+		<String Name="leafSizeMM">
+			<Description><![CDATA["Leaf width x height (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["850 x 2280"]]></Value>
+		</String>
+		<String Name="glassSpec">
+			<Description><![CDATA["Glass specification"]]></Description>
+			<Fix/>
+			<Value><![CDATA["6.38 lam clear"]]></Value>
+		</String>
+		<String Name="fireRating">
+			<Description><![CDATA["Fire rating (e.g. -/60/30)"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="acousticRating">
+			<Description><![CDATA["Acoustic rating (e.g. Rw 30)"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="hardware">
+			<Description><![CDATA["Hardware set"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="roomId">
+			<Description><![CDATA["Room ID"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<RealNum Name="roomFloorArea">
+			<Description><![CDATA["Room floor area (m2, enter once per room)"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</RealNum>
+		<RealNum Name="requiredLightArea">
+			<Description><![CDATA["Required light area (m2)"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</RealNum>
+		<RealNum Name="requiredVentArea">
+			<Description><![CDATA["Required ventilation area (m2)"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</RealNum>
+		<String Name="doorAreaCheck">
+			<Description><![CDATA["Single-door area check"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<Length Name="studInsetX">
+			<Description><![CDATA["Stud inset at each jamb"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Length>
+		<Length Name="studInsetY">
+			<Description><![CDATA["Stud inset at sill and head (each)"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Length>
+		<Length Name="frameGapX">
+			<Description><![CDATA["Frame fitting gap at each jamb"]]></Description>
+			<Fix/>
+			<Value>0.01</Value>
+		</Length>
+		<Length Name="frameGapY">
+			<Description><![CDATA["Frame fitting gap at sill and head (each)"]]></Description>
+			<Fix/>
+			<Value>0.01</Value>
+		</Length>
+		<String Name="masonrySizeMM">
+			<Description><![CDATA["Masonry opening width x height (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["970 x 2400"]]></Value>
+		</String>
+		<String Name="studSizeMM">
+			<Description><![CDATA["Stud opening width x height (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["970 x 2400"]]></Value>
+		</String>
+		<Integer Name="brickCourseCount">
+			<Description><![CDATA["Masonry height in whole courses (0 = custom height)"]]></Description>
+			<Fix/>
+			<Value>28</Value>
+		</Integer>
+		<String Name="brickSetout">
+			<Description><![CDATA["Brick setout (mm / courses)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["970 / 28C"]]></Value>
+		</String>
+		<Length Name="courseDatum">
+			<Description><![CDATA["Brick course datum above native anchor reference"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Length>
+		<Integer Name="sillCourse">
+			<Description><![CDATA["Masonry sill course above datum"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="gs_ui_current_page">
+			<Description><![CDATA["Current settings page"]]></Description>
+			<Fix/>
+			<Flags>
+				<ParFlg_Hidden/>
+			</Flags>
+			<Value>1</Value>
+		</Integer>
+		<String Name="supplier">
+			<Description><![CDATA["Supplier"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="supplierSeries">
+			<Description><![CDATA["Supplier series"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="productCode">
+			<Description><![CDATA["Product code"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="windClass">
+			<Description><![CDATA["AS 2047 wind class"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="serviceabilityPa">
+			<Description><![CDATA["AS 2047 serviceability (Pa)"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="ultimatePa">
+			<Description><![CDATA["AS 2047 ultimate (Pa)"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="waterPenetrationPa">
+			<Description><![CDATA["AS 2047 water penetration (Pa)"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="as2047Evidence">
+			<Description><![CDATA["AS 2047 evidence reference"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="balRequired">
+			<Description><![CDATA["Required BAL"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="balProduct">
+			<Description><![CDATA["Product BAL"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="balEvidence">
+			<Description><![CDATA["BAL evidence / detail reference"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="screenMesh">
+			<Description><![CDATA["Bushfire screen / mesh"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="balCheck">
+			<Description><![CDATA["BAL rating check"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="nathersUValue">
+			<Description><![CDATA["NatHERS whole-door U-value (W/m²K)"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="nathersSHGC">
+			<Description><![CDATA["NatHERS SHGC"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="nathersOpeningPct">
+			<Description><![CDATA["NatHERS opening (%)"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="nathersCode">
+			<Description><![CDATA["NatHERS product / default code"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="nathersAssessorNotes">
+			<Description><![CDATA["NatHERS assessor target notes"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+	</Parameters>
+</ParamSection>

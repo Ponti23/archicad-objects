@@ -1,0 +1,137 @@
+! A and B make the native wall opening; centre the frame inside the fitting gaps.
+frameOriginZ = 0
+opZ = -0.001
+if WIDO_REVEAL_SIDE then
+	frameOriginZ = WIDO_FRAME_THICKNESS - fd
+	opZ = fd + 0.001
+endif
+add 0, studInsetY + frameGapY, frameOriginZ
+showOperation = GLOB_VIEW_TYPE = 3 or GLOB_VIEW_TYPE = 5 or GLOB_VIEW_TYPE = 6
+
+! Outer frame: a ring around the clear opening.
+material frameMat
+prism_ 10, fd,
+	-_frameW/2, 0, 15,	_frameW/2, 0, 15,	_frameW/2, _frameH, 15,	-_frameW/2, _frameH, 15,	-_frameW/2, 0, -1,
+	xL, fw, 15,		xR, fw, 15,		xR, _frameH-fw, 15,	xL, _frameH-fw, 15,	xL, fw, -1
+
+! Threshold across the door opening at the floor.
+if threshold then
+	material leafMat
+	add xL, 0, 0
+	block iw, thrBase, fd
+	del 1
+endif
+
+! Highlight / transom above the leaf row.
+if hasTransom then
+	material frameMat
+	add xL, fw + ih + thrBase, 0
+	block iw, mw, fd
+	del 1
+	material glassMat
+	add xL + sw, fw + ih + thrBase + mw, (fd - gt) / 2
+	block iw - 2 * sw, th - sw, gt
+	del 1
+endif
+
+! Sidelights: fixed glazing between the frame and the leaf row.
+if hasSidelights then
+	_slH = ih + (th + mw) * (hasTransom)
+	material glassMat
+	if hasSideLeft then
+		add xL, fw + thrBase, (fd - gt) / 2
+		block slLeft, _slH, gt
+		del 1
+	endif
+	if hasSideRight then
+		add xR - slRight, fw + thrBase, (fd - gt) / 2
+		block slRight, _slH, gt
+		del 1
+	endif
+endif
+
+leafY = fw + thrBase
+if isGarage then
+	gosub "garageDoor"
+else
+	for i = 1 to n
+		lx = leafX[i]
+		lw = leafW[i]
+		lz = leafDepth[i]
+		if isSliding then
+			gosub "slidingPanel"
+			if showOperation and slideDir[i] <> 0 then gosub "slidingArrow"
+		else
+			gosub "leaf"
+		endif
+	next i
+endif
+
+del 1
+end
+
+! Solid or glazed leaf. In: lx, leafY, lw, ih (height), lz (depth centre).
+"leaf":
+	add lx, leafY, lz
+	material leafMat
+	if isGlazed and lw > 2 * sw and ih > 2 * sw then
+		prism_ 10, lt,
+			0, 0, 15,		lw, 0, 15,		lw, ih, 15,		0, ih, 15,		0, 0, -1,
+			sw, sw, 15,		lw-sw, sw, 15,	lw-sw, ih-sw, 15,	sw, ih-sw, 15,	sw, sw, -1
+		material glassMat
+		add sw, sw, (lt - gt) / 2
+		block lw - 2*sw, ih - 2*sw, gt
+		del 2
+	else
+		block lw, ih, lt
+		del 1
+	endif
+return
+
+! Sliding / stacking glass panel. In: lx, lw, ih, lz (depth centre).
+"slidingPanel":
+	add lx, leafY, lz
+	material frameMat
+	if lw <= 2 * sw or ih <= 2 * sw then
+		block lw, ih, lt
+		del 1
+		return
+	endif
+	prism_ 10, lt,
+		0, 0, 15,		lw, 0, 15,		lw, ih, 15,		0, ih, 15,		0, 0, -1,
+		sw, sw, 15,		lw-sw, sw, 15,	lw-sw, ih-sw, 15,	sw, ih-sw, 15,	sw, sw, -1
+	material glassMat
+	add sw, sw, (lt - gt) / 2
+	block lw - 2*sw, ih - 2*sw, gt
+	del 2
+return
+
+! Sectional panel-lift garage door: horizontal panels with side tracks.
+"garageDoor":
+	material leafMat
+	nRows = max(4, int(ih / 0.45 + 0.5))
+	rowH = ih / nRows
+	for r = 0 to nRows - 1
+		add doorX0, leafY + r * rowH, (fd - lt) / 2
+		block doorW, rowH - 0.004, lt
+		del 1
+	next r
+	material frameMat
+	trackW = min(0.06, fd / 2)
+	add doorX0 - trackW, leafY, 0
+	block trackW, ih, fd
+	add doorX0 + doorW, leafY, 0
+	block trackW, ih, fd
+	del 2
+return
+
+"slidingArrow":
+	sdir = slideDir[i]
+	ah = min(lw/8, ih/6, 0.0008 * max(1, GLOB_SCALE))
+	yArrow = leafY + ih/2
+	x0 = lx + lw/2 - sdir * lw/4
+	x1 = lx + lw/2 + sdir * lw/4
+	lin_ x0, yArrow, opZ, x1, yArrow, opZ
+	lin_ x1, yArrow, opZ, x1 - sdir * ah, yArrow + ah/2, opZ
+	lin_ x1, yArrow, opZ, x1 - sdir * ah, yArrow - ah/2, opZ
+return
