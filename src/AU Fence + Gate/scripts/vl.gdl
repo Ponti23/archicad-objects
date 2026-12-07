@@ -1,0 +1,27 @@
+values "A" range [0.3, 50]
+values "B" range [0.03, 20]
+values "ZZYZX" range [0.3, 10]
+values "elementType" "Profiled steel panel", "Timber paling", "Pool fence", "Slat screen"
+values "sizeMode" "Standard", "Custom"
+values "postSpacing" range [0.35, 5]
+values "gateType" "None", "Single", "Double", "Sliding"
+values "gateWidth" range [0.45, 6]
+values "gatePosition" range [0, 100]
+values "gateHand" "Left", "Right"
+values "gateGap" range [0.01, 0.15]
+values "groundGap" range [0, 0.25]
+values "infillGap" range [0, 0.2]
+values "panelBays" range [0, 200]
+lock "typeCode", "description", "sizeMM", "gateOperation", "gateOpeningMM", "panelBays", "poolReview"
+if sizeMode = "Standard" then lock "A", "B", "ZZYZX"
+_size = str(_width * 1000, 1, 0) + " x " + str(_depth * 1000, 1, 0) + " x " + str(_height * 1000, 1, 0)
+parameters A = _width, B = _depth, ZZYZX = _height,
+    typeCode = _code, description = elementType, sizeMM = _size
+if gateType = "None" then lock "gateWidth", "gatePosition", "gateHand", "reverseSwing", "gateGap"
+if gateType = "Sliding" then lock "reverseSwing"
+if not(_pool) then lock "showNcz", "poolSideFlip"
+if not(_pool) and _code <> "F-SL" then lock "infillGap"
+_operation = "None"
+if _gate then _operation = gateType
+_openingMM = str(_opening*1000,1,0)
+parameters gateOperation = _operation, gateOpeningMM = _openingMM, panelBays = _totalBays, poolReview = _review

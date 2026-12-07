@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ParamSection>
+	<ParamSectHeader>
+		<AutoHotspots>false</AutoHotspots>
+		<StatBits>
+			<STBit_UIDefault/>
+			<STBit_FixSize/>
+		</StatBits>
+		<WDLeftFrame>0</WDLeftFrame>
+		<WDRightFrame>0</WDRightFrame>
+		<WDTopFrame>0</WDTopFrame>
+		<WDBotFrame>0</WDBotFrame>
+		<LayFlags>65535</LayFlags>
+		<WDMirrorThickness>0</WDMirrorThickness>
+		<WDWallInset>0</WDWallInset>
+	</ParamSectHeader>
+	<Parameters SectVersion="27" SectionFlags="0" SubIdent="0">
+		<Length Name="A">
+			<Description><![CDATA["Width / run"]]></Description>
+			<Fix/>
+			<Value>4.8</Value>
+		</Length>
+		<Length Name="B">
+			<Description><![CDATA["Depth"]]></Description>
+			<Fix/>
+			<Value>0.1</Value>
+		</Length>
+		<Length Name="ZZYZX">
+			<Description><![CDATA["Height"]]></Description>
+			<Fix/>
+			<Value>1.8</Value>
+		</Length>
+		<String Name="elementType">
+			<Description><![CDATA["Type"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Profiled steel panel"]]></Value>
+		</String>
+		<String Name="sizeMode">
+			<Description><![CDATA["Dimensions"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Standard"]]></Value>
+		</String>
+		<Length Name="postSpacing">
+			<Description><![CDATA["Maximum post centres"]]></Description>
+			<Fix/>
+			<Value>2.4</Value>
+		</Length>
+		<String Name="gateType">
+			<Description><![CDATA["Gate operation"]]></Description>
+			<Fix/>
+			<Value><![CDATA["None"]]></Value>
+		</String>
+		<Length Name="gateWidth">
+			<Description><![CDATA["Clear gate opening"]]></Description>
+			<Fix/>
+			<Value>0.95</Value>
+		</Length>
+		<Integer Name="gatePosition">
+			<Description><![CDATA["Gate position along run (%)"]]></Description>
+			<Fix/>
+			<Value>50</Value>
+		</Integer>
+		<String Name="gateHand">
+			<Description><![CDATA["Hinge / sliding direction"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Left"]]></Value>
+		</String>
+		<Boolean Name="reverseSwing">
+			<Description><![CDATA["Swing to opposite side"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Boolean>
+		<Length Name="gateGap">
+			<Description><![CDATA["Gate edge / meeting gap"]]></Description>
+			<Fix/>
+			<Value>0.025</Value>
+		</Length>
+		<Length Name="groundGap">
+			<Description><![CDATA["Gap to level ground"]]></Description>
+			<Fix/>
+			<Value>0.045</Value>
+		</Length>
+		<Length Name="infillGap">
+			<Description><![CDATA["Clear gap between pickets / slats"]]></Description>
+			<Fix/>
+			<Value>0.08</Value>
+		</Length>
+		<Boolean Name="showNcz">
+			<Description><![CDATA["Show pool barrier review zone"]]></Description>
+			<Fix/>
+			<Value>1</Value>
+		</Boolean>
+		<Boolean Name="poolSideFlip">
+			<Description><![CDATA["Pool side along positive Y"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Boolean>
+		<Material Name="panelSurface">
+			<Description><![CDATA["Infill surface"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Material>
+		<Material Name="postSurface">
+			<Description><![CDATA["Post / frame surface"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Material>
+		<String Name="fenceNotes">
+			<Description><![CDATA["Fence and gate notes"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="typeCode">
+			<Description><![CDATA["Schedule type code"]]></Description>
+			<Fix/>
+			<Value><![CDATA["F-ST"]]></Value>
+		</String>
+		<String Name="description">
+			<Description><![CDATA["Schedule type"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Profiled steel panel"]]></Value>
+		</String>
+		<String Name="sizeMM">
+			<Description><![CDATA["Schedule size (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["4800 x 100 x 1800"]]></Value>
+		</String>
+		<String Name="gateOperation">
+			<Description><![CDATA["Schedule gate operation"]]></Description>
+			<Fix/>
+			<Value><![CDATA["None"]]></Value>
+		</String>
+		<String Name="gateOpeningMM">
+			<Description><![CDATA["Schedule clear gate width (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["0"]]></Value>
+		</String>
+		<Integer Name="panelBays">
+			<Description><![CDATA["Schedule fence bays"]]></Description>
+			<Fix/>
+			<Value>2</Value>
+		</Integer>
+		<String Name="poolReview">
+			<Description><![CDATA["Schedule pool review"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+	</Parameters>
+</ParamSection>

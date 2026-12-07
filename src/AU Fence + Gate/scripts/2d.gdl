@@ -1,0 +1,59 @@
+hotspot2 0, 0
+hotspot2 _width, _depth
+for side = 1 to 2
+    if side = 1 or _gate then
+        line2 _start[side], _depth/2, _start[side]+_run[side]+_post, _depth/2
+        if GLOB_SCALE <= 100 then
+            rect2 _start[side], 0, _start[side]+_run[side]+_post, _depth
+            _step = _run[side]/max(1,_bays[side])
+            for bay = 0 to _bays[side]
+                _x = _start[side] + bay*_step
+                rect2 _x, 0, _x+_post, _depth
+            next bay
+        endif
+    endif
+next side
+if _gate then
+    _dir = 1
+    if reverseSwing then _dir = -1
+    _axis = _depth/2
+    if gateType = "Sliding" then
+        _arrow = _gateLeft
+        _tail = _gateRight
+        if gateHand = "Right" then
+            _arrow = _gateRight
+            _tail = _gateLeft
+        endif
+        line2 _tail, _axis, _arrow, _axis
+        line2 _arrow, _axis, _arrow+(_tail-_arrow)*.17, _axis+_opening*.12
+        line2 _arrow, _axis, _arrow+(_tail-_arrow)*.17, _axis-_opening*.12
+    else
+        if gateHand = "Left" or _leaves = 2 then
+            _hinge = _gateLeft+_edge
+            add2 _hinge, _axis
+            mul2 1, _dir
+            arc2 0,0,_leaf,0,90
+            line2 0,0,0,_leaf
+            del 2
+        endif
+        if gateHand = "Right" or _leaves = 2 then
+            _hinge = _gateRight-_edge
+            add2 _hinge, _axis
+            mul2 -1, _dir
+            arc2 0,0,_leaf,0,90
+            line2 0,0,0,_leaf
+            del 2
+        endif
+    endif
+endif
+if _pool and showNcz then
+    _inside = _depth
+    _outside = -.9
+    if poolSideFlip then
+        _inside = 0
+        _outside = _depth+.9
+    endif
+    rect2 0, _inside, _width, _outside
+    text2 0, _outside, "Pool NCZ review extent"
+endif
+if _review <> "" then text2 0, GLOB_SCALE*.004+_depth, _review

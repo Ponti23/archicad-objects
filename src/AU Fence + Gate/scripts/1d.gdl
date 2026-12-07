@@ -1,0 +1,83 @@
+_width = 4.8
+_depth = 0.1
+_height = 1.8
+_code = "F-ST"
+if elementType = "Timber paling" then
+    _width = 4.8
+    _depth = 0.1
+    _height = 1.8
+    _code = "F-TP"
+endif
+if elementType = "Pool fence" then
+    _width = 4.8
+    _depth = 0.055
+    _height = 1.2
+    _code = "F-P"
+endif
+if elementType = "Slat screen" then
+    _width = 4.8
+    _depth = 0.09
+    _height = 1.8
+    _code = "F-SL"
+endif
+if sizeMode = "Custom" then
+    _width = A
+    _depth = B
+    _height = ZZYZX
+endif
+_pool = _code = "F-P"
+_post = min(_depth,.09)
+_gate = gateType <> "None" and (_width - 2*_post) >= .45
+_opening = 0
+_gateLeft = 0
+_gateRight = 0
+dim _start[2], _run[2], _bays[2]
+_start[1] = 0
+_run[1] = _width-_post
+_start[2] = 0
+_run[2] = 0
+if _gate then
+    _opening = min(gateWidth,_width-2*_post)
+    _remaining = _width - _opening - 2*_post
+    _run[1] = _remaining * gatePosition / 100
+    _run[2] = _remaining - _run[1]
+    ! Skip fragments that would be narrower than a post.
+    if _run[1] <= _post then
+        _run[1] = 0
+        _run[2] = _remaining
+    endif
+    if _run[2] <= _post then
+        _run[1] = _remaining
+        _run[2] = 0
+    endif
+    _gateLeft = _run[1] + _post
+    _gateRight = _gateLeft + _opening
+    _start[2] = _gateRight
+endif
+_totalBays = 0
+for side = 1 to 2
+    _bays[side] = 0
+    if _run[side] > _post then _bays[side] = max(1,-int(-(_run[side]/postSpacing-.000001)))
+    _totalBays = _totalBays + _bays[side]
+next side
+_leaves = 1
+if gateType = "Double" then _leaves = 2
+_edge = min(gateGap,_opening/(_leaves+1)*.7)
+_leaf = (_opening-(_leaves+1)*_edge)/_leaves
+_infillH = max(.02,_height-groundGap)
+_maxGap = groundGap
+if _pool then _maxGap = max(_maxGap,infillGap,_edge)
+_review = ""
+if _pool then
+    _review = "REVIEW pool NCZ"
+    if _height < 1.199999 then _review = _review + " / CHECK height"
+    if _maxGap > .100001 then _review = _review + " / CHECK gap"
+    if _gate then _review = _review + " / CHECK gate hardware and operation"
+endif
+if gateType <> "None" and not(_gate) then _review = _review + " / CHECK gate width"
+if _gate and _opening < gateWidth-.000001 then _review = _review + " / CHECK gate width"
+if _gate and gateType = "Sliding" then
+    _slideRoom = _run[1]
+    if gateHand = "Right" then _slideRoom = _run[2]
+    if _slideRoom < _leaf then _review = _review + " / CHECK sliding runback"
+endif

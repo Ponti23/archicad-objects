@@ -1,0 +1,77 @@
+resol 24
+for side = 1 to 2
+    if side = 1 or _gate then
+        _step = _run[side]/max(1,_bays[side])
+        if postSurface > 0 then material postSurface
+        for bay = 0 to _bays[side]
+            addx _start[side]+bay*_step
+            block _post,_depth,_height
+            del 1
+        next bay
+        _span = _step-_post
+        for bay = 0 to _bays[side]-1
+            add _start[side]+bay*_step+_post,0,groundGap
+            gosub "infill"
+            del 1
+        next bay
+    endif
+next side
+if _gate then
+    _span = _leaf
+    for leaf = 1 to _leaves
+        add _gateLeft+_edge+(leaf-1)*(_leaf+_edge),0,groundGap
+        gosub "infill"
+        if postSurface > 0 then material postSurface
+        _edgeFrame = min(.04,_span*.2)
+        block _edgeFrame,_depth,_infillH
+        addx _span-_edgeFrame
+        block _edgeFrame,_depth,_infillH
+        del 2
+    next leaf
+endif
+end
+
+"infill":
+    if postSurface > 0 then material postSurface
+    if _code <> "F-ST" then
+        addz _infillH*.12
+        block _span,_depth*.45,min(.04,_infillH*.1)
+        addz _infillH*.71
+        block _span,_depth*.45,min(.04,_infillH*.1)
+        del 2
+    endif
+    if panelSurface > 0 then material panelSurface
+    if _code = "F-SL" then
+        _rows = max(1,-int(-(_infillH/(.09+infillGap))))
+        _slatH = _infillH/_rows-min(infillGap,_infillH/_rows*.65)
+        for slat = 0 to _rows-1
+            add 0,_depth*.4,slat*_infillH/_rows
+            block _span,_depth*.35,_slatH
+            del 1
+        next slat
+    else
+        _board = .1
+        _gap = .006
+        if _code = "F-P" then
+            _board = .019
+            _gap = infillGap
+        endif
+        if _code = "F-ST" then
+            _board = .08
+            _gap = 0
+            block _span,_depth*.12,_infillH
+        endif
+        _boards = max(1,-int(-(_span/(_board+_gap))))
+        _pitch = _span/_boards
+        _gap = min(_gap,_pitch*.85)
+        for picket = 0 to _boards-1
+            add picket*_pitch+_gap/2,_depth*.12,0
+            if _code = "F-ST" then
+                prism 4,_infillH, 0,0, _pitch*.16,_depth*.25, _pitch*.38,_depth*.25, _pitch*.54,0
+            else
+                block _pitch-_gap,_depth*.44,_infillH
+            endif
+            del 1
+        next picket
+    endif
+return

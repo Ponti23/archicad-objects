@@ -18,6 +18,7 @@ Status key: ✅ done, ⏳ not tested live (needs Archicad 20), ➡️ next.
 | B2.3 | AU Electrical Legend | ✅ | ✅ | ✅ | ⏳ |
 | B2.4 | AU Roof Accessory | ✅ | ✅ | ✅ | ⏳ |
 | B2.5 | AU Balustrade | ✅ | ✅ | ✅ | ⏳ |
+| B2.6 | AU Fence + Gate | ✅ | ✅ | ✅ | ⏳ |
 
 ## AU Door (D1-D7)
 
@@ -50,7 +51,7 @@ plan/section display. ✅
 
 ## Not tested live
 
-None of the four families has been placed in the owner's Archicad 20
+None of the listed families has been placed in the owner's Archicad 20
 (optional live proof was not run so the running Archicad 20 stayed open).
 Each GSM round-trips through the Archicad 20 converter and its schedule math
 is verified against the Archicad 20 GDL interpreter in `tests/`.

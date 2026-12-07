@@ -197,3 +197,9 @@ Place PV arrays, solar and heat-pump hot water, fixed, vented and tubular skylig
 ## AU Balustrade
 
 Model frameless or semi-framed glass, vertical balusters, wire and solid infill with an optional top handrail. Deck and stair presets use 1000 and 865 mm respectively. For stairs, enter signed rise over the object's horizontal run. Schedule the largest modeled opening, number of bays and review flags. Check the project-specific barrier and non-climbable zone requirements separately.
+
+## AU Fence + Gate
+
+Model profiled steel (Colorbond-style), timber paling, pool and slat fences. Choose post centres and integrate a single, double or sliding gate with its own opening, location and handing. Pool mode defaults to 1200 mm and flags height and gap issues. The optional plan band identifies the side to review for pool non-climbable zones. Verify actual site levels, zones and gate hardware against the applicable WA requirements.
+
+See [WA Rules for Pools and Spas](https://www.wa.gov.au/government/publications/rules-pools-and-spas).
