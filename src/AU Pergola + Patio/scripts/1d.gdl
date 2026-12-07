@@ -1,0 +1,41 @@
+_width = 4.8
+_depth = 3
+_height = 2.4
+_code = "PP-F"
+if elementType = "Skillion" then
+    _width = 4.8
+    _depth = 3
+    _height = 2.4
+    _code = "PP-S"
+endif
+if elementType = "Gable" then
+    _width = 4.8
+    _depth = 3.6
+    _height = 2.4
+    _code = "PP-G"
+endif
+if sizeMode = "Custom" then
+    _width = A
+    _depth = B
+    _height = ZZYZX
+endif
+
+_attached = supportType = "Attached at Y=0"
+_post = min(postSize,_width*.2,_depth*.2)
+_pitch = slope
+if _code = "PP-F" then _pitch = 0
+_gable = _code = "PP-G"
+_span = _depth/2
+if not(_gable) then _span = _depth
+_rise = _span*tan(_pitch)
+_endRise = _rise
+if _gable then _endRise = 0
+_roof = roofCover <> "Open rafters"
+_roofT = .025
+if roofCover = "Insulated panel" then _roofT = .075
+if roofCover = "Polycarbonate" then _roofT = .012
+_postBays = max(1,-int(-((_width-_post)/postSpacing-.000001)))
+_rafterBays = max(1,-int(-((_width-_post)/rafterSpacing-.000001)))
+_posts = (_postBays+1)*(2-_attached)
+_slopeLength = _span/cos(_pitch)
+_beam = min(beamDepth,_height*.4)

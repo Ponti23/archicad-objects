@@ -26,6 +26,7 @@ Status key: ✅ done, ⏳ not tested live (needs Archicad 20), ➡️ next.
 | B3.5 | AU Vehicle + Parking | ✅ | ✅ | ✅ | ⏳ |
 | B3.6 | AU Site Item | ✅ | ✅ | ✅ | ⏳ |
 | B3.7 | AU Landscape | ✅ | ✅ | ✅ | ⏳ |
+| B3.8 | AU Pergola + Patio | ✅ | ✅ | ✅ | ⏳ |
 
 ## AU Door (D1-D7)
 

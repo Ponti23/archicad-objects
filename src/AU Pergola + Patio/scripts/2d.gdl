@@ -1,0 +1,19 @@
+hotspot2 0, 0
+hotspot2 _width, _depth
+
+rect2 0,0,_width,_depth
+if _gable then line2 0,_depth/2,_width,_depth/2
+if _attached then line2 0,_post/2,_width,_post/2
+for j = _attached to 1
+    for i = 0 to _postBays
+        _x = i*(_width-_post)/_postBays
+        _y = j*(_depth-_post)
+        rect2 _x,_y,_x+_post,_y+_post
+    next i
+next j
+if GLOB_SCALE <= 100 then
+    for i = 0 to _rafterBays
+        _x = _post/2+i*(_width-_post)/_rafterBays
+        line2 _x,0,_x,_depth
+    next i
+endif

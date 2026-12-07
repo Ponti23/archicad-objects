@@ -1,0 +1,27 @@
+values "A" range [0.01, 100]
+values "B" range [0.01, 100]
+values "ZZYZX" range [0.01, 50]
+values "elementType" "Flat", "Skillion", "Gable"
+values "sizeMode" "Standard", "Custom"
+values "supportType" "Freestanding", "Attached at Y=0"
+values "roofCover" "Open rafters", "Profiled steel (Colorbond type)", "Insulated panel", "Polycarbonate"
+values "postSpacing" range [0.35, 6]
+values "rafterSpacing" range [0.15, 2]
+values "postSize" range [0.04, 0.22]
+values "beamDepth" range [0.06, 0.45]
+values "slope" range [1, 40]
+if sizeMode = "Standard" then lock "A", "B", "ZZYZX"
+lock "typeCode", "description", "sizeMM"
+_size = str(_width * 1000, 1, 0) + " x " + str(_depth * 1000, 1, 0) + " x " + str(_height * 1000, 1, 0)
+parameters A = _width, B = _depth, ZZYZX = _height,
+    typeCode = _code, description = elementType, sizeMM = _size
+lock "postCount"
+parameters postCount = str(_posts,1,0)
+lock "rafterCount"
+parameters rafterCount = str(_rafterBays+1,1,0)
+lock "roofPitch"
+parameters roofPitch = str(_pitch,1,0)
+lock "roofMaterial"
+parameters roofMaterial = roofCover
+lock "supportLayout"
+parameters supportLayout = supportType

@@ -231,3 +231,7 @@ Round and slimline water tanks, AC condenser, rotary and fold-down clotheslines,
 ## AU Landscape
 
 Tree, shrub and palm symbols with editable canopy diameters, lawn and garden edging, and paving pads with stack- or running-bond tile grids. Schedule the overall size, nominal plan area and paving pattern.
+
+## AU Pergola + Patio
+
+Flat, skillion and gable pergolas and patios. Set eaves height, pitch, post and rafter centres, member sizes, and attachment along local Y=0. Roof options include open rafters, profiled steel, insulated panels and polycarbonate. Schedule roof cover, support, pitch and member counts. The plan describes the eaves footprint.

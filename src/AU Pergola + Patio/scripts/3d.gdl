@@ -1,0 +1,52 @@
+resol 24
+
+for j = 0 to 1
+    _z = _height+j*_endRise
+    _y = j*(_depth-_post)
+    if j >= _attached then
+        for i = 0 to _postBays
+            add i*(_width-_post)/_postBays,_y,0
+            block _post,_post,_z-_beam
+            del 1
+        next i
+    endif
+    _beamZ = _z
+    if j = 1 and not(_gable) then _beamZ = _height+_y*tan(_pitch)
+    add 0,_y,_beamZ-_beam
+    block _width,_post,_beam
+    del 1
+next j
+_angle = _pitch
+_startY = 0
+_startZ = _height
+gosub "roofPlane"
+if _gable then
+    _angle = -_pitch
+    _startY = _span
+    _startZ = _height+_rise
+    gosub "roofPlane"
+endif
+end
+"roofPlane":
+add 0,_startY,_startZ
+rotx _angle
+_rafterHeight = min(.14,_beam)
+for i = 0 to _rafterBays
+    addx _post*.25+i*(_width-_post)/_rafterBays
+    block _post*.5,_slopeLength,_rafterHeight
+    del 1
+next i
+if _roof then
+    addz _rafterHeight
+    block _width,_slopeLength,_roofT
+    if roofCover = "Profiled steel (Colorbond type)" then
+        for k = 1 to int(_width/.18)
+            add k*.18-.01,0,_roofT
+            block .01,_slopeLength,.012
+            del 1
+        next k
+    endif
+    del 1
+endif
+del 2
+return

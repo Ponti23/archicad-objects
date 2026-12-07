@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ParamSection>
+	<ParamSectHeader>
+		<AutoHotspots>false</AutoHotspots>
+		<StatBits>
+			<STBit_UIDefault />
+			<STBit_FixSize />
+		</StatBits>
+		<WDLeftFrame>0</WDLeftFrame>
+		<WDRightFrame>0</WDRightFrame>
+		<WDTopFrame>0</WDTopFrame>
+		<WDBotFrame>0</WDBotFrame>
+		<LayFlags>65535</LayFlags>
+		<WDMirrorThickness>0</WDMirrorThickness>
+		<WDWallInset>0</WDWallInset>
+	</ParamSectHeader>
+	<Parameters SectVersion="27" SectionFlags="0" SubIdent="0">
+		<Length Name="A">
+			<Description><![CDATA["Width"]]></Description>
+			<Fix />
+			<Value>4.8</Value>
+		</Length>
+		<Length Name="B">
+			<Description><![CDATA["Depth"]]></Description>
+			<Fix />
+			<Value>3</Value>
+		</Length>
+		<Length Name="ZZYZX">
+			<Description><![CDATA["Height"]]></Description>
+			<Fix />
+			<Value>2.4</Value>
+		</Length>
+		<String Name="elementType">
+			<Description><![CDATA["Type"]]></Description>
+			<Fix />
+			<Value><![CDATA["Flat"]]></Value>
+		</String>
+		<String Name="sizeMode">
+			<Description><![CDATA["Dimensions"]]></Description>
+			<Fix />
+			<Value><![CDATA["Standard"]]></Value>
+		</String>
+		<String Name="typeCode">
+			<Description><![CDATA["Schedule type code"]]></Description>
+			<Fix />
+			<Value><![CDATA["PP-F"]]></Value>
+		</String>
+		<String Name="description">
+			<Description><![CDATA["Schedule type"]]></Description>
+			<Fix />
+			<Value><![CDATA["Flat"]]></Value>
+		</String>
+		<String Name="sizeMM">
+			<Description><![CDATA["Schedule size (mm)"]]></Description>
+			<Fix />
+			<Value><![CDATA["4800 x 3000 x 2400"]]></Value>
+		</String>
+		<String Name="notes">
+			<Description><![CDATA["Schedule notes"]]></Description>
+			<Fix />
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="supportType">
+			<Description><![CDATA["Support arrangement"]]></Description>
+			<Fix />
+			<Value><![CDATA["Freestanding"]]></Value>
+		</String>
+		<String Name="roofCover">
+			<Description><![CDATA["Roof cover"]]></Description>
+			<Fix />
+			<Value><![CDATA["Open rafters"]]></Value>
+		</String>
+		<Length Name="postSpacing">
+			<Description><![CDATA["Maximum post centres"]]></Description>
+			<Fix />
+			<Value>2.4</Value>
+		</Length>
+		<Length Name="rafterSpacing">
+			<Description><![CDATA["Maximum rafter centres"]]></Description>
+			<Fix />
+			<Value>0.6</Value>
+		</Length>
+		<Length Name="postSize">
+			<Description><![CDATA["Post width and depth"]]></Description>
+			<Fix />
+			<Value>0.1</Value>
+		</Length>
+		<Length Name="beamDepth">
+			<Description><![CDATA["Beam depth"]]></Description>
+			<Fix />
+			<Value>0.19</Value>
+		</Length>
+		<Integer Name="slope">
+			<Description><![CDATA["Pitch (degrees)"]]></Description>
+			<Fix />
+			<Value>10</Value>
+		</Integer>
+		<String Name="postCount">
+			<Description><![CDATA["Schedule posts"]]></Description>
+			<Fix />
+			<Value><![CDATA["6"]]></Value>
+		</String>
+		<String Name="rafterCount">
+			<Description><![CDATA["Schedule rafter lines"]]></Description>
+			<Fix />
+			<Value><![CDATA["9"]]></Value>
+		</String>
+		<String Name="roofPitch">
+			<Description><![CDATA["Schedule pitch (degrees)"]]></Description>
+			<Fix />
+			<Value><![CDATA["0"]]></Value>
+		</String>
+		<String Name="roofMaterial">
+			<Description><![CDATA["Schedule roof cover"]]></Description>
+			<Fix />
+			<Value><![CDATA["Open rafters"]]></Value>
+		</String>
+		<String Name="supportLayout">
+			<Description><![CDATA["Schedule support"]]></Description>
+			<Fix />
+			<Value><![CDATA["Freestanding"]]></Value>
+		</String>
+	</Parameters>
+</ParamSection>
