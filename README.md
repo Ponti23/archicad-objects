@@ -227,3 +227,7 @@ B85 and B99 passenger vehicles, ute, bin trolley, parking bay and garage clearan
 ## AU Site Item
 
 Round and slimline water tanks, AC condenser, rotary and fold-down clotheslines, letterbox, 120/240/360 L bins, gas meter, external hot water unit and rainwater head. Tank presets calculate nominal cylinder or box volume from litres. Custom mode sets the tank envelope directly. Toggle a plan service allowance where needed.
+
+## AU Landscape
+
+Tree, shrub and palm symbols with editable canopy diameters, lawn and garden edging, and paving pads with stack- or running-bond tile grids. Schedule the overall size, nominal plan area and paving pattern.

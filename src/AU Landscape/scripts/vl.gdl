@@ -1,0 +1,18 @@
+values "A" range [0.01, 100]
+values "B" range [0.01, 100]
+values "ZZYZX" range [0.01, 50]
+values "elementType" "Tree", "Shrub", "Palm", "Lawn edge", "Garden edge", "Paving pad"
+values "sizeMode" "Standard", "Custom"
+values "canopy" range [0.2, 30]
+values "tilePattern" "Stack bond", "Running bond"
+values "tileLength" range [0.08, 2]
+values "tileWidth" range [0.08, 2]
+if sizeMode = "Standard" then lock "A", "B", "ZZYZX"
+lock "typeCode", "description", "sizeMM"
+_size = str(_width * 1000, 1, 0) + " x " + str(_depth * 1000, 1, 0) + " x " + str(_height * 1000, 1, 0)
+parameters A = _width, B = _depth, ZZYZX = _height,
+    typeCode = _code, description = elementType, sizeMM = _size
+lock "areaM2"
+parameters areaM2 = _area
+lock "pavingPattern"
+parameters pavingPattern = _pattern

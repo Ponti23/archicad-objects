@@ -1,0 +1,50 @@
+_width = 5
+_depth = 5
+_height = 5.5
+_code = "LS-T"
+if elementType = "Shrub" then
+    _width = 1.2
+    _depth = 1.2
+    _height = 1
+    _code = "LS-S"
+endif
+if elementType = "Palm" then
+    _width = 3.2
+    _depth = 3.2
+    _height = 5
+    _code = "LS-P"
+endif
+if elementType = "Lawn edge" then
+    _width = 3
+    _depth = 0.09
+    _height = 0.075
+    _code = "LS-L"
+endif
+if elementType = "Garden edge" then
+    _width = 3
+    _depth = 0.15
+    _height = 0.15
+    _code = "LS-G"
+endif
+if elementType = "Paving pad" then
+    _width = 3
+    _depth = 2.4
+    _height = 0.06
+    _code = "LS-V"
+endif
+if sizeMode = "Custom" then
+    _width = A
+    _depth = B
+    _height = ZZYZX
+endif
+
+_plant = _code = "LS-T" or _code = "LS-S" or _code = "LS-P"
+if _plant and sizeMode = "Standard" and overrideCanopy then
+    _width = canopy
+    _depth = canopy
+endif
+_area = 0
+if _plant then _area = PI*_width*_depth/4
+if _code = "LS-V" then _area = _width*_depth
+_pattern = ""
+if _code = "LS-V" then _pattern = tilePattern

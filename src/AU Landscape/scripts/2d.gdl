@@ -1,0 +1,44 @@
+hotspot2 0, 0
+hotspot2 _width, _depth
+
+if _plant then
+    add2 _width/2,_depth/2
+    mul2 1,_depth/_width
+    _rad = _width/2
+    circle2 0,0,_rad
+    if GLOB_SCALE <= 100 then
+        _spokes = 8
+        if _code = "LS-S" then _spokes = 5
+        for i = 1 to _spokes
+            rot2 i*360/_spokes
+            if _code = "LS-P" then
+                line2 0,0,_rad,0
+                line2 _rad,0,_rad*.55,_rad*.17
+            else
+                arc2 _rad*.55,0,_rad*.32,-90,90
+            endif
+            del 1
+        next i
+        circle2 0,0,_rad*.1
+    endif
+    del 2
+else
+    rect2 0,0,_width,_depth
+    if _code = "LS-V" and GLOB_SCALE <= 100 then
+        for i = 0 to int(_depth/tileWidth)
+            _y = i*tileWidth
+            if i > 0 then line2 0,_y,_width,_y
+            _shift = 0
+            if tilePattern = "Running bond" then _shift = (i mod 2)*tileLength/2
+            for j = 0 to int(_width/tileLength)
+                _x = j*tileLength+_shift
+                if _x > 0 and _x < _width and _y < _depth then line2 _x,_y,_x,min(_depth,_y+tileWidth)
+            next j
+        next i
+    endif
+    if _code <> "LS-V" and GLOB_SCALE <= 100 then
+        for i = 1 to int(_width/.4)
+            line2 i*.4,0,i*.4,_depth
+        next i
+    endif
+endif
