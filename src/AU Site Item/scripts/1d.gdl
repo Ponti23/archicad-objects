@@ -1,0 +1,91 @@
+_width = 1.382
+_depth = 1.382
+_height = 2
+_code = "SI-TR"
+if elementType = "Slimline tank" then
+    _width = 2.5
+    _depth = 0.6
+    _height = 2
+    _code = "SI-TS"
+endif
+if elementType = "AC condenser" then
+    _width = 0.9
+    _depth = 0.35
+    _height = 0.7
+    _code = "SI-AC"
+endif
+if elementType = "Rotary clothesline" then
+    _width = 3.2
+    _depth = 3.2
+    _height = 2
+    _code = "SI-CR"
+endif
+if elementType = "Fold-down clothesline" then
+    _width = 2.4
+    _depth = 0.75
+    _height = 1.8
+    _code = "SI-CF"
+endif
+if elementType = "Letterbox" then
+    _width = 0.32
+    _depth = 0.36
+    _height = 1.05
+    _code = "SI-LB"
+endif
+if elementType = "120 L wheelie bin" then
+    _width = 0.48
+    _depth = 0.55
+    _height = 0.94
+    _code = "SI-B1"
+endif
+if elementType = "240 L wheelie bin" then
+    _width = 0.58
+    _depth = 0.74
+    _height = 1.06
+    _code = "SI-B2"
+endif
+if elementType = "360 L wheelie bin" then
+    _width = 0.62
+    _depth = 0.86
+    _height = 1.12
+    _code = "SI-B3"
+endif
+if elementType = "Gas meter" then
+    _width = 0.44
+    _depth = 0.24
+    _height = 0.45
+    _code = "SI-G"
+endif
+if elementType = "External hot water unit" then
+    _width = 0.54
+    _depth = 0.35
+    _height = 0.75
+    _code = "SI-H"
+endif
+if elementType = "Rainwater head" then
+    _width = 0.28
+    _depth = 0.22
+    _height = 0.32
+    _code = "SI-R"
+endif
+if sizeMode = "Custom" then
+    _width = A
+    _depth = B
+    _height = ZZYZX
+endif
+
+_tank = _code = "SI-TR" or _code = "SI-TS"
+if _tank and sizeMode = "Standard" then
+    if _code = "SI-TR" then
+        _width = 2*sqr(tankLitres/(1000*PI*_height))
+        _depth = _width
+    else
+        _width = tankLitres/(1000*_height*_depth)
+    endif
+endif
+_capacity = 0
+if _tank then _capacity = tankLitres
+if _code = "SI-B1" then _capacity = 120
+if _code = "SI-B2" then _capacity = 240
+if _code = "SI-B3" then _capacity = 360
+_bin = _code = "SI-B1" or _code = "SI-B2" or _code = "SI-B3"

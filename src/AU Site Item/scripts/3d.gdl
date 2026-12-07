@@ -1,0 +1,69 @@
+resol 24
+
+if _code = "SI-TR" then
+    add _width/2,_depth/2,0
+    muly _depth/_width
+    cylind _height,_width/2
+    del 2
+    end
+endif
+if _code = "SI-CR" or _code = "SI-CF" then
+    if _code = "SI-CR" then
+        add _width/2,_depth/2,0
+        cylind _height,.035
+        for i = 1 to 4
+            rotz i*90
+            lin_ 0,0,_height,_width/2,0,_height
+            for j = 1 to 4
+                _s = _width*j/8
+                lin_ _s,0,_height,0,_s,_height
+            next j
+            del 1
+        next i
+        del 1
+    else
+        for i = 0 to 1
+            lin_ i*_width,0,_height*.8,i*_width,_depth,_height
+        next i
+        for i = 0 to 4
+            lin_ 0,i*_depth/4,_height,_width,i*_depth/4,_height
+        next i
+    endif
+    end
+endif
+if _code = "SI-LB" then
+    add _width*.42,_depth*.42,0
+    block _width*.16,_depth*.16,_height*.72
+    del 1
+    addz _height*.72
+    block _width,_depth,_height*.28
+    del 1
+    end
+endif
+if _bin then
+    add _width*.08,_depth*.06,0
+    block _width*.84,_depth*.88,_height*.94
+    del 1
+    addz _height*.94
+    block _width,_depth,_height*.06
+    del 1
+    for i = 0 to 1
+        add i*_width*.85,_depth*.18,_height*.08
+        roty 90
+        cylind _width*.15,_height*.08
+        del 2
+    next i
+    end
+endif
+block _width,_depth,_height
+if _code = "SI-AC" then
+    add _width*.45,0,_height*.53
+    rotx 90
+    cylind min(.025,_depth*.1),min(_width,_height)*.34
+    del 2
+endif
+if _code = "SI-R" or _code = "SI-H" or _code = "SI-G" then
+    add _width*.5,_depth*.5,-_height*.15
+    cylind _height*.15,min(_width,_depth)*.16
+    del 1
+endif

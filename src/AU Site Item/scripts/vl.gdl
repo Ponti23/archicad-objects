@@ -1,0 +1,16 @@
+values "A" range [0.01, 100]
+values "B" range [0.01, 100]
+values "ZZYZX" range [0.01, 50]
+values "elementType" "Round tank", "Slimline tank", "AC condenser", "Rotary clothesline", "Fold-down clothesline", "Letterbox", "120 L wheelie bin", "240 L wheelie bin", "360 L wheelie bin", "Gas meter", "External hot water unit", "Rainwater head"
+values "sizeMode" "Standard", "Custom"
+values "tankLitres" range [250, 50000]
+values "serviceGap" range [0, 5]
+if sizeMode = "Standard" then lock "A", "B", "ZZYZX"
+lock "typeCode", "description", "sizeMM"
+_size = str(_width * 1000, 1, 0) + " x " + str(_depth * 1000, 1, 0) + " x " + str(_height * 1000, 1, 0)
+parameters A = _width, B = _depth, ZZYZX = _height,
+    typeCode = _code, description = elementType, sizeMM = _size
+lock "capacityL"
+parameters capacityL = str(_capacity,1,0)
+lock "serviceMM"
+parameters serviceMM = str(serviceGap*showService*1000,1,0)

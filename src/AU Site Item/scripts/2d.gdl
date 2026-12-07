@@ -1,0 +1,35 @@
+hotspot2 0, 0
+hotspot2 _width, _depth
+
+if _code = "SI-TR" or _code = "SI-CR" then
+    add2 _width/2,_depth/2
+    mul2 1,_depth/_width
+    circle2 0,0,_width/2
+    if GLOB_SCALE <= 100 then
+        if _code = "SI-TR" then
+            circle2 0,0,_width*.45
+        else
+            for i = 1 to 4
+                add2 0,0
+                rot2 i*90
+                line2 0,0,_width*.5,0
+                line2 _width*.22,0,0,_width*.22
+                del 2
+            next i
+        endif
+    endif
+    del 2
+else
+    rect2 0,0,_width,_depth
+    if GLOB_SCALE <= 100 then
+        if _code = "SI-CF" then
+            for i = 1 to 4
+                line2 0,_depth*i/5,_width,_depth*i/5
+            next i
+        else
+            line2 0,_depth*.82,_width,_depth*.82
+            text2 _width*.1,_depth*.42,_code
+        endif
+    endif
+endif
+if showService then rect2 -serviceGap,-serviceGap,_width+serviceGap,_depth+serviceGap

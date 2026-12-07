@@ -223,3 +223,7 @@ Beds in five Australian sizes, two- and three-seat sofas, handed L sofa, dining 
 ## AU Vehicle + Parking
 
 B85 and B99 passenger vehicles, ute, bin trolley, parking bay and garage clearance. Use standalone bay and garage envelopes or overlay one on a vehicle. The screening checks use the displayed reference envelopes and flag vehicles that exceed them. Confirm the applicable AS 2890.1 classification, site conditions and obstructions.
+
+## AU Site Item
+
+Round and slimline water tanks, AC condenser, rotary and fold-down clotheslines, letterbox, 120/240/360 L bins, gas meter, external hot water unit and rainwater head. Tank presets calculate nominal cylinder or box volume from litres. Custom mode sets the tank envelope directly. Toggle a plan service allowance where needed.
