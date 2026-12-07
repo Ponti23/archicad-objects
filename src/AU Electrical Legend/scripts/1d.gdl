@@ -1,0 +1,10 @@
+_width = 1.4
+_depth = 0.1
+_height = 0.05
+_code = "ELEC-LEG"
+if sizeMode = "Custom" then
+    _width = A
+    _depth = B
+    _height = ZZYZX
+endif
+_total = qty1 + qty2 + qty3 + qty4 + qty5 + qty6 + qty7 + qty8 + qty9 + qty10 + qty11 + qty12 + qty13 + qty14 + qty15 + qty16 + qty17 + qty18 + qty19 + qty20 + qty21 + qty22

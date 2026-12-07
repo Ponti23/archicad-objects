@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ParamSection>
+	<ParamSectHeader>
+		<AutoHotspots>false</AutoHotspots>
+		<StatBits>
+			<STBit_UIDefault/>
+			<STBit_FixSize/>
+		</StatBits>
+		<WDLeftFrame>0</WDLeftFrame>
+		<WDRightFrame>0</WDRightFrame>
+		<WDTopFrame>0</WDTopFrame>
+		<WDBotFrame>0</WDBotFrame>
+		<LayFlags>65535</LayFlags>
+		<WDMirrorThickness>0</WDMirrorThickness>
+		<WDWallInset>0</WDWallInset>
+	</ParamSectHeader>
+	<Parameters SectVersion="27" SectionFlags="0" SubIdent="0">
+		<Length Name="A">
+			<Description><![CDATA["Width / run"]]></Description>
+			<Fix/>
+			<Value>1.4</Value>
+		</Length>
+		<Length Name="B">
+			<Description><![CDATA["Depth"]]></Description>
+			<Fix/>
+			<Value>0.1</Value>
+		</Length>
+		<Length Name="ZZYZX">
+			<Description><![CDATA["Height"]]></Description>
+			<Fix/>
+			<Value>0.05</Value>
+		</Length>
+		<String Name="elementType">
+			<Description><![CDATA["Type"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Electrical legend"]]></Value>
+		</String>
+		<String Name="sizeMode">
+			<Description><![CDATA["Dimensions"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Standard"]]></Value>
+		</String>
+		<Boolean Name="usedOnly">
+			<Description><![CDATA["Show only types with a count"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Boolean>
+		<Integer Name="qty1">
+			<Description><![CDATA["Count - GPO single"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty2">
+			<Description><![CDATA["Count - GPO double"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty3">
+			<Description><![CDATA["Count - GPO weatherproof"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty4">
+			<Description><![CDATA["Count - Downlight"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty5">
+			<Description><![CDATA["Count - Batten"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty6">
+			<Description><![CDATA["Count - Pendant"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty7">
+			<Description><![CDATA["Count - Wall light"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty8">
+			<Description><![CDATA["Count - Exhaust fan"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty9">
+			<Description><![CDATA["Count - Ceiling fan"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty10">
+			<Description><![CDATA["Count - Switch 1 gang"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty11">
+			<Description><![CDATA["Count - Switch 2 gang"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty12">
+			<Description><![CDATA["Count - Switch 3 gang"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty13">
+			<Description><![CDATA["Count - Switch 4 gang"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty14">
+			<Description><![CDATA["Count - Switch 2-way"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty15">
+			<Description><![CDATA["Count - Smoke alarm interconnected"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty16">
+			<Description><![CDATA["Count - Data"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty17">
+			<Description><![CDATA["Count - TV"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty18">
+			<Description><![CDATA["Count - Phone"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty19">
+			<Description><![CDATA["Count - Meter box"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty20">
+			<Description><![CDATA["Count - Switchboard"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty21">
+			<Description><![CDATA["Count - HWU isolator"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<Integer Name="qty22">
+			<Description><![CDATA["Count - External light"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+		<String Name="typeCode">
+			<Description><![CDATA["Schedule type code"]]></Description>
+			<Fix/>
+			<Value><![CDATA["ELEC-LEG"]]></Value>
+		</String>
+		<String Name="description">
+			<Description><![CDATA["Schedule type"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Electrical legend"]]></Value>
+		</String>
+		<String Name="sizeMM">
+			<Description><![CDATA["Schedule size (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["1400 x 100 x 50"]]></Value>
+		</String>
+		<Integer Name="quantityTotal">
+			<Description><![CDATA["Legend total"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Integer>
+	</Parameters>
+</ParamSection>

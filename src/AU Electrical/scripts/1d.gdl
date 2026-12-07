@@ -1,0 +1,135 @@
+_width = 0.1
+_depth = 0.1
+_height = 0.05
+_code = "GPO1"
+if elementType = "GPO double" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "GPO2"
+endif
+if elementType = "GPO weatherproof" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "GPO-WP"
+endif
+if elementType = "Downlight" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "DL"
+endif
+if elementType = "Batten" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "BL"
+endif
+if elementType = "Pendant" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "PL"
+endif
+if elementType = "Wall light" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "WL"
+endif
+if elementType = "Exhaust fan" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "EF"
+endif
+if elementType = "Ceiling fan" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "CF"
+endif
+if elementType = "Switch 1 gang" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "S1"
+endif
+if elementType = "Switch 2 gang" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "S2"
+endif
+if elementType = "Switch 3 gang" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "S3"
+endif
+if elementType = "Switch 4 gang" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "S4"
+endif
+if elementType = "Switch 2-way" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "S2W"
+endif
+if elementType = "Smoke alarm interconnected" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "SA-I"
+endif
+if elementType = "Data" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "DATA"
+endif
+if elementType = "TV" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "TV"
+endif
+if elementType = "Phone" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "TEL"
+endif
+if elementType = "Meter box" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "MB"
+endif
+if elementType = "Switchboard" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "SB"
+endif
+if elementType = "HWU isolator" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "HWU-I"
+endif
+if elementType = "External light" then
+    _width = 0.1
+    _depth = 0.1
+    _height = 0.05
+    _code = "EL"
+endif
+if sizeMode = "Custom" then
+    _width = A
+    _depth = B
+    _height = ZZYZX
+endif

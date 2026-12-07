@@ -14,6 +14,8 @@ Status key: ✅ done, ⏳ not tested live (needs Archicad 20), ➡️ next.
 | 4 | AU Cornice | ✅ | ✅ | ✅ | ⏳ |
 | B2.1 | AU Sanitary | ✅ | ✅ | ✅ | ⏳ |
 | B2.2 | AU Appliance | ✅ | ✅ | ✅ | ⏳ |
+| B2.3 | AU Electrical | ✅ | ✅ | ✅ | ⏳ |
+| B2.3 | AU Electrical Legend | ✅ | ✅ | ✅ | ⏳ |
 
 ## AU Door (D1-D7)
 

@@ -1,0 +1,35 @@
+values "A" range [0.1, 50]
+values "B" range [0.1, 20]
+values "ZZYZX" range [0.05, 10]
+values "elementType" "Electrical legend"
+values "sizeMode" "Standard", "Custom"
+values "qty1" range [0, 9999]
+values "qty2" range [0, 9999]
+values "qty3" range [0, 9999]
+values "qty4" range [0, 9999]
+values "qty5" range [0, 9999]
+values "qty6" range [0, 9999]
+values "qty7" range [0, 9999]
+values "qty8" range [0, 9999]
+values "qty9" range [0, 9999]
+values "qty10" range [0, 9999]
+values "qty11" range [0, 9999]
+values "qty12" range [0, 9999]
+values "qty13" range [0, 9999]
+values "qty14" range [0, 9999]
+values "qty15" range [0, 9999]
+values "qty16" range [0, 9999]
+values "qty17" range [0, 9999]
+values "qty18" range [0, 9999]
+values "qty19" range [0, 9999]
+values "qty20" range [0, 9999]
+values "qty21" range [0, 9999]
+values "qty22" range [0, 9999]
+values "quantityTotal" range [0, 999999]
+lock "typeCode", "description", "sizeMM", "quantityTotal"
+if sizeMode = "Standard" then lock "A", "B", "ZZYZX"
+_size = str(_width * 1000, 1, 0) + " x " + str(_depth * 1000, 1, 0) + " x " + str(_height * 1000, 1, 0)
+parameters A = _width, B = _depth, ZZYZX = _height,
+    typeCode = _code, description = elementType, sizeMM = _size
+lock "elementType", "sizeMode"
+parameters quantityTotal = _total

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ParamSection>
+	<ParamSectHeader>
+		<AutoHotspots>false</AutoHotspots>
+		<StatBits>
+			<STBit_UIDefault/>
+			<STBit_FixSize/>
+		</StatBits>
+		<WDLeftFrame>0</WDLeftFrame>
+		<WDRightFrame>0</WDRightFrame>
+		<WDTopFrame>0</WDTopFrame>
+		<WDBotFrame>0</WDBotFrame>
+		<LayFlags>65535</LayFlags>
+		<WDMirrorThickness>0</WDMirrorThickness>
+		<WDWallInset>0</WDWallInset>
+	</ParamSectHeader>
+	<Parameters SectVersion="27" SectionFlags="0" SubIdent="0">
+		<Length Name="A">
+			<Description><![CDATA["Width / run"]]></Description>
+			<Fix/>
+			<Value>0.1</Value>
+		</Length>
+		<Length Name="B">
+			<Description><![CDATA["Depth"]]></Description>
+			<Fix/>
+			<Value>0.1</Value>
+		</Length>
+		<Length Name="ZZYZX">
+			<Description><![CDATA["Height"]]></Description>
+			<Fix/>
+			<Value>0.05</Value>
+		</Length>
+		<String Name="elementType">
+			<Description><![CDATA["Type"]]></Description>
+			<Fix/>
+			<Value><![CDATA["GPO single"]]></Value>
+		</String>
+		<String Name="sizeMode">
+			<Description><![CDATA["Dimensions"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Standard"]]></Value>
+		</String>
+		<Length Name="mountHeight">
+			<Description><![CDATA["Mount height"]]></Description>
+			<Fix/>
+			<Value>0.3</Value>
+		</Length>
+		<Boolean Name="showHeight">
+			<Description><![CDATA["Annotate mounting height on detailed plans"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Boolean>
+		<String Name="circuitRef">
+			<Description><![CDATA["Circuit / interconnected group"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="typeCode">
+			<Description><![CDATA["Schedule type code"]]></Description>
+			<Fix/>
+			<Value><![CDATA["GPO1"]]></Value>
+		</String>
+		<String Name="description">
+			<Description><![CDATA["Schedule type"]]></Description>
+			<Fix/>
+			<Value><![CDATA["GPO single"]]></Value>
+		</String>
+		<String Name="sizeMM">
+			<Description><![CDATA["Schedule size (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["100 x 100 x 50"]]></Value>
+		</String>
+	</Parameters>
+</ParamSection>

@@ -1,0 +1,32 @@
+values "A" range [0.02, 50]
+values "B" range [0.02, 20]
+values "ZZYZX" range [0.005, 10]
+values "elementType" "GPO single",
+    "GPO double",
+    "GPO weatherproof",
+    "Downlight",
+    "Batten",
+    "Pendant",
+    "Wall light",
+    "Exhaust fan",
+    "Ceiling fan",
+    "Switch 1 gang",
+    "Switch 2 gang",
+    "Switch 3 gang",
+    "Switch 4 gang",
+    "Switch 2-way",
+    "Smoke alarm interconnected",
+    "Data",
+    "TV",
+    "Phone",
+    "Meter box",
+    "Switchboard",
+    "HWU isolator",
+    "External light"
+values "sizeMode" "Standard", "Custom"
+values "mountHeight" range [0, 8]
+lock "typeCode", "description", "sizeMM"
+if sizeMode = "Standard" then lock "A", "B", "ZZYZX"
+_size = str(_width * 1000, 1, 0) + " x " + str(_depth * 1000, 1, 0) + " x " + str(_height * 1000, 1, 0)
+parameters A = _width, B = _depth, ZZYZX = _height,
+    typeCode = _code, description = elementType, sizeMM = _size

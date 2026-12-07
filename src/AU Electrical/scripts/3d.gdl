@@ -1,0 +1,4 @@
+resol 24
+add -_width/2, -_depth/2, mountHeight
+block _width, _depth, _height
+del 1

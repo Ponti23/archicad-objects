@@ -183,3 +183,9 @@ WC, basin, shower, bath, laundry trough and kitchen sink variants with standard 
 ## AU Appliance
 
 Model gas and induction cooktops, ovens, rangehoods, dishwashers, fridge spaces, washers, dryers and microwaves. Standard modules and custom dimensions are available. Set side, rear and top clearances for fridge spaces and add a clearance note for the schedule. Schedule type, width in millimetres, fuel and clearance notes.
+
+## AU Electrical
+
+Place GPO, lighting, switching, interconnected smoke alarm, communications, board, isolator and exterior light symbols. Use a circuit reference to identify an interconnected group and set mounting height when required.
+
+Place **AU Electrical Legend** for a symbol key and count table. In Archicad 20, create an Element Interactive Schedule filtered to Library Part Name AU Electrical. Add its library part parameters typeCode and description plus Quantity, and enable Merge Uniform Items. Use this schedule directly on layouts for live quantities, or transfer its grouped quantities into the legend object's count fields and refresh them after project changes. The legend object supports all symbols or used symbols only.
