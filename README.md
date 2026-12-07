@@ -179,3 +179,7 @@ length and projection/drop schedule fields.
 ## AU Sanitary
 
 WC, basin, shower, bath, laundry trough and kitchen sink variants with standard or custom sizes. Configure shower screens and tiled shower fall markers, sink bowls and drainer side. Enable the editable AS 1428 reference clearance overlay for plan coordination. Enter project-specific dimensions and fixture notes before scheduling.
+
+## AU Appliance
+
+Model gas and induction cooktops, ovens, rangehoods, dishwashers, fridge spaces, washers, dryers and microwaves. Standard modules and custom dimensions are available. Set side, rear and top clearances for fridge spaces and add a clearance note for the schedule. Schedule type, width in millimetres, fuel and clearance notes.

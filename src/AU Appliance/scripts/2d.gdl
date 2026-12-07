@@ -1,0 +1,28 @@
+hotspot2 0, 0
+hotspot2 _width, _depth
+rect2 0, 0, _width, _depth
+if _code = "FR" and showGap then rect2 -sideGap, -rearGap, _width + sideGap, _depth
+if GLOB_SCALE <= 100 then
+    if _top then
+        for i = 1 to _burners
+            gosub "burnerPosition"
+            circle2 _x, _y, _r
+            if _gas then
+                line2 _x - _r, _y, _x + _r, _y
+                line2 _x, _y - _r, _x, _y + _r
+            endif
+        next i
+    else
+        if _code = "WM-T" or _code = "DR-T" then rect2 _width*.12, _depth*.2, _width*.88, _depth*.85
+        if _code = "FR" then line2 0, _depth*.87, _width, _depth*.87
+        text2 _width*.15, _depth*.5, _code
+    endif
+endif
+end
+"burnerPosition":
+    _x = _width * (.23 + .54 * (i > 2))
+    _y = _depth * (.30 + .4 * (i = 2 or i = 4))
+    if i = 5 then _x = _width / 2
+    if i = 5 then _y = _depth / 2
+    _r = min(_width * .11, _depth * .17)
+return

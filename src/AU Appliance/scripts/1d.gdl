@@ -1,0 +1,103 @@
+_width = 0.6
+_depth = 0.52
+_height = 0.055
+_code = "CT-G6"
+if elementType = "Cooktop gas 900" then
+    _width = 0.9
+    _depth = 0.52
+    _height = 0.055
+    _code = "CT-G9"
+endif
+if elementType = "Cooktop induction 600" then
+    _width = 0.6
+    _depth = 0.52
+    _height = 0.055
+    _code = "CT-I6"
+endif
+if elementType = "Cooktop induction 900" then
+    _width = 0.9
+    _depth = 0.52
+    _height = 0.055
+    _code = "CT-I9"
+endif
+if elementType = "Oven under-bench" then
+    _width = 0.6
+    _depth = 0.57
+    _height = 0.6
+    _code = "OV-U"
+endif
+if elementType = "Oven wall" then
+    _width = 0.6
+    _depth = 0.57
+    _height = 0.6
+    _code = "OV-W"
+endif
+if elementType = "Rangehood" then
+    _width = 0.9
+    _depth = 0.5
+    _height = 0.65
+    _code = "RH"
+endif
+if elementType = "Dishwasher" then
+    _width = 0.6
+    _depth = 0.6
+    _height = 0.82
+    _code = "DW"
+endif
+if elementType = "Fridge space" then
+    _width = 0.9
+    _depth = 0.75
+    _height = 1.8
+    _code = "FR"
+endif
+if elementType = "Washer front load" then
+    _width = 0.6
+    _depth = 0.65
+    _height = 0.85
+    _code = "WM-F"
+endif
+if elementType = "Washer top load" then
+    _width = 0.6
+    _depth = 0.65
+    _height = 1.02
+    _code = "WM-T"
+endif
+if elementType = "Dryer front load" then
+    _width = 0.6
+    _depth = 0.65
+    _height = 0.85
+    _code = "DR-F"
+endif
+if elementType = "Dryer top load" then
+    _width = 0.6
+    _depth = 0.65
+    _height = 1.02
+    _code = "DR-T"
+endif
+if elementType = "Washer and dryer stacked" then
+    _width = 0.6
+    _depth = 0.65
+    _height = 1.7
+    _code = "WD"
+endif
+if elementType = "Microwave" then
+    _width = 0.6
+    _depth = 0.4
+    _height = 0.38
+    _code = "MW"
+endif
+if sizeMode = "Custom" then
+    _width = A
+    _depth = B
+    _height = ZZYZX
+endif
+_family = strsub(_code, 1, 2)
+_top = _family = "CT"
+_gas = strsub(_code, 1, 4) = "CT-G"
+_lift = 0
+if _code = "OV-W" or _code = "RH" then _lift = equipmentLift
+_fuel = "Electric"
+if _gas then _fuel = "Gas"
+if _code = "FR" then _fuel = ""
+_burners = 4
+if _width >= .85 then _burners = 5

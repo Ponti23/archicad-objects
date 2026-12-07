@@ -1,0 +1,64 @@
+resol 24
+if _lift > 0 then addz _lift
+if _code = "FR" then
+    if showGap then
+        lin_ -sideGap, -rearGap, 0, -sideGap, -rearGap, _height + topGap
+        lin_ _width + sideGap, -rearGap, 0, _width + sideGap, -rearGap, _height + topGap
+        lin_ -sideGap, -rearGap, _height + topGap, _width + sideGap, -rearGap, _height + topGap
+    endif
+    lin_ 0, 0, 0, 0, _depth, 0
+    lin_ _width, 0, 0, _width, _depth, 0
+    end
+endif
+if _code = "RH" then
+    block _width, _depth, _height * .18
+    add _width*.32, _depth*.16, _height*.18
+    block _width*.36, _depth*.56, _height*.82
+    del 1
+else
+    block _width, _depth, _height
+endif
+if _top then
+    for i = 1 to _burners
+        _x = _width * (.23 + .54 * (i > 2))
+        _y = _depth * (.30 + .4 * (i = 2 or i = 4))
+        if i = 5 then _x = _width / 2
+        if i = 5 then _y = _depth / 2
+        _r = min(_width * .11, _depth * .17)
+        add _x, _y, _height
+        if _gas then
+            cylind .018, _r * .45
+            add -.005, -_r, .018
+            block .01, _r * 2, .012
+            add -_r + .005, _r - .005, 0
+            block _r * 2, .01, .012
+            del 2
+        else
+            circle _r
+        endif
+        del 1
+    next i
+endif
+if _family = "OV" or _code = "DW" or _code = "MW" then
+    add _width*.08, _depth, _height*.12
+    block _width*.84, .012, _height*.66
+    addz _height*.64
+    block _width*.84, .025, min(.025, _height*.08)
+    del 2
+endif
+if _code = "WM-F" or _code = "DR-F" or _code = "WD" then
+    _units = 1 + (_code = "WD")
+    for i = 1 to _units
+        add _width / 2, _depth, _height * (i - .5) / _units
+        rotx -90
+        cylind .025, min(_width, _height/_units) * .34
+        del 2
+    next i
+    if _units = 2 then lin_ 0, _depth, _height/2, _width, _depth, _height/2
+endif
+if _code = "WM-T" or _code = "DR-T" then
+    add _width*.1, _depth*.2, _height
+    block _width*.8, _depth*.7, .015
+    del 1
+endif
+if _lift > 0 then del 1

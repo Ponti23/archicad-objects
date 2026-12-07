@@ -13,6 +13,7 @@ Status key: ✅ done, ⏳ not tested live (needs Archicad 20), ➡️ next.
 | 3 | AU Gutter + Downpipe + Fascia | ✅ | ✅ | ✅ | ⏳ |
 | 4 | AU Cornice | ✅ | ✅ | ✅ | ⏳ |
 | B2.1 | AU Sanitary | ✅ | ✅ | ✅ | ⏳ |
+| B2.2 | AU Appliance | ✅ | ✅ | ✅ | ⏳ |
 
 ## AU Door (D1-D7)
 

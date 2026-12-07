@@ -1,0 +1,33 @@
+values "A" range [0.1, 50]
+values "B" range [0.1, 20]
+values "ZZYZX" range [0.05, 10]
+values "elementType" "Cooktop gas 600",
+    "Cooktop gas 900",
+    "Cooktop induction 600",
+    "Cooktop induction 900",
+    "Oven under-bench",
+    "Oven wall",
+    "Rangehood",
+    "Dishwasher",
+    "Fridge space",
+    "Washer front load",
+    "Washer top load",
+    "Dryer front load",
+    "Dryer top load",
+    "Washer and dryer stacked",
+    "Microwave"
+values "sizeMode" "Standard", "Custom"
+values "equipmentLift" range [0, 4]
+values "sideGap" range [0, 0.5]
+values "rearGap" range [0, 0.5]
+values "topGap" range [0, 0.5]
+values "widthMM" range [100, 50000]
+lock "typeCode", "description", "sizeMM", "fuelType", "widthMM"
+if sizeMode = "Standard" then lock "A", "B", "ZZYZX"
+_size = str(_width * 1000, 1, 0) + " x " + str(_depth * 1000, 1, 0) + " x " + str(_height * 1000, 1, 0)
+parameters A = _width, B = _depth, ZZYZX = _height,
+    typeCode = _code, description = elementType, sizeMM = _size
+if _code <> "OV-W" and _code <> "RH" then lock "equipmentLift"
+if _code <> "FR" then lock "sideGap", "rearGap", "topGap", "showGap"
+_widthMM = int(_width * 1000 + .5)
+parameters fuelType = _fuel, widthMM = _widthMM
