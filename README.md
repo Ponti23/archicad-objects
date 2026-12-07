@@ -215,3 +215,7 @@ Built-in robes, linen cupboards and open walk-in modules. Standard depth is 600 
 ## AU Bathroom Accessory
 
 Towel rail, robe hook, toilet roll holder, mirror, shaving cabinet, straight, angled and L grab rails, and a shower niche marker. Set mounting height and custom dimensions. Grab rail modes give an AS 1428.1 grip, stand-off and mounting layout review prompt. Schedule the accessory type, size, height and review text.
+
+## AU Furniture
+
+Beds in five Australian sizes, two- and three-seat sofas, handed L sofa, dining sets for four, six or eight, desk, armchair and TV unit. Toggle the plan clearance and set its offset. Dining dimensions describe the table. The clearance outline accounts for the chairs.

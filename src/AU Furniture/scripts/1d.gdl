@@ -1,0 +1,104 @@
+_width = 0.92
+_depth = 1.88
+_height = 0.55
+_code = "FU-BS"
+if elementType = "King single bed" then
+    _width = 1.07
+    _depth = 2.03
+    _height = 0.55
+    _code = "FU-BKS"
+endif
+if elementType = "Double bed" then
+    _width = 1.38
+    _depth = 1.88
+    _height = 0.55
+    _code = "FU-BD"
+endif
+if elementType = "Queen bed" then
+    _width = 1.53
+    _depth = 2.03
+    _height = 0.55
+    _code = "FU-BQ"
+endif
+if elementType = "King bed" then
+    _width = 1.83
+    _depth = 2.03
+    _height = 0.55
+    _code = "FU-BK"
+endif
+if elementType = "2-seat sofa" then
+    _width = 1.6
+    _depth = 0.9
+    _height = 0.85
+    _code = "FU-S2"
+endif
+if elementType = "3-seat sofa" then
+    _width = 2.1
+    _depth = 0.9
+    _height = 0.85
+    _code = "FU-S3"
+endif
+if elementType = "L sofa" then
+    _width = 2.65
+    _depth = 1.7
+    _height = 0.85
+    _code = "FU-SL"
+endif
+if elementType = "4-seat dining" then
+    _width = 1.2
+    _depth = 0.8
+    _height = 0.75
+    _code = "FU-D4"
+endif
+if elementType = "6-seat dining" then
+    _width = 1.8
+    _depth = 0.9
+    _height = 0.75
+    _code = "FU-D6"
+endif
+if elementType = "8-seat dining" then
+    _width = 2.4
+    _depth = 1
+    _height = 0.75
+    _code = "FU-D8"
+endif
+if elementType = "Desk" then
+    _width = 1.2
+    _depth = 0.6
+    _height = 0.74
+    _code = "FU-DE"
+endif
+if elementType = "Armchair" then
+    _width = 0.85
+    _depth = 0.85
+    _height = 0.86
+    _code = "FU-A"
+endif
+if elementType = "TV unit" then
+    _width = 1.6
+    _depth = 0.42
+    _height = 0.48
+    _code = "FU-TV"
+endif
+if sizeMode = "Custom" then
+    _width = A
+    _depth = B
+    _height = ZZYZX
+endif
+
+_bed = strsub(_code,4,1) = "B"
+_sofa = strsub(_code,4,1) = "S" or _code = "FU-A"
+_dining = _code = "FU-D4" or _code = "FU-D6" or _code = "FU-D8"
+_seats = 0
+if _code = "FU-A" then _seats = 1
+if _code = "FU-S2" then _seats = 2
+if _code = "FU-S3" or _code = "FU-SL" then _seats = 3
+if _code = "FU-D4" then _seats = 4
+if _code = "FU-D6" then _seats = 6
+if _code = "FU-D8" then _seats = 8
+_seatDepth = _depth
+if _code = "FU-SL" then _seatDepth = _depth*.53
+_chaiseX = _width*2/3
+if flipChaise then _chaiseX = 0
+_chair = min(chairWidth,_width/max(2,_seats/2)*.9)
+_chairBand = .48*_dining

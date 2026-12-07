@@ -1,0 +1,70 @@
+resol 24
+
+if _bed then
+    block _width,_depth,_height*.45
+    add _width*.015,_depth*.01,_height*.45
+    block _width*.97,_depth*.94,_height*.55
+    del 1
+    addy _depth*.95
+    block _width,_depth*.05,_height*1.5
+    del 1
+endif
+if _sofa then
+    block _width,_seatDepth,_height*.5
+    block _width,_seatDepth*.18,_height
+    for i = 0 to 1
+        addx i*_width*.89
+        block _width*.11,_seatDepth,_height*.72
+        del 1
+    next i
+    if _code = "FU-SL" then
+        add _chaiseX,_seatDepth,0
+        block _width/3,_depth-_seatDepth,_height*.5
+        del 1
+    endif
+endif
+if _dining or _code = "FU-DE" then
+    _leg = min(.05,_width/5,_depth/5)
+    addz _height*.93
+    block _width,_depth,_height*.07
+    del 1
+    for i = 0 to 1
+        for j = 0 to 1
+            add i*(_width-_leg),j*(_depth-_leg),0
+            block _leg,_leg,_height*.93
+            del 1
+        next j
+    next i
+    if _dining then
+        for i = 1 to _seats/2
+            _x = _width*(i-.5)/(_seats/2)-_chair/2
+            add _x,-.48,0
+            gosub "chair"
+            del 1
+            add _x+_chair,_depth+.48,0
+            rotz 180
+            gosub "chair"
+            del 2
+        next i
+    endif
+endif
+if _code = "FU-TV" then
+    addz _height*.12
+    block _width,_depth,_height*.88
+    del 1
+    add _width*.1,_depth*.12,0
+    block _width*.8,_depth*.76,_height*.12
+    del 1
+endif
+end
+"chair":
+block _chair,.055,_height*1.12
+addz _height*.55
+block _chair,.43,_height*.08
+del 1
+for j = 0 to 1
+    add j*(_chair-_leg),.43-_leg,0
+    block _leg,_leg,_height*.55
+    del 1
+next j
+return

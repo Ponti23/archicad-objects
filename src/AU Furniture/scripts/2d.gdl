@@ -1,0 +1,26 @@
+hotspot2 0, 0
+hotspot2 _width, _depth
+
+rect2 0,0,_width,_seatDepth
+if _code = "FU-SL" then rect2 _chaiseX,_seatDepth,_chaiseX+_width/3,_depth
+if showClearance then rect2 -clearance,-clearance-_chairBand,_width+clearance,_depth+clearance+_chairBand
+if _bed and GLOB_SCALE <= 100 then
+    _pillows = 1+(_width > 1.2)
+    for i = 0 to _pillows-1
+        rect2 _width*(i+.08)/_pillows,_depth*.73,_width*(i+.92)/_pillows,_depth*.93
+    next i
+    line2 0,_depth*.67,_width,_depth*.67
+endif
+if _sofa and GLOB_SCALE <= 100 then
+    rect2 _width*.1,_seatDepth*.18,_width*.9,_seatDepth*.88
+    for i = 1 to _seats-1
+        line2 _width*(.1+.8*i/_seats),_seatDepth*.18,_width*(.1+.8*i/_seats),_seatDepth*.88
+    next i
+endif
+if _dining then
+    for i = 1 to _seats/2
+        _x = _width*(i-.5)/(_seats/2)-_chair/2
+        rect2 _x,-.48,_x+_chair,-.05
+        rect2 _x,_depth+.05,_x+_chair,_depth+.48
+    next i
+endif

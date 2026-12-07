@@ -1,0 +1,16 @@
+values "A" range [0.01, 100]
+values "B" range [0.01, 100]
+values "ZZYZX" range [0.01, 50]
+values "elementType" "Single bed", "King single bed", "Double bed", "Queen bed", "King bed", "2-seat sofa", "3-seat sofa", "L sofa", "4-seat dining", "6-seat dining", "8-seat dining", "Desk", "Armchair", "TV unit"
+values "sizeMode" "Standard", "Custom"
+values "clearance" range [0, 3]
+values "chairWidth" range [0.25, 0.7]
+if sizeMode = "Standard" then lock "A", "B", "ZZYZX"
+lock "typeCode", "description", "sizeMM"
+_size = str(_width * 1000, 1, 0) + " x " + str(_depth * 1000, 1, 0) + " x " + str(_height * 1000, 1, 0)
+parameters A = _width, B = _depth, ZZYZX = _height,
+    typeCode = _code, description = elementType, sizeMM = _size
+lock "seatCount"
+parameters seatCount = str(_seats,1,0)
+lock "clearanceMM"
+parameters clearanceMM = str(clearance*showClearance*1000,1,0)

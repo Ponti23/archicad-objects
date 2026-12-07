@@ -22,6 +22,7 @@ Status key: ✅ done, ⏳ not tested live (needs Archicad 20), ➡️ next.
 | B3.1 | AU Stair | ✅ | ✅ | ✅ | ⏳ |
 | B3.2 | AU Robe | ✅ | ✅ | ✅ | ⏳ |
 | B3.3 | AU Bathroom Accessory | ✅ | ✅ | ✅ | ⏳ |
+| B3.4 | AU Furniture | ✅ | ✅ | ✅ | ⏳ |
 
 ## AU Door (D1-D7)
 
