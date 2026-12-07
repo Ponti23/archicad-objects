@@ -1,0 +1,60 @@
+_width = 4.2
+_depth = 1
+_height = 2.7
+_code = "ST-S"
+if elementType = "L landing" then
+    _width = 3.1
+    _depth = 3.1
+    _height = 2.7
+    _code = "ST-L"
+endif
+if elementType = "U landing" then
+    _width = 3.1
+    _depth = 2.1
+    _height = 2.7
+    _code = "ST-U"
+endif
+if elementType = "Quarter-turn winders" then
+    _width = 2.96
+    _depth = 2.68
+    _height = 2.7
+    _code = "ST-W"
+endif
+
+_sw = stairWidth
+
+_n = riserCount
+_r = riser
+_g = going
+
+_height = _n*_r
+_turn = _code <> "ST-S"
+_u = _code = "ST-U"
+_winder = _code = "ST-W"
+_first = _n
+_corner = 0
+if _turn then
+    _corner = 1
+    if _winder then _corner = 3
+    _first = -int(-((_n-_corner)/2))
+endif
+_last = _n-_first-_corner
+_run = _first*_g
+_width = _run
+_depth = _sw
+if _turn then
+    _width = _run + _sw
+    _depth = _sw + _last*_g
+endif
+if _u then
+    _width = max(_run,_last*_g)+_sw
+    _depth = 2*_sw+wellGap
+endif
+_stride = 2*_r+_g
+_review = "Within selected limits"
+if _r < .114999 or _r > .190001 or _g < .239999 or _g > .355001 or _stride < .549999 or _stride > .700001 then _review = "CHECK NCC riser, going or 2R+G"
+_walkGoing = _g
+if _winder then
+    _walkGoing = .5*_sw*PI/6
+    if _walkGoing < .239999 or _walkGoing > .355001 or 2*_r+_walkGoing < .549999 or 2*_r+_walkGoing > .700001 then _review = "CHECK winder going at walk line"
+endif

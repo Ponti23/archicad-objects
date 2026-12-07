@@ -19,6 +19,7 @@ Status key: ✅ done, ⏳ not tested live (needs Archicad 20), ➡️ next.
 | B2.4 | AU Roof Accessory | ✅ | ✅ | ✅ | ⏳ |
 | B2.5 | AU Balustrade | ✅ | ✅ | ✅ | ⏳ |
 | B2.6 | AU Fence + Gate | ✅ | ✅ | ✅ | ⏳ |
+| B3.1 | AU Stair | ✅ | ✅ | ✅ | ⏳ |
 
 ## AU Door (D1-D7)
 

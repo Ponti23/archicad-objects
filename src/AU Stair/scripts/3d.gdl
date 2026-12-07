@@ -1,0 +1,71 @@
+resol 24
+
+_offset = 0
+_steps = _first
+gosub "flight"
+if _turn then
+    if _winder then
+        for k = 1 to 3
+            add _run,_sw,(_first+k)*_r-.06
+            rotz (k-1)*30-90
+            prism_ 6,.06,0,0,15,_sw,0,15,_sw*cos(10),_sw*sin(10),15,_sw*cos(20),_sw*sin(20),15,_sw*cos(30),_sw*sin(30),15,0,0,-1
+            if railSide = "Right" or railSide = "Both" then
+                addx _sw*.96
+                cylind .9,.023
+                del 1
+                lin_ _sw*.96,0,.9,_sw*.96*cos(30),_sw*.96*sin(30),.9+_r
+            endif
+            if railSide = "Left" or railSide = "Both" then cylind .9,.023
+            del 2
+        next k
+    else
+        _landingWidth = _sw
+        if _u then _landingWidth = _depth
+        add _run,0,(_first+1)*_r-.12
+        block _sw,_landingWidth,.12
+        if railSide = "Right" or railSide = "Both" then
+            addz .12
+            lin_ 0,.03,.9,_sw-.03,.03,.9
+            lin_ _sw-.03,.03,.9,_sw-.03,_landingWidth-.03,.9
+            del 1
+        endif
+        if railSide = "Left" or railSide = "Both" then
+            lin_ 0,_sw-.03,1.02,0,_landingWidth-_sw+.03,1.02
+        endif
+        del 1
+    endif
+    if _u then
+        add _run,_depth,0
+        rotz 180
+    else
+        add _run+_sw,_sw,0
+        rotz 90
+    endif
+    _offset = _first+_corner
+    _steps = _last
+    gosub "flight"
+    del 2
+endif
+end
+"flight":
+for i = 1 to _steps
+    add (i-1)*_g,0,(i+_offset)*_r
+    addz -_r
+    block _g,_sw,_r
+    del 1
+    if railSide <> "None" then
+        for j = 1 to 2
+            if railSide = "Both" or (railSide = "Right" and j = 1) or (railSide = "Left" and j = 2) then
+                addy .03+(j-1)*(_sw-.06)
+                cylind .9,.022
+                addz .9
+                roty 90-atn(_r/_g)
+                cylind sqr(_g*_g+_r*_r),.022
+                del 2
+                del 1
+            endif
+        next j
+    endif
+    del 1
+next i
+return

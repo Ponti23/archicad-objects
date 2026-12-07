@@ -203,3 +203,7 @@ Model frameless or semi-framed glass, vertical balusters, wire and solid infill 
 Model profiled steel (Colorbond-style), timber paling, pool and slat fences. Choose post centres and integrate a single, double or sliding gate with its own opening, location and handing. Pool mode defaults to 1200 mm and flags height and gap issues. The optional plan band identifies the side to review for pool non-climbable zones. Verify actual site levels, zones and gate hardware against the applicable WA requirements.
 
 See [WA Rules for Pools and Spas](https://www.wa.gov.au/government/publications/rules-pools-and-spas).
+
+## AU Stair
+
+Straight, L and U landing stairs and quarter-turn winders. Set riser count, riser, going, clear width, well gap and balustrade side. The stair controls drive the bounding dimensions and total rise. Schedule layout, size, risers, going, 2R+G and review. The numeric warning uses the requested NCC housing ranges. Review the winder walk line, landings and barriers in project context.

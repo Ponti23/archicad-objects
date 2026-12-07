@@ -1,0 +1,45 @@
+hotspot2 0, 0
+hotspot2 _width, _depth
+
+rect2 0,0,_run,_sw
+if _turn and not(_winder) then
+    _landingWidth = _sw
+    if _u then _landingWidth = _depth
+    rect2 _run,0,_run+_sw,_landingWidth
+endif
+if _winder then
+    arc2 _run,_sw,_sw,270,360
+    if GLOB_SCALE <= 100 then
+        for i = 0 to 3
+            line2 _run,_sw,_run+_sw*sin(i*30),_sw-_sw*cos(i*30)
+        next i
+    endif
+endif
+if GLOB_SCALE <= 100 then
+    for i = 1 to _first-1
+        line2 i*_g,0,i*_g,_sw
+    next i
+endif
+if _turn then
+    if _u then
+        add2 _run,_depth
+        rot2 180
+    else
+        add2 _run+_sw,_sw
+        rot2 90
+    endif
+    rect2 0,0,_last*_g,_sw
+    if GLOB_SCALE <= 100 then
+        for i = 1 to _last-1
+            line2 i*_g,0,i*_g,_sw
+        next i
+    endif
+    del 2
+endif
+_cut = min(_run*.7,1.5)
+line2 _cut-.1,0,_cut+.1,_sw
+line2 .03,_sw/2,_run*.85,_sw/2
+line2 _run*.85-.14,_sw/2-.08,_run*.85,_sw/2
+line2 _run*.85-.14,_sw/2+.08,_run*.85,_sw/2
+if GLOB_SCALE <= 100 then text2 .06,_sw*.72,"UP"
+if _review <> "Within selected limits" and GLOB_SCALE <= 100 then text2 0,-.22,_review

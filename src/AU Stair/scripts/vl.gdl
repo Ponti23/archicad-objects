@@ -1,0 +1,23 @@
+values "A" range [0.01, 100]
+values "B" range [0.01, 100]
+values "ZZYZX" range [0.01, 50]
+values "elementType" "Straight", "L landing", "U landing", "Quarter-turn winders"
+values "stairWidth" range [0.55, 3]
+values "riser" range [0.08, 0.25]
+values "going" range [0.15, 0.45]
+values "riserCount" range [6, 40]
+values "wellGap" range [0, 2]
+values "railSide" "None", "Left", "Right", "Both"
+lock "typeCode", "description", "sizeMM"
+_size = str(_width * 1000, 1, 0) + " x " + str(_depth * 1000, 1, 0) + " x " + str(_height * 1000, 1, 0)
+parameters A = _width, B = _depth, ZZYZX = _height,
+    typeCode = _code, description = elementType, sizeMM = _size
+lock "riserMM"
+parameters riserMM = str(_r*1000,1,0)
+lock "goingMM"
+parameters goingMM = str(_g*1000,1,0)
+lock "strideMM"
+parameters strideMM = str(_stride*1000,1,0)
+lock "stairReview"
+parameters stairReview = _review
+lock "A", "B", "ZZYZX"
