@@ -21,6 +21,7 @@ Status key: ✅ done, ⏳ not tested live (needs Archicad 20), ➡️ next.
 | B2.6 | AU Fence + Gate | ✅ | ✅ | ✅ | ⏳ |
 | B3.1 | AU Stair | ✅ | ✅ | ✅ | ⏳ |
 | B3.2 | AU Robe | ✅ | ✅ | ✅ | ⏳ |
+| B3.3 | AU Bathroom Accessory | ✅ | ✅ | ✅ | ⏳ |
 
 ## AU Door (D1-D7)
 

@@ -1,0 +1,19 @@
+hotspot2 0, 0
+hotspot2 _width, _depth
+
+if _grab or _code = "BA-T" then
+    line2 0,0,0,_depth
+    line2 0,_depth,_width,_depth
+    if _code <> "BA-L" and _code <> "BA-A" then line2 _width,_depth,_width,0
+else
+    rect2 0,0,_width,_depth
+endif
+if GLOB_SCALE <= 100 then
+    if _code = "BA-M" or _code = "BA-C" then line2 0,_depth*.65,_width,_depth*.65
+    if _code = "BA-R" then rect2 _width*.15,_depth*.25,_width*.85,_depth*.85
+    if _code = "BA-N" then
+        line2 0,0,_width,_depth
+        line2 0,_depth,_width,0
+    endif
+    if _grab and showReference then text2 0,-.13,_review
+endif

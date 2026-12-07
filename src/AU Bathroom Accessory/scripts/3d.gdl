@@ -1,0 +1,60 @@
+resol 24
+
+addz mountHeight
+if _grab or _code = "BA-T" then
+    addy _depth-_radius
+    roty 90
+    cylind _width,_radius
+    del 1
+    if _code = "BA-L" then
+        addx _width
+        cylind _height,_radius
+        del 1
+    endif
+    if _code = "BA-A" then
+        addx _width
+        roty -45
+        cylind _height,_radius
+        del 2
+    endif
+    del 1
+    for i = 0 to 1
+        addx i*_width
+        rotx -90
+        cylind _depth-_radius,_radius
+        del 2
+    next i
+else
+    if _code = "BA-N" then
+        _rim = min(.014,_width/5,_height/5)
+        block _width,_depth,_rim
+        addz _height-_rim
+        block _width,_depth,_rim
+        del 1
+        block _rim,_depth,_height
+        addx _width-_rim
+        block _rim,_depth,_height
+        del 1
+        block _width,_rim,_height
+    else
+        if _code = "BA-R" then
+            block _width,.012,_height
+            add 0,_depth*.55,_height*.5
+            roty 90
+            cylind _width*.9,_depth*.36
+            del 2
+        else
+            if _code = "BA-H" then
+                block _width*.55,_depth*.2,_height
+                addz _height*.35
+                block _width*.55,_depth,_height*.23
+                addy _depth*.8
+                block _width*.55,_depth*.2,_height*.6
+                del 2
+            else
+                block _width,_depth,_height
+            endif
+        endif
+    endif
+endif
+del 1

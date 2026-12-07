@@ -211,3 +211,7 @@ Straight, L and U landing stairs and quarter-turn winders. Set riser count, rise
 ## AU Robe
 
 Built-in robes, linen cupboards and open walk-in modules. Standard depth is 600 mm. Select sliding, hinged or open fronts, number of leaves, adjustable shelves and long or double hanging. Turn off Show doors to see the interior. Schedule effective door operation, interior layout and overall size.
+
+## AU Bathroom Accessory
+
+Towel rail, robe hook, toilet roll holder, mirror, shaving cabinet, straight, angled and L grab rails, and a shower niche marker. Set mounting height and custom dimensions. Grab rail modes give an AS 1428.1 grip, stand-off and mounting layout review prompt. Schedule the accessory type, size, height and review text.

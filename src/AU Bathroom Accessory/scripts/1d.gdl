@@ -1,0 +1,67 @@
+_width = 0.6
+_depth = 0.075
+_height = 0.05
+_code = "BA-T"
+if elementType = "Robe hook" then
+    _width = 0.045
+    _depth = 0.045
+    _height = 0.065
+    _code = "BA-H"
+endif
+if elementType = "Toilet roll holder" then
+    _width = 0.16
+    _depth = 0.09
+    _height = 0.12
+    _code = "BA-R"
+endif
+if elementType = "Mirror" then
+    _width = 0.6
+    _depth = 0.025
+    _height = 0.75
+    _code = "BA-M"
+endif
+if elementType = "Shaving cabinet" then
+    _width = 0.75
+    _depth = 0.15
+    _height = 0.75
+    _code = "BA-C"
+endif
+if elementType = "Straight grab rail" then
+    _width = 0.6
+    _depth = 0.075
+    _height = 0.05
+    _code = "BA-G"
+endif
+if elementType = "Angled grab rail" then
+    _width = 0.45
+    _depth = 0.075
+    _height = 0.45
+    _code = "BA-A"
+endif
+if elementType = "L grab rail" then
+    _width = 0.6
+    _depth = 0.075
+    _height = 0.45
+    _code = "BA-L"
+endif
+if elementType = "Shower niche" then
+    _width = 0.6
+    _depth = 0.1
+    _height = 0.3
+    _code = "BA-N"
+endif
+if sizeMode = "Custom" then
+    _width = A
+    _depth = B
+    _height = ZZYZX
+endif
+
+_grab = _code = "BA-G" or _code = "BA-A" or _code = "BA-L"
+_radius = min(_width*.2,_depth*.25,.009)
+if _grab then _radius = barDiameter/2
+_clear = _depth-2*_radius
+_review = ""
+if _grab then
+    _review = "REVIEW AS 1428.1 fixture layout and mounting"
+    if barDiameter < .03 or barDiameter > .04 or _clear < .05 or _clear > .06 then _review = "CHECK AS 1428.1 grip or wall clearance"
+endif
