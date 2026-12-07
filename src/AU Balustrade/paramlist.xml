@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ParamSection>
+	<ParamSectHeader>
+		<AutoHotspots>false</AutoHotspots>
+		<StatBits>
+			<STBit_UIDefault/>
+			<STBit_FixSize/>
+		</StatBits>
+		<WDLeftFrame>0</WDLeftFrame>
+		<WDRightFrame>0</WDRightFrame>
+		<WDTopFrame>0</WDTopFrame>
+		<WDBotFrame>0</WDBotFrame>
+		<LayFlags>65535</LayFlags>
+		<WDMirrorThickness>0</WDMirrorThickness>
+		<WDWallInset>0</WDWallInset>
+	</ParamSectHeader>
+	<Parameters SectVersion="27" SectionFlags="0" SubIdent="0">
+		<Length Name="A">
+			<Description><![CDATA["Width / run"]]></Description>
+			<Fix/>
+			<Value>2.4</Value>
+		</Length>
+		<Length Name="B">
+			<Description><![CDATA["Depth"]]></Description>
+			<Fix/>
+			<Value>0.065</Value>
+		</Length>
+		<Length Name="ZZYZX">
+			<Description><![CDATA["Height"]]></Description>
+			<Fix/>
+			<Value>1</Value>
+		</Length>
+		<String Name="elementType">
+			<Description><![CDATA["Type"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Glass frameless"]]></Value>
+		</String>
+		<String Name="sizeMode">
+			<Description><![CDATA["Dimensions"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Standard"]]></Value>
+		</String>
+		<String Name="mountType">
+			<Description><![CDATA["Use"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Deck"]]></Value>
+		</String>
+		<Length Name="stairRise">
+			<Description><![CDATA["Signed stair rise over run"]]></Description>
+			<Fix/>
+			<Value>1.15</Value>
+		</Length>
+		<Length Name="bayLimit">
+			<Description><![CDATA["Maximum post / panel centres"]]></Description>
+			<Fix/>
+			<Value>1.2</Value>
+		</Length>
+		<Length Name="memberSize">
+			<Description><![CDATA["Baluster width"]]></Description>
+			<Fix/>
+			<Value>0.025</Value>
+		</Length>
+		<Length Name="memberPitch">
+			<Description><![CDATA["Maximum baluster centres"]]></Description>
+			<Fix/>
+			<Value>0.12</Value>
+		</Length>
+		<Integer Name="wireCount">
+			<Description><![CDATA["Horizontal wires per bay"]]></Description>
+			<Fix/>
+			<Value>9</Value>
+		</Integer>
+		<Length Name="bottomGap">
+			<Description><![CDATA["Clear opening below infill"]]></Description>
+			<Fix/>
+			<Value>0.045</Value>
+		</Length>
+		<Boolean Name="handrail">
+			<Description><![CDATA["Top handrail"]]></Description>
+			<Fix/>
+			<Value>1</Value>
+		</Boolean>
+		<Boolean Name="nczReview">
+			<Description><![CDATA["Flag non-climbable zone review"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Boolean>
+		<Material Name="glassSurface">
+			<Description><![CDATA["Glass surface"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Material>
+		<Material Name="frameSurface">
+			<Description><![CDATA["Post / frame surface"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Material>
+		<String Name="barrierNotes">
+			<Description><![CDATA["Barrier coordination notes"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="typeCode">
+			<Description><![CDATA["Schedule type code"]]></Description>
+			<Fix/>
+			<Value><![CDATA["BL-GF"]]></Value>
+		</String>
+		<String Name="description">
+			<Description><![CDATA["Schedule type"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Glass frameless"]]></Value>
+		</String>
+		<String Name="sizeMM">
+			<Description><![CDATA["Schedule size (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["2400 x 65 x 1000"]]></Value>
+		</String>
+		<String Name="gapMM">
+			<Description><![CDATA["Schedule maximum modeled opening (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["45"]]></Value>
+		</String>
+		<String Name="barrierReview">
+			<Description><![CDATA["Schedule review flags"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<Integer Name="bayCount">
+			<Description><![CDATA["Schedule bays"]]></Description>
+			<Fix/>
+			<Value>2</Value>
+		</Integer>
+	</Parameters>
+</ParamSection>

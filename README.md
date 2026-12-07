@@ -193,3 +193,7 @@ Place **AU Electrical Legend** for a symbol key and count table. In Archicad 20,
 ## AU Roof Accessory
 
 Place PV arrays, solar and heat-pump hot water, fixed, vented and tubular skylights, whirlybirds, roof vents and evaporative coolers. Set PV rows, columns, spacing, orientation and tilt. Schedule module count, plan footprint and coordination notes. Set the object's elevation and rotation to suit the roof.
+
+## AU Balustrade
+
+Model frameless or semi-framed glass, vertical balusters, wire and solid infill with an optional top handrail. Deck and stair presets use 1000 and 865 mm respectively. For stairs, enter signed rise over the object's horizontal run. Schedule the largest modeled opening, number of bays and review flags. Check the project-specific barrier and non-climbable zone requirements separately.

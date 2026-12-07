@@ -1,0 +1,24 @@
+values "A" range [0.3, 50]
+values "B" range [0.025, 20]
+values "ZZYZX" range [0.3, 10]
+values "elementType" "Glass frameless", "Glass semi-framed", "Vertical baluster", "Wire", "Solid"
+values "sizeMode" "Standard", "Custom"
+values "mountType" "Deck", "Stair"
+values "stairRise" range [-30, 30]
+values "bayLimit" range [0.25, 4]
+values "memberSize" range [0.012, 0.08]
+values "memberPitch" range [0.04, 0.35]
+values "wireCount" range [1, 20]
+values "bottomGap" range [0, 0.25]
+values "bayCount" range [1, 200]
+lock "typeCode", "description", "sizeMM", "gapMM", "barrierReview", "bayCount"
+if sizeMode = "Standard" then lock "A", "B", "ZZYZX"
+_size = str(_width * 1000, 1, 0) + " x " + str(_depth * 1000, 1, 0) + " x " + str(_height * 1000, 1, 0)
+parameters A = _width, B = _depth, ZZYZX = _height,
+    typeCode = _code, description = elementType, sizeMM = _size
+if mountType = "Deck" then lock "stairRise"
+if _code <> "BL-W" then lock "wireCount"
+if _code <> "BL-V" then lock "memberSize", "memberPitch"
+if _code <> "BL-GF" and _code <> "BL-GS" then lock "glassSurface"
+_gapMM = str(_maxGap*1000,1,0)
+parameters gapMM = _gapMM, barrierReview = _review, bayCount = _bays

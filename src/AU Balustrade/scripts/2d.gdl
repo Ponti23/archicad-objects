@@ -1,0 +1,21 @@
+hotspot2 0, 0
+hotspot2 _width, _depth
+line2 0, _depth/2, _width, _depth/2
+if GLOB_SCALE <= 100 then
+    rect2 0, 0, _width, _depth
+    for i = 0 to _bays
+        rect2 i*_bay, 0, i*_bay+_post, _depth
+    next i
+    if mountType = "Stair" then
+        line2 _width*.25, _depth+.08, _width*.75, _depth+.08
+        _arrow = _width*.75
+        _tail = _width*.7
+        if _rise < 0 then
+            _arrow = _width*.25
+            _tail = _width*.3
+        endif
+        line2 _arrow, _depth+.08, _tail, _depth+.13
+        line2 _arrow, _depth+.08, _tail, _depth+.03
+    endif
+endif
+if _review <> "" then text2 0, -GLOB_SCALE*.002, _review

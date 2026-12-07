@@ -1,0 +1,58 @@
+resol 24
+if frameSurface > 0 then material frameSurface
+if _code <> "BL-GF" then
+    for i = 0 to _bays
+        add i*_bay, 0, _rake*i*_bay
+        block _post, _depth, _height
+        del 1
+    next i
+endif
+! Rake the rails and panels with the datum while the posts stay vertical.
+xform 1,0,0,0,
+      0,1,0,0,
+      _rake,0,1,0
+if handrail then
+    addz _height-_rail
+    block _width, _depth, _rail
+    del 1
+endif
+for i = 0 to _bays - 1
+    add i*_bay + _post, 0, bottomGap
+    if _code = "BL-V" then
+        for j = 1 to _members
+            add j*_opening + (j-1)*_span, (_depth-_span)/2, 0
+            block _span, _span, _infillH
+            del 1
+        next j
+    endif
+    if _code = "BL-W" then
+        for j = 1 to wireCount
+            add 0, _depth/2, j*_infillH/(wireCount+1)
+            roty 90
+            cylind _clear, .003
+            del 2
+        next j
+    endif
+    if _code = "BL-GF" or _code = "BL-GS" or _code = "BL-S" then
+        _panelD = min(.012,_depth)
+        _panelInset = 0
+        _panelW = _clear
+        if _code = "BL-S" then _panelD = _depth
+        if _code = "BL-GF" then
+            _panelInset = min(.01,_clear*.075) - _post/2
+            _panelW = _clear - _panelInset*2
+            for shoe = 1 to 2
+                add _panelW*shoe/3, 0, -bottomGap
+                block min(.08,_panelW*.2), _depth, max(.045,bottomGap+.025)
+                del 1
+            next shoe
+        endif
+        if _code <> "BL-S" and glassSurface > 0 then material glassSurface
+        add _panelInset, (_depth-_panelD)/2, 0
+        block _panelW, _panelD, _infillH
+        del 1
+        if frameSurface > 0 then material frameSurface
+    endif
+    del 1
+next i
+del 1

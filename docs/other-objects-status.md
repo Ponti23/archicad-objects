@@ -17,6 +17,7 @@ Status key: ✅ done, ⏳ not tested live (needs Archicad 20), ➡️ next.
 | B2.3 | AU Electrical | ✅ | ✅ | ✅ | ⏳ |
 | B2.3 | AU Electrical Legend | ✅ | ✅ | ✅ | ⏳ |
 | B2.4 | AU Roof Accessory | ✅ | ✅ | ✅ | ⏳ |
+| B2.5 | AU Balustrade | ✅ | ✅ | ✅ | ⏳ |
 
 ## AU Door (D1-D7)
 

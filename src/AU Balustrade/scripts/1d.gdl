@@ -1,0 +1,56 @@
+_width = 2.4
+_depth = 0.065
+_height = 1
+_code = "BL-GF"
+if elementType = "Glass semi-framed" then
+    _width = 2.4
+    _depth = 0.065
+    _height = 1
+    _code = "BL-GS"
+endif
+if elementType = "Vertical baluster" then
+    _width = 2.4
+    _depth = 0.065
+    _height = 1
+    _code = "BL-V"
+endif
+if elementType = "Wire" then
+    _width = 2.4
+    _depth = 0.065
+    _height = 1
+    _code = "BL-W"
+endif
+if elementType = "Solid" then
+    _width = 2.4
+    _depth = 0.1
+    _height = 1
+    _code = "BL-S"
+endif
+if sizeMode = "Custom" then
+    _width = A
+    _depth = B
+    _height = ZZYZX
+endif
+_rise = 0
+if mountType = "Stair" then
+    _rise = stairRise
+    if sizeMode = "Standard" then _height = .865
+endif
+_rake = _rise / _width
+_post = min(_depth, .055)
+_bays = max(1, -int(-((_width - _post) / bayLimit - .000001)))
+_bay = (_width - _post) / _bays
+_clear = _bay - _post
+_rail = min(.045, _height*.1)
+_infillH = max(.01, _height - bottomGap - _rail*handrail)
+_span = min(memberSize, _clear*.5)
+_members = max(0, -int(-((_clear - _span) / max(memberPitch, _span+.005) - .000001)))
+_opening = max(0, (_clear - _members*_span) / (_members + 1))
+_maxGap = bottomGap
+if _code = "BL-V" then _maxGap = max(_opening, bottomGap)
+if _code = "BL-GF" then _maxGap = max(min(.02,_clear*.15), _post/2 + min(.01,_clear*.075), bottomGap)
+if _code = "BL-W" then _maxGap = max(_infillH/(wireCount+1), bottomGap)
+_review = ""
+if _maxGap >= .125 - .000001 then _review = "CHECK 125 mm opening"
+if (mountType = "Deck" and _height < .999999) or (mountType = "Stair" and _height < .864999) then _review = _review + " CHECK height"
+if nczReview or _code = "BL-W" then _review = _review + " REVIEW climbability"
