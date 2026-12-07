@@ -147,3 +147,31 @@ brick snap, and **Transom on top** set to **None**.
    **Room window areas** and verify `S-F-S`, `PASS`, and subtotals of about
    **4.802 m² light / 3.409 m² vent**, against the same **2.000 / 1.000 m²**.
    [Graphisoft AC20 Library Manager](https://help.graphisoft.com/AC/20/INT/AC20Help/01_Configuration/01_Configuration-66.htm)
+
+## AU Door
+
+A master door object covering hinged doors (single, pair, uneven pair, with
+sidelights and highlights), sliding and stacking glass doors, cavity sliders
+with the pocket shown in plan, bi-fold doors and sectional garage doors. It
+reuses the AU Multi Window brick-snap, glazing/ventilation area and room
+requirement patterns and adds fire/acoustic/hardware schedule fields. Set the
+family in **Door family** and the leaf layout in **Leaf / panel layout**.
+
+## AU Cabinet
+
+Base, wall and tall units for kitchens, laundries and vanities. Choose the
+front configuration (doors, drawers or both), benchtop with overhang,
+recessed kickboard and a module width snap (default 50 mm). Standard AU
+widths are 300-1200 mm; base carcass 720 mm plus kick, wall 720/900 mm.
+
+## AU Gutter + Downpipe + Fascia
+
+An eaves gutter with quad, half-round, square-line, OG and box profiles, a
+fall along the run, an optional fascia board and a round or rectangular
+downpipe tagged in plan. Length, fall and downpipe size feed the schedule.
+
+## AU Cornice
+
+A wall-ceiling cornice with concave cove (55/75/90), square-set bead,
+shadow-line rebate and decorative profiles, drawn as a swept section with run
+length and projection/drop schedule fields.
