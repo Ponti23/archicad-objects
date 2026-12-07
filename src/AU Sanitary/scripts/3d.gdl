@@ -1,0 +1,92 @@
+resol 24
+if _wc then
+    _seat = _height
+    if _code <> "WC-WH" then _seat = _height * .53
+    add _width / 2, _depth * .58, 0
+    mul 1, _depth * .41 / (_width * .5), 1
+    if _code <> "WC-WH" then cylind _seat * .74, _width * .31
+    if _code = "WC-WH" then addz _seat * .66
+    if _code <> "WC-WH" then addz _seat * .74
+    cylind _seat * .22, _width * .5
+    addz _seat * .22
+    cylind _seat * .04, _width * .45
+    del 4
+    if _code = "WC-CC" then block _width, _depth * .24, _height
+    if _code = "WC-WF" then block _width, _depth * .28, _seat
+endif
+if _shower then
+    block _width, _depth, _height
+    if screenType <> "None" then
+        add 0, _depth - .01, _height
+        block _width / 2, .01, 2
+        if screenType = "Hinged" then
+            addx _width / 2
+            block _width / 2, .01, 2
+            del 1
+        endif
+        del 1
+    endif
+endif
+if _basin or _bath or _sink or _code = "LT" then
+    if _code = "BT-C" then
+        prism 8, _height * .12, 0,0, _width,0, _width*.966,_depth*.259,
+            _width*.866,_depth*.5, _width*.707,_depth*.707, _width*.5,_depth*.866,
+            _width*.259,_depth*.966, 0,_depth
+        addz _height * .12
+        prism_ 18, _height * .88,
+            0,0,15, _width,0,15, _width*.966,_depth*.259,15,
+            _width*.866,_depth*.5,15, _width*.707,_depth*.707,15,
+            _width*.5,_depth*.866,15, _width*.259,_depth*.966,15, 0,_depth,15, 0,0,-1,
+            _width*.08,_depth*.08,15, _width*.88,_depth*.08,15, _width*.865,_depth*.23,15,
+            _width*.775,_depth*.45,15, _width*.63,_depth*.63,15, _width*.45,_depth*.775,15,
+            _width*.23,_depth*.865,15, _width*.08,_depth*.88,15, _width*.08,_depth*.08,-1
+        del 1
+    else
+        if _code = "BT-F" or _code = "BA-W" then
+            add _width / 2, _depth / 2, 0
+            mul 1, _depth / _width, 1
+            cylind _height * .12, _width * .43
+            addz _height * .12
+            group "outer"
+                cylind _height * .88, _width / 2
+            endgroup
+            group "void"
+                cylind _height * .88, _width * .43
+            endgroup
+            placegroup subgroup("outer", "void")
+            killgroup "outer"
+            killgroup "void"
+            del 3
+        else
+            addx _bowlStart
+            _span = _firstBowl
+            gosub "recess"
+            if _bowlCount = 2 then
+                addx _firstBowl
+                _span = _bowlWidth - _firstBowl
+                gosub "recess"
+                del 1
+            endif
+            del 1
+            if _sink and drainerSide <> "None" then
+                _drainX = 0
+                if drainerSide = "Right" then _drainX = _bowlWidth
+                add _drainX, 0, _height * .9
+                block _width * .3, _depth, _height * .1
+                del 1
+            endif
+        endif
+    endif
+endif
+end
+
+"recess":
+    _inset = min(_span, _depth) * .075
+    block _span, _depth, _height * .12
+    addz _height * .12
+    prism_ 10, _height * .88,
+        0,0,15, _span,0,15, _span,_depth,15, 0,_depth,15, 0,0,-1,
+        _inset,_inset,15, _inset,_depth-_inset,15,
+        _span-_inset,_depth-_inset,15, _span-_inset,_inset,15, _inset,_inset,-1
+    del 1
+return

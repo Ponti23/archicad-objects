@@ -1,0 +1,33 @@
+values "A" range [0.1, 50]
+values "B" range [0.1, 20]
+values "ZZYZX" range [0.05, 10]
+values "elementType" "WC close-coupled",
+    "WC wall-faced",
+    "WC wall-hung",
+    "Basin vanity top",
+    "Basin wall",
+    "Basin semi-recessed",
+    "Shower tray",
+    "Shower tiled",
+    "Bath built-in",
+    "Bath freestanding",
+    "Bath corner",
+    "Laundry trough",
+    "Kitchen sink single",
+    "Kitchen sink 1 3/4",
+    "Kitchen sink double"
+values "sizeMode" "Standard", "Custom"
+values "screenType" "None", "Fixed", "Hinged"
+values "drainerSide" "None", "Left", "Right"
+values "clearWidth" range [0.1, 5]
+values "clearDepth" range [0.1, 5]
+values "clearOffset" range [0, 5]
+lock "typeCode", "description", "sizeMM"
+if sizeMode = "Standard" then lock "A", "B", "ZZYZX"
+_size = str(_width * 1000, 1, 0) + " x " + str(_depth * 1000, 1, 0) + " x " + str(_height * 1000, 1, 0)
+parameters A = _width, B = _depth, ZZYZX = _height,
+    typeCode = _code, description = elementType, sizeMM = _size
+if not(_shower) then lock "screenType", "fallMarker"
+if _code <> "SH-F" then lock "fallMarker"
+if not(_sink) then lock "drainerSide"
+if not(showClearance) then lock "clearWidth", "clearDepth", "clearOffset"

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ParamSection>
+	<ParamSectHeader>
+		<AutoHotspots>false</AutoHotspots>
+		<StatBits>
+			<STBit_UIDefault/>
+			<STBit_FixSize/>
+		</StatBits>
+		<WDLeftFrame>0</WDLeftFrame>
+		<WDRightFrame>0</WDRightFrame>
+		<WDTopFrame>0</WDTopFrame>
+		<WDBotFrame>0</WDBotFrame>
+		<LayFlags>65535</LayFlags>
+		<WDMirrorThickness>0</WDMirrorThickness>
+		<WDWallInset>0</WDWallInset>
+	</ParamSectHeader>
+	<Parameters SectVersion="27" SectionFlags="0" SubIdent="0">
+		<Length Name="A">
+			<Description><![CDATA["Width / run"]]></Description>
+			<Fix/>
+			<Value>0.38</Value>
+		</Length>
+		<Length Name="B">
+			<Description><![CDATA["Depth"]]></Description>
+			<Fix/>
+			<Value>0.68</Value>
+		</Length>
+		<Length Name="ZZYZX">
+			<Description><![CDATA["Height"]]></Description>
+			<Fix/>
+			<Value>0.8</Value>
+		</Length>
+		<String Name="elementType">
+			<Description><![CDATA["Type"]]></Description>
+			<Fix/>
+			<Value><![CDATA["WC close-coupled"]]></Value>
+		</String>
+		<String Name="sizeMode">
+			<Description><![CDATA["Dimensions"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Standard"]]></Value>
+		</String>
+		<String Name="screenType">
+			<Description><![CDATA["Shower screen"]]></Description>
+			<Fix/>
+			<Value><![CDATA["None"]]></Value>
+		</String>
+		<Boolean Name="fallMarker">
+			<Description><![CDATA["Hob-less fall marker"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Boolean>
+		<String Name="drainerSide">
+			<Description><![CDATA["Kitchen drainer"]]></Description>
+			<Fix/>
+			<Value><![CDATA["None"]]></Value>
+		</String>
+		<Boolean Name="showClearance">
+			<Description><![CDATA["AS 1428 reference clearance"]]></Description>
+			<Fix/>
+			<Value>0</Value>
+		</Boolean>
+		<Length Name="clearWidth">
+			<Description><![CDATA["Reference clearance width"]]></Description>
+			<Fix/>
+			<Value>1.9</Value>
+		</Length>
+		<Length Name="clearDepth">
+			<Description><![CDATA["Reference clearance depth"]]></Description>
+			<Fix/>
+			<Value>2.3</Value>
+		</Length>
+		<Length Name="clearOffset">
+			<Description><![CDATA["Reference clearance left offset"]]></Description>
+			<Fix/>
+			<Value>0.45</Value>
+		</Length>
+		<String Name="fixtureNotes">
+			<Description><![CDATA["Fixture / clearance notes"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="typeCode">
+			<Description><![CDATA["Schedule type code"]]></Description>
+			<Fix/>
+			<Value><![CDATA["WC-CC"]]></Value>
+		</String>
+		<String Name="description">
+			<Description><![CDATA["Schedule type"]]></Description>
+			<Fix/>
+			<Value><![CDATA["WC close-coupled"]]></Value>
+		</String>
+		<String Name="sizeMM">
+			<Description><![CDATA["Schedule size (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["380 x 680 x 800"]]></Value>
+		</String>
+	</Parameters>
+</ParamSection>

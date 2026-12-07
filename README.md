@@ -175,3 +175,7 @@ downpipe tagged in plan. Length, fall and downpipe size feed the schedule.
 A wall-ceiling cornice with concave cove (55/75/90), square-set bead,
 shadow-line rebate and decorative profiles, drawn as a swept section with run
 length and projection/drop schedule fields.
+
+## AU Sanitary
+
+WC, basin, shower, bath, laundry trough and kitchen sink variants with standard or custom sizes. Configure shower screens and tiled shower fall markers, sink bowls and drainer side. Enable the editable AS 1428 reference clearance overlay for plan coordination. Enter project-specific dimensions and fixture notes before scheduling.
