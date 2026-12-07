@@ -1,0 +1,72 @@
+_width = 1.134
+_depth = 1.722
+_height = 0.04
+_code = "PV"
+if elementType = "Solar HWU" then
+    _width = 2
+    _depth = 1.9
+    _height = 0.34
+    _code = "SHW"
+endif
+if elementType = "Heat-pump HWU" then
+    _width = 0.65
+    _depth = 0.65
+    _height = 1.8
+    _code = "HPW"
+endif
+if elementType = "Skylight fixed" then
+    _width = 0.78
+    _depth = 1.18
+    _height = 0.15
+    _code = "SK-F"
+endif
+if elementType = "Skylight vented" then
+    _width = 0.78
+    _depth = 1.18
+    _height = 0.15
+    _code = "SK-V"
+endif
+if elementType = "Skylight tube" then
+    _width = 0.4
+    _depth = 0.4
+    _height = 0.45
+    _code = "SK-T"
+endif
+if elementType = "Whirlybird" then
+    _width = 0.45
+    _depth = 0.45
+    _height = 0.43
+    _code = "WB"
+endif
+if elementType = "Roof vent" then
+    _width = 0.4
+    _depth = 0.45
+    _height = 0.27
+    _code = "RV"
+endif
+if elementType = "Evaporative cooler" then
+    _width = 1.1
+    _depth = 1.1
+    _height = 0.85
+    _code = "EC"
+endif
+if sizeMode = "Custom" then
+    _width = A
+    _depth = B
+    _height = ZZYZX
+endif
+_pv = _code = "PV"
+_panelW = _width
+_panelD = _depth
+if panelOrientation = "Landscape" then
+    _panelW = _depth
+    _panelD = _width
+endif
+_panelCount = 0
+_arrayWidth = _width
+_arrayDepth = _depth
+if _pv then
+    _panelCount = panelRows * panelColumns
+    _arrayWidth = panelColumns * (_panelW + panelGap) - panelGap
+    _arrayDepth = panelRows * (_panelD * cos(panelTilt) + panelGap) - panelGap
+endif

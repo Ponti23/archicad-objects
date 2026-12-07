@@ -1,0 +1,33 @@
+hotspot2 0, 0
+hotspot2 _width, _depth
+if _pv then
+    rect2 0, 0, _arrayWidth, _arrayDepth
+    if GLOB_SCALE <= 100 then
+        for row = 0 to panelRows - 1
+            for column = 0 to panelColumns - 1
+                _x = column * (_panelW + panelGap)
+                _y = row * (_panelD * cos(panelTilt) + panelGap)
+                rect2 _x, _y, _x + _panelW, _y + _panelD * cos(panelTilt)
+            next column
+        next row
+    endif
+else
+    if _code = "WB" or _code = "SK-T" or _code = "HPW" then
+        add2 _width/2, _depth/2
+        mul2 1, _depth/_width
+        circle2 0, 0, _width/2
+        if GLOB_SCALE <= 100 then circle2 0, 0, _width*.34
+        del 2
+    else
+        rect2 0, 0, _width, _depth
+        if GLOB_SCALE <= 100 then
+            rect2 _width*.08, _depth*.08, _width*.92, _depth*.92
+            if _code = "SK-V" then
+                line2 0, 0, _width/2, _depth
+                line2 _width, 0, _width/2, _depth
+            endif
+            if _code = "SHW" then rect2 0, _depth*.78, _width, _depth
+        endif
+    endif
+endif
+if GLOB_SCALE <= 100 then text2 0, -GLOB_SCALE*.002, _code

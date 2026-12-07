@@ -1,0 +1,63 @@
+resol 24
+if _pv then
+    for row = 0 to panelRows - 1
+        for column = 0 to panelColumns - 1
+            add column * (_panelW + panelGap), row * (_panelD*cos(panelTilt) + panelGap), 0
+            _support = _panelD*sin(panelTilt)
+            if _support > .001 then
+                add _panelW*.1, _panelD*cos(panelTilt)*.94, 0
+                block _panelW*.055, .025, _support*.95
+                addx _panelW*.74
+                block _panelW*.055, .025, _support*.95
+                del 2
+            endif
+            rotx panelTilt
+            block _panelW, _panelD, _height
+            del 2
+        next column
+    next row
+    end
+endif
+if _code = "HPW" or _code = "WB" or _code = "SK-T" then
+    add _width/2, _depth/2, 0
+    mul 1, _depth/_width, 1
+    if _code = "HPW" then
+        cylind _height, _width/2
+        addz _height*.86
+        circle _width*.42
+        del 1
+    else
+        cylind _height*.68, _width*.32
+        addz _height*.68
+        if _code = "WB" then
+            mul 1, 1, _height*.32/(_width*.5)
+            sphere _width*.5
+            del 1
+        else
+            cylind _height*.32, _width*.5
+        endif
+        del 1
+    endif
+    del 2
+else
+    if _code = "SHW" then
+        block _width, _depth*.81, _height*.2
+        add 0, _depth*.87, _height*.5
+        roty 90
+        cylind _width, min(_height*.48,_depth*.12)
+        del 2
+    else
+        block _width, _depth, _height*.65
+        if _code = "SK-F" or _code = "SK-V" then
+            addz _height*.65
+            if _code = "SK-V" then rotx lidAngle
+            block _width, _depth, _height*.35
+            if _code = "SK-V" then del 1
+            del 1
+        else
+            add _width*.05, _depth*.05, _height*.65
+            block _width*.9, _depth*.9, _height*.35
+            del 1
+        endif
+    endif
+endif

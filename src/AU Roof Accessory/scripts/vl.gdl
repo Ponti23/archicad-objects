@@ -1,0 +1,21 @@
+values "A" range [0.1, 50]
+values "B" range [0.1, 20]
+values "ZZYZX" range [0.05, 10]
+values "elementType" "Solar PV array", "Solar HWU", "Heat-pump HWU", "Skylight fixed", "Skylight vented", "Skylight tube", "Whirlybird", "Roof vent", "Evaporative cooler"
+values "sizeMode" "Standard", "Custom"
+values "panelRows" range [1, 20]
+values "panelColumns" range [1, 30]
+values "panelGap" range [0, 0.15]
+values "panelTilt" range [0, 70]
+values "panelOrientation" "Portrait", "Landscape"
+values "lidAngle" range [0, 65]
+values "moduleCount" range [0, 600]
+lock "typeCode", "description", "sizeMM", "moduleCount", "footprintMM"
+if sizeMode = "Standard" then lock "A", "B", "ZZYZX"
+_size = str(_width * 1000, 1, 0) + " x " + str(_depth * 1000, 1, 0) + " x " + str(_height * 1000, 1, 0)
+parameters A = _width, B = _depth, ZZYZX = _height,
+    typeCode = _code, description = elementType, sizeMM = _size
+if not(_pv) then lock "panelRows", "panelColumns", "panelGap", "panelTilt", "panelOrientation"
+if _code <> "SK-V" then lock "lidAngle"
+_footprint = str(_arrayWidth*1000, 1, 0) + " x " + str(_arrayDepth*1000, 1, 0)
+parameters moduleCount = _panelCount, footprintMM = _footprint

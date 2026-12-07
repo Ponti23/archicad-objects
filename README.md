@@ -189,3 +189,7 @@ Model gas and induction cooktops, ovens, rangehoods, dishwashers, fridge spaces,
 Place GPO, lighting, switching, interconnected smoke alarm, communications, board, isolator and exterior light symbols. Use a circuit reference to identify an interconnected group and set mounting height when required.
 
 Place **AU Electrical Legend** for a symbol key and count table. In Archicad 20, create an Element Interactive Schedule filtered to Library Part Name AU Electrical. Add its library part parameters typeCode and description plus Quantity, and enable Merge Uniform Items. Use this schedule directly on layouts for live quantities, or transfer its grouped quantities into the legend object's count fields and refresh them after project changes. The legend object supports all symbols or used symbols only.
+
+## AU Roof Accessory
+
+Place PV arrays, solar and heat-pump hot water, fixed, vented and tubular skylights, whirlybirds, roof vents and evaporative coolers. Set PV rows, columns, spacing, orientation and tilt. Schedule module count, plan footprint and coordination notes. Set the object's elevation and rotation to suit the roof.

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ParamSection>
+	<ParamSectHeader>
+		<AutoHotspots>false</AutoHotspots>
+		<StatBits>
+			<STBit_UIDefault/>
+			<STBit_FixSize/>
+		</StatBits>
+		<WDLeftFrame>0</WDLeftFrame>
+		<WDRightFrame>0</WDRightFrame>
+		<WDTopFrame>0</WDTopFrame>
+		<WDBotFrame>0</WDBotFrame>
+		<LayFlags>65535</LayFlags>
+		<WDMirrorThickness>0</WDMirrorThickness>
+		<WDWallInset>0</WDWallInset>
+	</ParamSectHeader>
+	<Parameters SectVersion="27" SectionFlags="0" SubIdent="0">
+		<Length Name="A">
+			<Description><![CDATA["Width / run"]]></Description>
+			<Fix/>
+			<Value>1.134</Value>
+		</Length>
+		<Length Name="B">
+			<Description><![CDATA["Depth"]]></Description>
+			<Fix/>
+			<Value>1.722</Value>
+		</Length>
+		<Length Name="ZZYZX">
+			<Description><![CDATA["Height"]]></Description>
+			<Fix/>
+			<Value>0.04</Value>
+		</Length>
+		<String Name="elementType">
+			<Description><![CDATA["Type"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Solar PV array"]]></Value>
+		</String>
+		<String Name="sizeMode">
+			<Description><![CDATA["Dimensions"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Standard"]]></Value>
+		</String>
+		<Integer Name="panelRows">
+			<Description><![CDATA["PV rows up roof"]]></Description>
+			<Fix/>
+			<Value>2</Value>
+		</Integer>
+		<Integer Name="panelColumns">
+			<Description><![CDATA["PV columns across roof"]]></Description>
+			<Fix/>
+			<Value>3</Value>
+		</Integer>
+		<Length Name="panelGap">
+			<Description><![CDATA["Panel separation"]]></Description>
+			<Fix/>
+			<Value>0.025</Value>
+		</Length>
+		<Angle Name="panelTilt">
+			<Description><![CDATA["PV tilt above horizontal"]]></Description>
+			<Fix/>
+			<Value>15</Value>
+		</Angle>
+		<String Name="panelOrientation">
+			<Description><![CDATA["Panel orientation"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Portrait"]]></Value>
+		</String>
+		<Angle Name="lidAngle">
+			<Description><![CDATA["Vented skylight opening"]]></Description>
+			<Fix/>
+			<Value>15</Value>
+		</Angle>
+		<String Name="equipmentNotes">
+			<Description><![CDATA["Roof coordination notes"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="typeCode">
+			<Description><![CDATA["Schedule type code"]]></Description>
+			<Fix/>
+			<Value><![CDATA["PV"]]></Value>
+		</String>
+		<String Name="description">
+			<Description><![CDATA["Schedule type"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Solar PV array"]]></Value>
+		</String>
+		<String Name="sizeMM">
+			<Description><![CDATA["Schedule size (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["1134 x 1722 x 40"]]></Value>
+		</String>
+		<Integer Name="moduleCount">
+			<Description><![CDATA["Schedule PV module count"]]></Description>
+			<Fix/>
+			<Value>6</Value>
+		</Integer>
+		<String Name="footprintMM">
+			<Description><![CDATA["Schedule array footprint (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["3452 x 3352"]]></Value>
+		</String>
+	</Parameters>
+</ParamSection>
