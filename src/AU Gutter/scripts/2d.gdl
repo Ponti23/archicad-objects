@@ -1,0 +1,32 @@
+! AU Gutter plan. Origin at the back-left (high) corner; front faces +y.
+pen penContour
+
+hotspot2 0, 0
+hotspot2 _len, 0
+hotspot2 0, _wid
+hotspot2 _len, _wid
+
+rect2 0, 0, _len, _wid
+
+if fascia then
+	line2 0, 0, _len, 0
+	line2 0, 0, _len, 0
+endif
+
+if downpipe <> "None" then
+	if downpipe = "Round" then
+		circle2 dpX, _wid / 2, downpipeDia / 2
+	else
+		rect2 dpX - downpipeW / 2, _wid / 2 - downpipeD / 2, dpX + downpipeW / 2, _wid / 2 + downpipeD / 2
+	endif
+endif
+
+! Fall arrow pointing towards the downpipe end.
+_arrowDir = 1
+if downpipeEnd = "Left" then _arrowDir = -1
+x0 = _len / 2 - _arrowDir * 0.2
+x1 = _len / 2 + _arrowDir * 0.2
+ya = _wid + 0.05
+line2 x0, ya, x1, ya
+line2 x1, ya, x1 - _arrowDir * 0.02, ya + 0.01
+line2 x1, ya, x1 - _arrowDir * 0.02, ya - 0.01

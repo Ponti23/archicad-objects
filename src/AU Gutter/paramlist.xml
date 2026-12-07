@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ParamSection>
+	<ParamSectHeader>
+		<AutoHotspots>false</AutoHotspots>
+		<StatBits>
+			<STBit_UIDefault/>
+			<STBit_FixSize/>
+		</StatBits>
+		<WDLeftFrame>0</WDLeftFrame>
+		<WDRightFrame>0</WDRightFrame>
+		<WDTopFrame>0</WDTopFrame>
+		<WDBotFrame>0</WDBotFrame>
+		<LayFlags>65535</LayFlags>
+		<WDMirrorThickness>0</WDMirrorThickness>
+		<WDWallInset>0</WDWallInset>
+	</ParamSectHeader>
+	<Parameters SectVersion="27" SectionFlags="0" SubIdent="0">
+		<Length Name="A">
+			<Description><![CDATA["Gutter run length"]]></Description>
+			<Fix/>
+			<Value>6.0</Value>
+		</Length>
+		<Length Name="B">
+			<Description><![CDATA["Gutter width"]]></Description>
+			<Fix/>
+			<Value>0.15</Value>
+		</Length>
+		<Length Name="gutterH">
+			<Description><![CDATA["Gutter depth"]]></Description>
+			<Fix/>
+			<Value>0.1</Value>
+		</Length>
+		<String Name="profile">
+			<Description><![CDATA["Gutter profile"]]></Description>
+			<Fix/>
+			<Flags>
+				<ParFlg_BoldName/>
+			</Flags>
+			<Value><![CDATA["Quad"]]></Value>
+		</String>
+		<Length Name="fall">
+			<Description><![CDATA["Fall along the run"]]></Description>
+			<Fix/>
+			<Value>0.01</Value>
+		</Length>
+		<Length Name="gutterThk">
+			<Description><![CDATA["Gutter material thickness"]]></Description>
+			<Fix/>
+			<Value>0.002</Value>
+		</Length>
+		<Boolean Name="fascia">
+			<Description><![CDATA["Fascia"]]></Description>
+			<Fix/>
+			<Value>1</Value>
+		</Boolean>
+		<Length Name="fasciaH">
+			<Description><![CDATA["Fascia height"]]></Description>
+			<Fix/>
+			<Value>0.19</Value>
+		</Length>
+		<Length Name="fasciaThk">
+			<Description><![CDATA["Fascia thickness"]]></Description>
+			<Fix/>
+			<Value>0.025</Value>
+		</Length>
+		<String Name="downpipe">
+			<Description><![CDATA["Downpipe"]]></Description>
+			<Fix/>
+			<Flags>
+				<ParFlg_BoldName/>
+			</Flags>
+			<Value><![CDATA["Round"]]></Value>
+		</String>
+		<Length Name="downpipeDia">
+			<Description><![CDATA["Round downpipe diameter"]]></Description>
+			<Fix/>
+			<Value>0.1</Value>
+		</Length>
+		<Length Name="downpipeW">
+			<Description><![CDATA["Rectangular downpipe width"]]></Description>
+			<Fix/>
+			<Value>0.1</Value>
+		</Length>
+		<Length Name="downpipeD">
+			<Description><![CDATA["Rectangular downpipe depth"]]></Description>
+			<Fix/>
+			<Value>0.075</Value>
+		</Length>
+		<String Name="downpipeEnd">
+			<Description><![CDATA["Downpipe end"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Right"]]></Value>
+		</String>
+		<Length Name="downpipeOffset">
+			<Description><![CDATA["Downpipe offset from end"]]></Description>
+			<Fix/>
+			<Value>0.05</Value>
+		</Length>
+		<Length Name="downpipeDrop">
+			<Description><![CDATA["Downpipe drop"]]></Description>
+			<Fix/>
+			<Value>2.4</Value>
+		</Length>
+		<Material Name="gutterMat">
+			<Description><![CDATA["Gutter surface"]]></Description>
+			<Fix/>
+			<Value>8</Value>
+		</Material>
+		<Material Name="fasciaMat">
+			<Description><![CDATA["Fascia surface"]]></Description>
+			<Fix/>
+			<Value>13</Value>
+		</Material>
+		<Material Name="downpipeMat">
+			<Description><![CDATA["Downpipe surface"]]></Description>
+			<Fix/>
+			<Value>8</Value>
+		</Material>
+		<PenColor Name="penContour">
+			<Description><![CDATA["Plan contour pen"]]></Description>
+			<Fix/>
+			<Value>1</Value>
+		</PenColor>
+		<String Name="description">
+			<Description><![CDATA["Gutter description"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Quad gutter 6000"]]></Value>
+		</String>
+		<String Name="typeCode">
+			<Description><![CDATA["Gutter type code"]]></Description>
+			<Fix/>
+			<Value><![CDATA["G-QUAD"]]></Value>
+		</String>
+		<String Name="sizeMM">
+			<Description><![CDATA["Gutter width x depth (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["150 x 100"]]></Value>
+		</String>
+		<String Name="runLengthMM">
+			<Description><![CDATA["Run length (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["6000"]]></Value>
+		</String>
+		<String Name="downpipeDesc">
+			<Description><![CDATA["Downpipe description"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Round 100"]]></Value>
+		</String>
+		<String Name="fallMM">
+			<Description><![CDATA["Fall (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["10"]]></Value>
+		</String>
+		<Integer Name="gs_ui_current_page">
+			<Description><![CDATA["Current settings page"]]></Description>
+			<Fix/>
+			<Flags>
+				<ParFlg_Hidden/>
+			</Flags>
+			<Value>1</Value>
+		</Integer>
+	</Parameters>
+</ParamSection>

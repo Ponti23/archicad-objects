@@ -1,0 +1,79 @@
+ui_dialog "AU Gutter + Downpipe + Fascia"
+ui_current_page gs_ui_current_page
+ui_page 1
+
+ui_style 0, 1
+ui_outfield "Gutter", 10, 5, 200, 18
+ui_style 0, 0
+ui_outfield "Profile", 10, 30, 150, 18
+ui_infield "profile", 170, 28, 130, 20
+ui_outfield "Run length", 10, 54, 150, 18
+ui_infield "A", 170, 52, 130, 20
+ui_outfield "Gutter width", 10, 78, 150, 18
+ui_infield "B", 170, 76, 130, 20
+ui_outfield "Gutter depth", 10, 102, 150, 18
+ui_infield "gutterH", 170, 100, 130, 20
+ui_outfield "Fall", 10, 126, 150, 18
+ui_infield "fall", 170, 124, 130, 20
+ui_outfield "Material thickness", 10, 150, 150, 18
+ui_infield "gutterThk", 170, 148, 130, 20
+ui_outfield "Gutter surface", 10, 174, 150, 18
+ui_infield "gutterMat", 170, 172, 130, 20
+
+ui_outfield "Fascia", 320, 30, 100, 18
+ui_infield "fascia", 420, 28, 20, 20
+ui_outfield "Fascia height", 320, 54, 130, 18
+ui_infield "fasciaH", 420, 52, 130, 20
+ui_outfield "Fascia thickness", 320, 78, 130, 18
+ui_infield "fasciaThk", 420, 76, 130, 20
+ui_outfield "Fascia surface", 320, 102, 130, 18
+ui_infield "fasciaMat", 420, 100, 130, 20
+
+ui_button UI_NEXT, "Downpipe", 250, 250, 140, 20
+
+ui_page 2
+ui_button UI_PREV, "Gutter", 10, 5, 140, 20
+ui_button UI_NEXT, "Schedule", 294, 5, 140, 20
+
+ui_style 0, 1
+ui_outfield "Downpipe", 158, 7, 140, 18
+ui_style 0, 0
+ui_outfield "Downpipe", 10, 32, 110, 18
+ui_infield "downpipe", 122, 30, 94, 20
+ui_outfield "End", 10, 54, 110, 18
+ui_infield "downpipeEnd", 122, 52, 94, 20
+ui_outfield "Offset from end", 10, 76, 110, 18
+ui_infield "downpipeOffset", 122, 74, 94, 20
+ui_outfield "Drop", 10, 98, 110, 18
+ui_infield "downpipeDrop", 122, 96, 94, 20
+if downpipe = "Round" then
+	ui_outfield "Diameter", 228, 32, 110, 18
+	ui_infield "downpipeDia", 340, 30, 94, 20
+endif
+if downpipe = "Rectangular" then
+	ui_outfield "Width", 228, 32, 110, 18
+	ui_infield "downpipeW", 340, 30, 94, 20
+	ui_outfield "Depth", 228, 54, 110, 18
+	ui_infield "downpipeD", 340, 52, 94, 20
+endif
+ui_outfield "Downpipe surface", 228, 98, 130, 18
+ui_infield "downpipeMat", 340, 96, 94, 20
+
+ui_page 3
+ui_button UI_PREV, "Downpipe", 10, 5, 140, 20
+
+ui_style 0, 1
+ui_outfield "Schedule", 158, 7, 140, 18
+ui_style 0, 0
+ui_outfield "Description", 10, 32, 110, 18
+ui_outfield description, 122, 32, 250, 18
+ui_outfield "Type code", 10, 54, 110, 18
+ui_outfield typeCode, 122, 54, 120, 18
+ui_outfield "Run length (mm)", 10, 76, 110, 18
+ui_outfield runLengthMM, 122, 76, 120, 18
+ui_outfield "Size (mm)", 10, 98, 110, 18
+ui_outfield sizeMM, 122, 98, 120, 18
+ui_outfield "Downpipe", 10, 120, 110, 18
+ui_outfield downpipeDesc, 122, 120, 120, 18
+ui_outfield "Fall (mm)", 10, 142, 110, 18
+ui_outfield fallMM, 122, 142, 120, 18

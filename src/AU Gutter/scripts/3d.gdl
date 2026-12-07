@@ -1,0 +1,91 @@
+! AU Gutter 3D. Origin at the high end back corner; front faces +y.
+
+! Fascia board behind the gutter.
+if fascia then
+	material fasciaMat
+	add 0, -fasciaThk, -0.02
+	block _len, fasciaThk, fasciaH + 0.02
+	del 1
+endif
+
+! Gutter channel, extruded along the run with the fall applied.
+material gutterMat
+add 0, 0, 0
+if downpipeEnd = "Right" then roty _fallAng
+if downpipeEnd = "Left" then roty -_fallAng
+roty 90
+if profile = "Square-line" then gosub "profileSquare"
+if profile = "Quad" then gosub "profileQuad"
+if profile = "Half-round" then gosub "profileHalfround"
+if profile = "OG" then gosub "profileOG"
+if profile = "Box" then gosub "profileBox"
+del 3
+
+! Downpipe at the low end.
+if downpipe <> "None" then
+	material downpipeMat
+	if downpipe = "Round" then
+		add dpX, _wid / 2, -downpipeDrop
+		cylind downpipeDia / 2, downpipeDrop + 0.2
+		del 1
+	else
+		add dpX - downpipeW / 2, _wid / 2 - downpipeD / 2, -downpipeDrop
+		block downpipeW, downpipeD, downpipeDrop + 0.2
+		del 1
+	endif
+endif
+
+end
+
+! Profile cross-sections. After roty 90 the local x is the -z height, local y is front-back.
+
+"profileSquare":
+	prism_ 5, _len,
+		-_gh, 0, 15,
+		0, 0, 15,
+		0, _wid, 15,
+		-_gh, _wid, 15,
+		-_gh, 0, -1
+return
+
+"profileQuad":
+	prism_ 6, _len,
+		-_gh, 0, 15,
+		0, 0, 15,
+		0, _wid - _cham, 15,
+		-_cham, _wid, 15,
+		-_gh, _wid, 15,
+		-_gh, 0, -1
+return
+
+"profileHalfround":
+	prism_ 6, _len,
+		-_gh, 0, 15,
+		-(_gh - 0.353553 * _wid), 0.146447 * _wid, 15,
+		-(_gh - 0.5 * _wid), 0.5 * _wid, 15,
+		-(_gh - 0.353553 * _wid), 0.853553 * _wid, 15,
+		-_gh, _wid, 15,
+		-_gh, 0, -1
+return
+
+"profileOG":
+	prism_ 7, _len,
+		-_gh, 0, 15,
+		0, 0, 15,
+		0, _wid, 15,
+		-_gh / 3, _wid + _og, 15,
+		-2 * _gh / 3, _wid - _og, 15,
+		-_gh, _wid, 15,
+		-_gh, 0, -1
+return
+
+"profileBox":
+	prism_ 7, _len,
+		-_gh, 0, 15,
+		0, 0, 15,
+		0, _wid, 15,
+		-_gh, _wid, 15,
+		-_gh - 0.02, _wid + 0.01, 15,
+		-_gh - 0.02, -0.01, 15,
+		-_gh, 0, -1
+return

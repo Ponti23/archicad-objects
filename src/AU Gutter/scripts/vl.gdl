@@ -1,0 +1,45 @@
+values "profile" "Quad", "Half-round", "Square-line", "OG", "Box"
+values "downpipe" "None", "Round", "Rectangular"
+values "downpipeEnd" "Left", "Right"
+
+values "A" range [0.1, 20]
+values "B" range [0.08, 0.4]
+values "gutterH" range [0.05, 0.3]
+values "fall" range [0, 0.2]
+values "gutterThk" range [0.001, 0.01]
+values "fasciaH" range [0.1, 0.6]
+values "fasciaThk" range [0.01, 0.06]
+values "downpipeDia" range [0.05, 0.2]
+values "downpipeW" range [0.05, 0.2]
+values "downpipeD" range [0.04, 0.15]
+values "downpipeOffset" range [0, 1]
+values "downpipeDrop" range [0.5, 6]
+
+lock "description", "typeCode", "sizeMM", "runLengthMM", "downpipeDesc", "fallMM"
+if not(fascia) then lock "fasciaH", "fasciaThk"
+if downpipe = "None" then lock "downpipeDia", "downpipeW", "downpipeD", "downpipeEnd", "downpipeOffset", "downpipeDrop"
+if downpipe <> "Round" then lock "downpipeDia"
+if downpipe <> "Rectangular" then lock "downpipeW", "downpipeD"
+
+_code = "G-QUAD"
+if profile = "Half-round" then _code = "G-HALF"
+if profile = "Square-line" then _code = "G-SQR"
+if profile = "OG" then _code = "G-OG"
+if profile = "Box" then _code = "G-BOX"
+
+_desc = profile + " gutter " + str(_len * 1000, 1, 0)
+_size = str(_wid * 1000, 1, 0) + " x " + str(_gh * 1000, 1, 0)
+_run = str(_len * 1000, 1, 0)
+
+_dp = "None"
+if downpipe = "Round" then _dp = "Round " + str(downpipeDia * 1000, 1, 0)
+if downpipe = "Rectangular" then _dp = "Rect " + str(downpipeW * 1000, 1, 0) + "x" + str(downpipeD * 1000, 1, 0)
+
+_fall = str(fall * 1000, 1, 0)
+
+parameters description = _desc,
+	typeCode = _code,
+	sizeMM = _size,
+	runLengthMM = _run,
+	downpipeDesc = _dp,
+	fallMM = _fall

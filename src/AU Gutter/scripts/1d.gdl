@@ -1,0 +1,18 @@
+! Master script for the AU Gutter + Downpipe + Fascia.
+! Axes: x along the run (left to right), y from fascia (back) to front, z up.
+! Origin at the high end, back corner; the downpipe end drops by the fall.
+
+_len = A
+_wid = B
+_gh = gutterH
+if profile = "Half-round" then _gh = B / 2
+t = gutterThk
+_cham = min(0.03, _wid / 4, _gh / 2)
+_og = min(0.015, _wid / 6)
+
+_eps = 0.000001
+_fallAng = 0
+if fall > 0 and _len > _eps then _fallAng = atn(fall / _len)
+
+dpX = downpipeOffset
+if downpipeEnd = "Right" then dpX = _len - downpipeOffset
