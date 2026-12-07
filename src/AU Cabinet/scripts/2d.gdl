@@ -1,0 +1,33 @@
+! AU Cabinet plan. Origin at the back-left corner; front faces +y.
+pen penContour
+
+hotspot2 0, 0
+hotspot2 _carcW, 0
+hotspot2 0, _carcD
+hotspot2 _carcW, _carcD
+
+if benchtop then
+	rect2 -benchOverhang, 0, _carcW + benchOverhang, _carcD + benchOverhang
+endif
+
+rect2 0, 0, _carcW, _carcD
+
+for i = 1 to nFront
+	x0 = frontX[i]
+	x1 = frontX[i] + frontW[i]
+	if frontKind[i] = "D" then
+		line2 x0, _carcD, x1, _carcD
+		if i - 2 * int(i / 2) = 0 then
+			arc2 x1, _carcD, frontW[i], 90, 180
+		else
+			arc2 x0, _carcD, frontW[i], 0, 90
+		endif
+	else
+		line2 x0, _carcD, x1, _carcD
+		line2 x0 + frontW[i] / 2 - 0.03, _carcD, x0 + frontW[i] / 2 + 0.03, _carcD
+	endif
+next i
+
+if kick then
+	line2 0, _carcD - kickDepth, _carcW, _carcD - kickDepth
+endif

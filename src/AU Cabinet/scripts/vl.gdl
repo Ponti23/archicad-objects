@@ -1,0 +1,61 @@
+values "unitType" "Base", "Wall", "Tall"
+values "frontType" "Doors", "Drawers", "Doors + Drawers", "Open"
+
+values "A" range [0.2, 1.2]
+values "B" range [0.2, 0.9]
+values "carcassH" range [0.3, 2.4]
+values "doorCount" range [1, 6]
+values "drawerCount" range [1, 6]
+values "drawerRowH" range [0.1, 0.6]
+values "benchThk" range [0.01, 0.08]
+values "benchOverhang" range [0, 0.1]
+values "kickH" range [0, 0.3]
+values "kickDepth" range [0, 0.2]
+values "carcaseThk" range [0.01, 0.04]
+values "doorThk" range [0.01, 0.04]
+values "widthStep" range [0.01, 0.2]
+
+lock "ZZYZX", "typeCode", "description", "sizeMM", "frontDescription"
+if not(benchtop) then lock "benchThk", "benchOverhang"
+if not(kick) then lock "kickH", "kickDepth"
+if not(widthSnap) then lock "widthStep"
+if frontType <> "Doors" and frontType <> "Doors + Drawers" then lock "doorCount"
+if frontType <> "Drawers" and frontType <> "Doors + Drawers" then lock "drawerCount"
+if frontType <> "Doors + Drawers" then lock "drawerRowH"
+
+_prefix = "Base"
+_code = "BC"
+if unitType = "Wall" then
+	_prefix = "Wall"
+	_code = "WC"
+endif
+if unitType = "Tall" then
+	_prefix = "Tall"
+	_code = "TC"
+endif
+
+_front = "open"
+if frontType = "Doors" then
+	_front = str(doorCount, 1, 0) + " door"
+	if doorCount > 1 then _front = _front + "s"
+endif
+if frontType = "Drawers" then
+	_front = str(drawerCount, 1, 0) + " drawer"
+	if drawerCount > 1 then _front = _front + "s"
+endif
+if frontType = "Doors + Drawers" then
+	_front = str(doorCount, 1, 0) + " door"
+	if doorCount > 1 then _front = _front + "s"
+	_front = _front + " + " + str(drawerCount, 1, 0) + " drawer"
+	if drawerCount > 1 then _front = _front + "s"
+endif
+
+_description = _prefix + " " + str(_snapW * 1000, 1, 0) + " " + _front
+_typeCode = _code + "-" + str(_snapW * 1000, 1, 0)
+_size = str(_snapW * 1000, 1, 0) + " x " + str(_carcD * 1000, 1, 0) + " x " + str(_totalH * 1000, 1, 0)
+
+parameters ZZYZX = _totalH,
+	typeCode = _typeCode,
+	description = _description,
+	sizeMM = _size,
+	frontDescription = _front

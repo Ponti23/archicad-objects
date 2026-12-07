@@ -1,0 +1,95 @@
+ui_dialog "AU Cabinet"
+ui_current_page gs_ui_current_page
+ui_page 1
+
+ui_style 0, 1
+ui_outfield "Cabinet", 10, 5, 200, 18
+ui_style 0, 0
+ui_outfield "Type", 10, 30, 150, 18
+ui_infield "unitType", 170, 28, 130, 20
+ui_outfield "Front", 10, 54, 150, 18
+ui_infield "frontType", 170, 52, 130, 20
+if frontType = "Doors" or frontType = "Doors + Drawers" then
+	ui_outfield "Doors", 10, 78, 150, 18
+	ui_infield "doorCount", 170, 76, 130, 20
+endif
+if frontType = "Drawers" or frontType = "Doors + Drawers" then
+	ui_outfield "Drawers", 10, 102, 150, 18
+	ui_infield "drawerCount", 170, 100, 130, 20
+endif
+if frontType = "Doors + Drawers" then
+	ui_outfield "Drawer row height", 10, 126, 150, 18
+	ui_infield "drawerRowH", 170, 124, 130, 20
+endif
+
+ui_outfield "Benchtop", 320, 30, 100, 18
+ui_infield "benchtop", 420, 28, 20, 20
+ui_outfield "Benchtop thickness", 320, 54, 130, 18
+ui_infield "benchThk", 420, 52, 130, 20
+ui_outfield "Benchtop overhang", 320, 78, 130, 18
+ui_infield "benchOverhang", 420, 76, 130, 20
+ui_outfield "Kickboard", 320, 102, 100, 18
+ui_infield "kick", 420, 100, 20, 20
+ui_outfield "Kick height", 320, 126, 130, 18
+ui_infield "kickH", 420, 124, 130, 20
+ui_outfield "Kick setback", 320, 150, 130, 18
+ui_infield "kickDepth", 420, 148, 130, 20
+
+ui_button UI_NEXT, "Sizes", 250, 250, 140, 20
+
+ui_outfield "Handles", 10, 160, 100, 18
+ui_infield "handles", 130, 158, 20, 20
+ui_outfield "Back panel", 10, 182, 100, 18
+ui_infield "backPanel", 130, 180, 20, 20
+ui_outfield "Carcass surface", 10, 204, 130, 18
+ui_infield "carcaseMat", 150, 202, 130, 20
+ui_outfield "Door surface", 10, 226, 130, 18
+ui_infield "doorMat", 150, 224, 130, 20
+ui_outfield "Benchtop surface", 10, 248, 130, 18
+ui_infield "benchMat", 150, 246, 130, 20
+
+ui_page 2
+ui_button UI_PREV, "Cabinet", 10, 5, 140, 20
+ui_button UI_NEXT, "Schedule", 294, 5, 140, 20
+
+ui_outfield "Snap width to module", 158, 7, 150, 18
+ui_infield "widthSnap", 310, 5, 20, 20
+
+ui_outfield "Cabinet size", 10, 32, 150, 18
+ui_outfield "Width", 190, 32, 110, 18
+ui_outfield "Depth", 310, 32, 110, 18
+ui_outfield "Overall", 10, 54, 170, 18
+ui_infield "A", 190, 52, 110, 20
+ui_infield "B", 310, 52, 110, 20
+ui_outfield "Carcass height", 10, 78, 170, 18
+ui_infield "carcassH", 190, 76, 110, 20
+ui_outfield "Overall height (mm)", 10, 102, 170, 18
+ui_outfield str(_totalH * 1000, 8, 1), 190, 102, 110, 18
+ui_outfield "Width module", 10, 126, 170, 18
+ui_infield "widthStep", 190, 124, 110, 20
+ui_outfield "Panel thickness", 10, 150, 170, 18
+ui_infield "carcaseThk", 190, 148, 110, 20
+ui_outfield "Door thickness", 10, 174, 170, 18
+ui_infield "doorThk", 190, 172, 110, 20
+
+ui_outfield "Size (mm)", 10, 202, 170, 18
+ui_outfield sizeMM, 190, 202, 234, 18
+
+ui_page 3
+ui_button UI_PREV, "Sizes", 10, 5, 140, 20
+
+ui_style 0, 1
+ui_outfield "Schedule", 158, 7, 140, 18
+ui_style 0, 0
+ui_outfield "Type code", 10, 32, 110, 18
+ui_outfield typeCode, 122, 32, 120, 18
+ui_outfield "Description", 10, 54, 110, 18
+ui_outfield description, 122, 54, 250, 18
+ui_outfield "Front", 10, 76, 110, 18
+ui_outfield frontDescription, 122, 76, 250, 18
+ui_outfield "Supplier", 10, 100, 110, 18
+ui_infield "supplier", 122, 98, 120, 20
+ui_outfield "Series", 10, 122, 110, 18
+ui_infield "supplierSeries", 122, 120, 120, 20
+ui_outfield "Product code", 10, 144, 110, 18
+ui_infield "productCode", 122, 142, 120, 20

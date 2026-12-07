@@ -1,0 +1,64 @@
+! AU Cabinet 3D. Front faces +y; floor at z = 0.
+pt = carcaseThk
+
+! Kickboard: a recessed plinth at the front.
+if kick then
+	material carcaseMat
+	add 0, _carcD - kickDepth, 0
+	block _carcW, kickDepth, _kickH
+	del 1
+endif
+
+! Carcass: sides, bottom, top and back.
+material carcaseMat
+add 0, 0, _kickH
+block pt, _carcD, _carcH
+add _carcW - pt, 0, 0
+block pt, _carcD, _carcH
+del 2
+add 0, 0, _kickH
+block _carcW, _carcD, pt
+del 1
+add 0, 0, _kickH + _carcH - pt
+block _carcW, _carcD, pt
+del 1
+if backPanel then
+	add 0, 0, _kickH
+	block _carcW, pt, _carcH
+	del 1
+endif
+if frontType = "Open" then
+	add pt, 0, _kickH + _carcH / 2 - pt / 2
+	block _carcW - 2 * pt, _carcD - pt, pt
+	del 1
+endif
+
+! Door and drawer fronts on the front face.
+material doorMat
+for i = 1 to nFront
+	add frontX[i] + gap / 2, _carcD, _kickH + frontY[i]
+	block frontW[i] - gap, doorThk, frontH[i]
+	del 1
+	if handles then gosub "handle"
+next i
+
+! Benchtop overhanging the front and sides.
+if benchtop then
+	material benchMat
+	add -benchOverhang, 0, _kickH + _carcH
+	block _carcW + 2 * benchOverhang, _carcD + benchOverhang, _benchH
+	del 1
+endif
+
+end
+
+"handle":
+	if frontKind[i] = "D" then
+		hy = frontY[i] + frontH[i] - 0.06
+	else
+		hy = frontY[i] + frontH[i] / 2
+	endif
+	add frontX[i] + frontW[i] / 2 - 0.03, _carcD + doorThk, _kickH + hy - 0.01
+	block 0.06, 0.02, 0.02
+	del 1
+return

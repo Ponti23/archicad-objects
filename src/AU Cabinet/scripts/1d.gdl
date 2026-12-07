@@ -1,0 +1,67 @@
+! Master script for the AU Cabinet. Axes: x width, y depth, z height up from the floor.
+! unitType picks the family; frontType picks the front configuration.
+
+_snapW = A
+if widthSnap then
+	_steps = int(A / widthStep + 0.5 + 0.000001)
+	_snapW = max(1, _steps) * widthStep
+endif
+
+_carcW = _snapW
+_carcD = B
+_carcH = carcassH
+_kickH = kickH * kick
+_benchH = benchThk * benchtop
+_totalH = _carcH + _kickH + _benchH
+
+! Front layout. Each front is a door or drawer row of panels.
+gap = 0.002
+dim frontX[], frontY[], frontW[], frontH[], frontKind[]
+nFront = 0
+if frontType = "Doors" then
+	nFront = doorCount
+	_fw = (_carcW - (doorCount - 1) * gap) / doorCount
+	for i = 1 to doorCount
+		frontKind[i] = "D"
+		frontW[i] = _fw
+		frontH[i] = _carcH
+		frontX[i] = (i - 1) * (_fw + gap)
+		frontY[i] = 0
+	next i
+endif
+if frontType = "Drawers" then
+	nFront = drawerCount
+	_fh = (_carcH - (drawerCount - 1) * gap) / drawerCount
+	for i = 1 to drawerCount
+		frontKind[i] = "R"
+		frontW[i] = _carcW
+		frontH[i] = _fh
+		frontX[i] = 0
+		frontY[i] = (i - 1) * (_fh + gap)
+	next i
+endif
+if frontType = "Doors + Drawers" then
+	nFront = doorCount + drawerCount
+	_drw = _carcW / drawerCount
+	_drwH = min(drawerRowH, _carcH - 0.1)
+	_doorH = _carcH - _drwH
+	_doorW = (_carcW - (doorCount - 1) * gap) / doorCount
+	for i = 1 to drawerCount
+		frontKind[i] = "R"
+		frontW[i] = _drw
+		frontH[i] = _drwH
+		frontX[i] = (i - 1) * _drw
+		frontY[i] = _doorH
+	next i
+	for i = 1 to doorCount
+		_idx = drawerCount + i
+		frontKind[_idx] = "D"
+		frontW[_idx] = _doorW
+		frontH[_idx] = _doorH
+		frontX[_idx] = (i - 1) * (_doorW + gap)
+		frontY[_idx] = 0
+	next i
+endif
+
+! Carcass sides offset the door fronts; the visible opening sits behind them.
+_eps = 0.000001

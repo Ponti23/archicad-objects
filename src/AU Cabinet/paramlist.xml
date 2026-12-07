@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ParamSection>
+	<ParamSectHeader>
+		<AutoHotspots>false</AutoHotspots>
+		<StatBits>
+			<STBit_UIDefault/>
+			<STBit_FixSize/>
+		</StatBits>
+		<WDLeftFrame>0</WDLeftFrame>
+		<WDRightFrame>0</WDRightFrame>
+		<WDTopFrame>0</WDTopFrame>
+		<WDBotFrame>0</WDBotFrame>
+		<LayFlags>65535</LayFlags>
+		<WDMirrorThickness>0</WDMirrorThickness>
+		<WDWallInset>0</WDWallInset>
+	</ParamSectHeader>
+	<Parameters SectVersion="27" SectionFlags="0" SubIdent="0">
+		<Length Name="A">
+			<Description><![CDATA["Cabinet width"]]></Description>
+			<Fix/>
+			<Value>0.6</Value>
+		</Length>
+		<Length Name="B">
+			<Description><![CDATA["Cabinet depth"]]></Description>
+			<Fix/>
+			<Value>0.6</Value>
+		</Length>
+		<Length Name="ZZYZX">
+			<Description><![CDATA["Overall height"]]></Description>
+			<Fix/>
+			<Value>0.91</Value>
+		</Length>
+		<String Name="unitType">
+			<Description><![CDATA["Cabinet type"]]></Description>
+			<Fix/>
+			<Flags>
+				<ParFlg_BoldName/>
+			</Flags>
+			<Value><![CDATA["Base"]]></Value>
+		</String>
+		<Length Name="carcassH">
+			<Description><![CDATA["Carcass height"]]></Description>
+			<Fix/>
+			<Value>0.72</Value>
+		</Length>
+		<String Name="frontType">
+			<Description><![CDATA["Front configuration"]]></Description>
+			<Fix/>
+			<Flags>
+				<ParFlg_BoldName/>
+			</Flags>
+			<Value><![CDATA["Doors"]]></Value>
+		</String>
+		<Integer Name="doorCount">
+			<Description><![CDATA["Number of door fronts"]]></Description>
+			<Fix/>
+			<Value>2</Value>
+		</Integer>
+		<Integer Name="drawerCount">
+			<Description><![CDATA["Number of drawers"]]></Description>
+			<Fix/>
+			<Value>2</Value>
+		</Integer>
+		<Length Name="drawerRowH">
+			<Description><![CDATA["Drawer row height (Doors + Drawers)"]]></Description>
+			<Fix/>
+			<Value>0.2</Value>
+		</Length>
+		<Boolean Name="benchtop">
+			<Description><![CDATA["Benchtop"]]></Description>
+			<Fix/>
+			<Value>1</Value>
+		</Boolean>
+		<Length Name="benchThk">
+			<Description><![CDATA["Benchtop thickness"]]></Description>
+			<Fix/>
+			<Value>0.04</Value>
+		</Length>
+		<Length Name="benchOverhang">
+			<Description><![CDATA["Benchtop overhang (front and sides)"]]></Description>
+			<Fix/>
+			<Value>0.02</Value>
+		</Length>
+		<Boolean Name="kick">
+			<Description><![CDATA["Kickboard"]]></Description>
+			<Fix/>
+			<Value>1</Value>
+		</Boolean>
+		<Length Name="kickH">
+			<Description><![CDATA["Kickboard height"]]></Description>
+			<Fix/>
+			<Value>0.15</Value>
+		</Length>
+		<Length Name="kickDepth">
+			<Description><![CDATA["Kickboard setback"]]></Description>
+			<Fix/>
+			<Value>0.06</Value>
+		</Length>
+		<Length Name="carcaseThk">
+			<Description><![CDATA["Panel thickness"]]></Description>
+			<Fix/>
+			<Value>0.016</Value>
+		</Length>
+		<Length Name="doorThk">
+			<Description><![CDATA["Door / drawer front thickness"]]></Description>
+			<Fix/>
+			<Value>0.018</Value>
+		</Length>
+		<Boolean Name="handles">
+			<Description><![CDATA["Handles"]]></Description>
+			<Fix/>
+			<Value>1</Value>
+		</Boolean>
+		<Boolean Name="backPanel">
+			<Description><![CDATA["Back panel"]]></Description>
+			<Fix/>
+			<Value>1</Value>
+		</Boolean>
+		<Boolean Name="widthSnap">
+			<Description><![CDATA["Snap width to module"]]></Description>
+			<Fix/>
+			<Value>1</Value>
+		</Boolean>
+		<Length Name="widthStep">
+			<Description><![CDATA["Width module step"]]></Description>
+			<Fix/>
+			<Value>0.05</Value>
+		</Length>
+		<Material Name="carcaseMat">
+			<Description><![CDATA["Carcass surface"]]></Description>
+			<Fix/>
+			<Value>13</Value>
+		</Material>
+		<Material Name="doorMat">
+			<Description><![CDATA["Door and drawer front surface"]]></Description>
+			<Fix/>
+			<Value>13</Value>
+		</Material>
+		<Material Name="benchMat">
+			<Description><![CDATA["Benchtop surface"]]></Description>
+			<Fix/>
+			<Value>4</Value>
+		</Material>
+		<PenColor Name="penContour">
+			<Description><![CDATA["Plan contour pen"]]></Description>
+			<Fix/>
+			<Value>1</Value>
+		</PenColor>
+		<String Name="typeCode">
+			<Description><![CDATA["Cabinet type code"]]></Description>
+			<Fix/>
+			<Value><![CDATA["BC-600"]]></Value>
+		</String>
+		<String Name="description">
+			<Description><![CDATA["Cabinet description"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Base 600 2 doors"]]></Value>
+		</String>
+		<String Name="sizeMM">
+			<Description><![CDATA["Width x depth x height (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["600 x 600 x 910"]]></Value>
+		</String>
+		<String Name="frontDescription">
+			<Description><![CDATA["Front description"]]></Description>
+			<Fix/>
+			<Value><![CDATA["2 doors"]]></Value>
+		</String>
+		<String Name="supplier">
+			<Description><![CDATA["Supplier"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="supplierSeries">
+			<Description><![CDATA["Supplier series"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="productCode">
+			<Description><![CDATA["Product code"]]></Description>
+			<Fix/>
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<Integer Name="gs_ui_current_page">
+			<Description><![CDATA["Current settings page"]]></Description>
+			<Fix/>
+			<Flags>
+				<ParFlg_Hidden/>
+			</Flags>
+			<Value>1</Value>
+		</Integer>
+	</Parameters>
+</ParamSection>
