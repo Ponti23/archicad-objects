@@ -207,3 +207,7 @@ See [WA Rules for Pools and Spas](https://www.wa.gov.au/government/publications/
 ## AU Stair
 
 Straight, L and U landing stairs and quarter-turn winders. Set riser count, riser, going, clear width, well gap and balustrade side. The stair controls drive the bounding dimensions and total rise. Schedule layout, size, risers, going, 2R+G and review. The numeric warning uses the requested NCC housing ranges. Review the winder walk line, landings and barriers in project context.
+
+## AU Robe
+
+Built-in robes, linen cupboards and open walk-in modules. Standard depth is 600 mm. Select sliding, hinged or open fronts, number of leaves, adjustable shelves and long or double hanging. Turn off Show doors to see the interior. Schedule effective door operation, interior layout and overall size.

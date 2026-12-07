@@ -1,0 +1,52 @@
+resol 24
+
+block _sheet,_depth,_height
+addx _width-_sheet
+block _sheet,_depth,_height
+del 1
+add _sheet,_depth-_sheet,0
+block _innerWidth,_sheet,_height
+del 1
+addx _sheet
+block _innerWidth,_depth-_sheet,_sheet
+addz _height-_sheet
+block _innerWidth,_depth-_sheet,_sheet
+del 2
+if _layout = "Shelf and hanging" then
+    addx _sheet+_shelfW
+    block _sheet,_innerDepth,_height
+    del 1
+endif
+if _layout = "Shelves" or _layout = "Shelf and hanging" then
+    for i = 1 to shelfCount
+        add _sheet,2*_sheet,i*_height/(shelfCount+1)
+        block _shelfW,_innerDepth,_sheet
+        del 1
+    next i
+endif
+if _layout <> "Shelves" then
+    _railX = _sheet
+    if _layout = "Shelf and hanging" then _railX = _sheet*2+_shelfW
+    _railZ = .86*_height
+    gosub "rail"
+    if _layout = "Double hanging" then
+        _railZ = .43*_height
+        gosub "rail"
+    endif
+endif
+if _doors <> "Open" then
+    for i = 0 to doorCount-1
+        _doorY = 0
+        if _doors = "Sliding" then _doorY = (i mod 2)*_sheet
+        add i*_leafW,_doorY,_sheet
+        block _leafW*.99,_sheet,_height-2*_sheet
+        del 1
+    next i
+endif
+end
+"rail":
+add _railX,_depth*.5,_railZ
+roty 90
+cylind _width-_railX-_sheet,min(.012,_depth/10)
+del 2
+return

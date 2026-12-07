@@ -1,0 +1,15 @@
+hotspot2 0, 0
+hotspot2 _width, _depth
+
+rect2 0,0,_width,_depth
+if GLOB_SCALE <= 100 then
+    if _layout = "Shelf and hanging" then line2 _shelfW+_sheet,0,_shelfW+_sheet,_depth
+    if _layout <> "Shelves" then line2 _sheet+_shelfW*(_layout="Shelf and hanging"),_depth*.5,_width-_sheet,_depth*.5
+    for i = 0 to doorCount-1
+        if _doors = "Sliding" then line2 i*_leafW,_sheet*(1+i mod 2),(i+1)*_leafW,_sheet*(1+i mod 2)
+        if _doors = "Hinged" then
+            line2 i*_leafW,0,i*_leafW,-_leafW
+            arc2 i*_leafW,0,_leafW,270,360
+        endif
+    next i
+endif

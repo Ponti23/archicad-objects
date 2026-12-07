@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ParamSection>
+	<ParamSectHeader>
+		<AutoHotspots>false</AutoHotspots>
+		<StatBits>
+			<STBit_UIDefault />
+			<STBit_FixSize />
+		</StatBits>
+		<WDLeftFrame>0</WDLeftFrame>
+		<WDRightFrame>0</WDRightFrame>
+		<WDTopFrame>0</WDTopFrame>
+		<WDBotFrame>0</WDBotFrame>
+		<LayFlags>65535</LayFlags>
+		<WDMirrorThickness>0</WDMirrorThickness>
+		<WDWallInset>0</WDWallInset>
+	</ParamSectHeader>
+	<Parameters SectVersion="27" SectionFlags="0" SubIdent="0">
+		<Length Name="A">
+			<Description><![CDATA["Width"]]></Description>
+			<Fix />
+			<Value>1.8</Value>
+		</Length>
+		<Length Name="B">
+			<Description><![CDATA["Depth"]]></Description>
+			<Fix />
+			<Value>0.6</Value>
+		</Length>
+		<Length Name="ZZYZX">
+			<Description><![CDATA["Height"]]></Description>
+			<Fix />
+			<Value>2.1</Value>
+		</Length>
+		<String Name="elementType">
+			<Description><![CDATA["Type"]]></Description>
+			<Fix />
+			<Value><![CDATA["Built-in robe"]]></Value>
+		</String>
+		<String Name="sizeMode">
+			<Description><![CDATA["Dimensions"]]></Description>
+			<Fix />
+			<Value><![CDATA["Standard"]]></Value>
+		</String>
+		<String Name="typeCode">
+			<Description><![CDATA["Schedule type code"]]></Description>
+			<Fix />
+			<Value><![CDATA["RB-B"]]></Value>
+		</String>
+		<String Name="description">
+			<Description><![CDATA["Schedule type"]]></Description>
+			<Fix />
+			<Value><![CDATA["Built-in robe"]]></Value>
+		</String>
+		<String Name="sizeMM">
+			<Description><![CDATA["Schedule size (mm)"]]></Description>
+			<Fix />
+			<Value><![CDATA["1800 x 600 x 2100"]]></Value>
+		</String>
+		<String Name="notes">
+			<Description><![CDATA["Schedule notes"]]></Description>
+			<Fix />
+			<Value><![CDATA[""]]></Value>
+		</String>
+		<String Name="doorStyle">
+			<Description><![CDATA["Door operation"]]></Description>
+			<Fix />
+			<Value><![CDATA["Sliding"]]></Value>
+		</String>
+		<String Name="interior">
+			<Description><![CDATA["Interior layout"]]></Description>
+			<Fix />
+			<Value><![CDATA["Auto"]]></Value>
+		</String>
+		<Integer Name="shelfCount">
+			<Description><![CDATA["Adjustable shelves"]]></Description>
+			<Fix />
+			<Value>4</Value>
+		</Integer>
+		<Integer Name="doorCount">
+			<Description><![CDATA["Door leaves"]]></Description>
+			<Fix />
+			<Value>2</Value>
+		</Integer>
+		<Boolean Name="showFronts">
+			<Description><![CDATA["Show doors"]]></Description>
+			<Fix />
+			<Value>1</Value>
+		</Boolean>
+		<String Name="doorOperation">
+			<Description><![CDATA["Schedule door operation"]]></Description>
+			<Fix />
+			<Value><![CDATA["Sliding"]]></Value>
+		</String>
+		<String Name="layoutDescription">
+			<Description><![CDATA["Schedule interior"]]></Description>
+			<Fix />
+			<Value><![CDATA["Shelf and hanging"]]></Value>
+		</String>
+	</Parameters>
+</ParamSection>

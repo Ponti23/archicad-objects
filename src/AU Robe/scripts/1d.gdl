@@ -1,0 +1,36 @@
+_width = 1.8
+_depth = 0.6
+_height = 2.1
+_code = "RB-B"
+if elementType = "Linen cupboard" then
+    _width = 0.9
+    _depth = 0.6
+    _height = 2.1
+    _code = "RB-L"
+endif
+if elementType = "Walk-in module" then
+    _width = 1.2
+    _depth = 0.6
+    _height = 2.1
+    _code = "RB-W"
+endif
+if sizeMode = "Custom" then
+    _width = A
+    _depth = B
+    _height = ZZYZX
+endif
+
+_doors = doorStyle
+if _code = "RB-W" or not(showFronts) then _doors = "Open"
+_layout = interior
+if interior = "Auto" then
+    _layout = "Shelf and hanging"
+    if _code = "RB-L" then _layout = "Shelves"
+    if _code = "RB-W" then _layout = "Double hanging"
+endif
+_leafW = _width/doorCount
+_sheet = min(.018,_width/20,_depth/10,_height/20)
+_innerWidth = _width-2*_sheet
+_innerDepth = _depth-3*_sheet
+_shelfW = _innerWidth
+if _layout = "Shelf and hanging" then _shelfW = _innerWidth*.4
