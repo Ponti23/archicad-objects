@@ -1,0 +1,22 @@
+values "profile" "Cove 55", "Cove 75", "Cove 90", "Square set", "Shadow line", "Decorative"
+
+values "A" range [0.1, 20]
+
+lock "coveSize", "description", "typeCode", "sizeMM", "runLengthMM"
+
+_code = "C-C55"
+if profile = "Cove 75" then _code = "C-C75"
+if profile = "Cove 90" then _code = "C-C90"
+if profile = "Square set" then _code = "C-SQS"
+if profile = "Shadow line" then _code = "C-SHL"
+if profile = "Decorative" then _code = "C-DEC"
+
+_desc = profile + " cornice " + str(_len * 1000, 1, 0)
+_size = str(_cove * 1000, 1, 0) + " x " + str(_cove * 1000, 1, 0)
+_run = str(_len * 1000, 1, 0)
+
+parameters coveSize = _cove,
+	description = _desc,
+	typeCode = _code,
+	sizeMM = _size,
+	runLengthMM = _run

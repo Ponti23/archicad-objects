@@ -1,0 +1,10 @@
+! AU Cornice plan. Wall at y=0, projection +y, run along x.
+pen penContour
+
+hotspot2 0, 0
+hotspot2 _len, 0
+
+line2 0, 0, _len, 0
+line2 0, _cove, _len, _cove
+line2 0, 0, 0, _cove
+line2 _len, 0, _len, _cove

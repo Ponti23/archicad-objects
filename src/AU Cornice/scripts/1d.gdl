@@ -1,0 +1,8 @@
+! Master script for the AU Cornice. Axes: x run length, y projection from wall, z drop down the wall.
+_len = A
+_cove = 0.055
+if profile = "Cove 75" then _cove = 0.075
+if profile = "Cove 90" then _cove = 0.09
+if profile = "Decorative" then _cove = 0.09
+if profile = "Square set" then _cove = 0.01
+if profile = "Shadow line" then _cove = 0.03

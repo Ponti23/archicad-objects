@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ParamSection>
+	<ParamSectHeader>
+		<AutoHotspots>false</AutoHotspots>
+		<StatBits>
+			<STBit_UIDefault/>
+			<STBit_FixSize/>
+		</StatBits>
+		<WDLeftFrame>0</WDLeftFrame>
+		<WDRightFrame>0</WDRightFrame>
+		<WDTopFrame>0</WDTopFrame>
+		<WDBotFrame>0</WDBotFrame>
+		<LayFlags>65535</LayFlags>
+		<WDMirrorThickness>0</WDMirrorThickness>
+		<WDWallInset>0</WDWallInset>
+	</ParamSectHeader>
+	<Parameters SectVersion="27" SectionFlags="0" SubIdent="0">
+		<Length Name="A">
+			<Description><![CDATA["Cornice run length"]]></Description>
+			<Fix/>
+			<Value>6.0</Value>
+		</Length>
+		<String Name="profile">
+			<Description><![CDATA["Cornice profile"]]></Description>
+			<Fix/>
+			<Flags>
+				<ParFlg_BoldName/>
+			</Flags>
+			<Value><![CDATA["Cove 75"]]></Value>
+		</String>
+		<Length Name="coveSize">
+			<Description><![CDATA["Cove size (projection and drop)"]]></Description>
+			<Fix/>
+			<Value>0.075</Value>
+		</Length>
+		<Material Name="corniceMat">
+			<Description><![CDATA["Cornice surface"]]></Description>
+			<Fix/>
+			<Value>12</Value>
+		</Material>
+		<PenColor Name="penContour">
+			<Description><![CDATA["Plan contour pen"]]></Description>
+			<Fix/>
+			<Value>1</Value>
+		</PenColor>
+		<String Name="description">
+			<Description><![CDATA["Cornice description"]]></Description>
+			<Fix/>
+			<Value><![CDATA["Cove 75 cornice 6000"]]></Value>
+		</String>
+		<String Name="typeCode">
+			<Description><![CDATA["Cornice type code"]]></Description>
+			<Fix/>
+			<Value><![CDATA["C-C75"]]></Value>
+		</String>
+		<String Name="sizeMM">
+			<Description><![CDATA["Projection x drop (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["75 x 75"]]></Value>
+		</String>
+		<String Name="runLengthMM">
+			<Description><![CDATA["Run length (mm)"]]></Description>
+			<Fix/>
+			<Value><![CDATA["6000"]]></Value>
+		</String>
+		<Integer Name="gs_ui_current_page">
+			<Description><![CDATA["Current settings page"]]></Description>
+			<Fix/>
+			<Flags>
+				<ParFlg_Hidden/>
+			</Flags>
+			<Value>1</Value>
+		</Integer>
+	</Parameters>
+</ParamSection>

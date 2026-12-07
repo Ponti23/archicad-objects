@@ -1,0 +1,27 @@
+ui_dialog "AU Cornice"
+ui_current_page gs_ui_current_page
+ui_page 1
+
+ui_style 0, 1
+ui_outfield "Cornice", 10, 5, 200, 18
+ui_style 0, 0
+ui_outfield "Profile", 10, 30, 150, 18
+ui_infield "profile", 170, 28, 130, 20
+ui_outfield "Run length", 10, 54, 150, 18
+ui_infield "A", 170, 52, 130, 20
+ui_outfield "Cove size (mm)", 10, 78, 150, 18
+ui_outfield str(_cove * 1000, 8, 1), 170, 78, 130, 18
+ui_outfield "Surface", 10, 102, 150, 18
+ui_infield "corniceMat", 170, 100, 130, 20
+
+ui_style 0, 1
+ui_outfield "Schedule", 10, 140, 200, 18
+ui_style 0, 0
+ui_outfield "Description", 10, 164, 110, 18
+ui_outfield description, 122, 164, 250, 18
+ui_outfield "Type code", 10, 186, 110, 18
+ui_outfield typeCode, 122, 186, 120, 18
+ui_outfield "Size (mm)", 10, 208, 110, 18
+ui_outfield sizeMM, 122, 208, 120, 18
+ui_outfield "Run length (mm)", 10, 230, 110, 18
+ui_outfield runLengthMM, 122, 230, 120, 18

@@ -1,0 +1,43 @@
+! AU Cornice 3D. Origin at the wall-ceiling junction; projection +y, drop +z.
+material corniceMat
+add 0, 0, 0
+roty 90
+if profile = "Square set" then gosub "profileSquare"
+if profile = "Shadow line" then gosub "profileShadow"
+if profile = "Cove 55" or profile = "Cove 75" or profile = "Cove 90" or profile = "Decorative" then gosub "profileCove"
+del 2
+end
+
+! Concave quarter-round cove. Local x = -z (drop), local y = projection.
+"profileCove":
+	prism_ 7, _len,
+		0, 0, 15,
+		-_cove, 0, 15,
+		-0.6173 * _cove, 0.0761 * _cove, 15,
+		-0.2929 * _cove, 0.2929 * _cove, 15,
+		-0.0761 * _cove, 0.6173 * _cove, 15,
+		0, _cove, 15,
+		0, 0, -1
+return
+
+! Square-set corner bead.
+"profileSquare":
+	prism_ 5, _len,
+		0, 0, 15,
+		-0.01, 0, 15,
+		-0.01, 0.01, 15,
+		0, 0.01, 15,
+		0, 0, -1
+return
+
+! Shadow-line rebate.
+"profileShadow":
+	prism_ 7, _len,
+		0, 0, 15,
+		-0.03, 0, 15,
+		-0.03, 0.015, 15,
+		-0.015, 0.015, 15,
+		-0.015, 0.03, 15,
+		0, 0.03, 15,
+		0, 0, -1
+return
