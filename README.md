@@ -219,3 +219,7 @@ Towel rail, robe hook, toilet roll holder, mirror, shaving cabinet, straight, an
 ## AU Furniture
 
 Beds in five Australian sizes, two- and three-seat sofas, handed L sofa, dining sets for four, six or eight, desk, armchair and TV unit. Toggle the plan clearance and set its offset. Dining dimensions describe the table. The clearance outline accounts for the chairs.
+
+## AU Vehicle + Parking
+
+B85 and B99 passenger vehicles, ute, bin trolley, parking bay and garage clearance. Use standalone bay and garage envelopes or overlay one on a vehicle. The screening checks use the displayed reference envelopes and flag vehicles that exceed them. Confirm the applicable AS 2890.1 classification, site conditions and obstructions.

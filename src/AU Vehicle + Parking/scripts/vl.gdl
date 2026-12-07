@@ -1,0 +1,18 @@
+values "A" range [0.01, 100]
+values "B" range [0.01, 100]
+values "ZZYZX" range [0.01, 50]
+values "elementType" "B85 car", "B99 car", "Ute", "Bin trolley", "Parking bay", "Garage clearance"
+values "sizeMode" "Standard", "Custom"
+values "envelopeType" "Parking bay", "Garage clearance"
+values "bayLength" range [1, 20]
+values "bayWidth" range [0.5, 15]
+values "bayHeight" range [0.5, 6]
+if sizeMode = "Standard" then lock "A", "B", "ZZYZX"
+lock "typeCode", "description", "sizeMM"
+_size = str(_width * 1000, 1, 0) + " x " + str(_depth * 1000, 1, 0) + " x " + str(_height * 1000, 1, 0)
+parameters A = _width, B = _depth, ZZYZX = _height,
+    typeCode = _code, description = elementType, sizeMM = _size
+lock "parkingReview"
+parameters parkingReview = _review
+lock "envelopeMM"
+parameters envelopeMM = _envelopeSize

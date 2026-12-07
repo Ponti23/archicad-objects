@@ -1,0 +1,29 @@
+hotspot2 0, 0
+hotspot2 _width, _depth
+
+if _overlay then
+    rect2 _bx,_by,_bx+_bayL,_by+_bayW
+    if GLOB_SCALE <= 100 then
+        line2 _bx,_by+_bayW/2,_bx+.45,_by+_bayW/2
+        if _garage then line2 _bx+.1,_by,_bx+.1,_by+_bayW
+        text2 _bx,_by-.15,_review
+    endif
+endif
+if _car then
+    poly2 9,1,0,_depth*.14,_width*.1,0,_width*.9,0,_width,_depth*.14,_width,_depth*.86,_width*.9,_depth,_width*.1,_depth,0,_depth*.86,0,_depth*.14
+    if GLOB_SCALE <= 100 then
+        rect2 _width*.34,_depth*.13,_width*.7,_depth*.87
+        if _code = "VP-U" then rect2 _width*.73,_depth*.12,_width*.94,_depth*.88
+        for i = 1 to 2
+            _x = _width*(.2+.58*(i-1))
+            rect2 _x-.14,-.04,_x+.14,.1
+            rect2 _x-.14,_depth-.1,_x+.14,_depth+.04
+        next i
+    endif
+endif
+if _code = "VP-T" then
+    rect2 0,0,_width,_depth
+    line2 0,_depth*.83,_width,_depth*.83
+    circle2 _width*.14,_depth*.15,_width*.09
+    circle2 _width*.86,_depth*.15,_width*.09
+endif

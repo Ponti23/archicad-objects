@@ -1,0 +1,47 @@
+resol 24
+
+if _overlay then
+    add _bx,_by,0
+    for i = 0 to 1
+        _z = i*_bayH
+        lin_ 0,0,_z,_bayL,0,_z
+        lin_ _bayL,0,_z,_bayL,_bayW,_z
+        lin_ _bayL,_bayW,_z,0,_bayW,_z
+        lin_ 0,_bayW,_z,0,0,_z
+        lin_ i*_bayL,0,0,i*_bayL,0,_bayH
+        lin_ i*_bayL,_bayW,0,i*_bayL,_bayW,_bayH
+    next i
+    del 1
+endif
+if _car then
+    _wheel = min(.36,_height*.23,_width*.15)
+    addz _wheel*.7
+    prism_ 9,_height*.42,0,_depth*.14,15,_width*.1,0,15,_width*.9,0,15,_width,_depth*.14,15,_width,_depth*.86,15,_width*.9,_depth,15,_width*.1,_depth,15,0,_depth*.86,15,0,_depth*.14,-1
+    del 1
+    add _width*.32,_depth*.12,_wheel*.7+_height*.42
+    block _width*.39,_depth*.76,_height*.58-_wheel*.7
+    del 1
+    if _code = "VP-U" then
+        add _width*.74,0,_wheel*.7+_height*.42
+        block _width*.22,_depth*.12,_height*.12
+        addy _depth*.88
+        block _width*.22,_depth*.12,_height*.12
+        del 2
+    endif
+    for i = 0 to 1
+        for j = 0 to 1
+            add _width*(.2+.58*i),j*(_depth-min(.16,_depth*.15)),_wheel
+            rotx -90
+            cylind min(.16,_depth*.15),_wheel
+            del 2
+        next j
+    next i
+endif
+if _code = "VP-T" then
+    addz _height*.12
+    block _width,_depth*.83,_height*.65
+    del 1
+    addy _depth*.85
+    block _width,_depth*.12,_height
+    del 1
+endif

@@ -1,0 +1,73 @@
+_width = 4.91
+_depth = 1.87
+_height = 1.5
+_code = "VP-85"
+if elementType = "B99 car" then
+    _width = 5.2
+    _depth = 1.94
+    _height = 1.6
+    _code = "VP-99"
+endif
+if elementType = "Ute" then
+    _width = 5.35
+    _depth = 1.92
+    _height = 1.85
+    _code = "VP-U"
+endif
+if elementType = "Bin trolley" then
+    _width = 0.75
+    _depth = 0.8
+    _height = 1.1
+    _code = "VP-T"
+endif
+if elementType = "Parking bay" then
+    _width = 5.4
+    _depth = 2.4
+    _height = 2.2
+    _code = "VP-P"
+endif
+if elementType = "Garage clearance" then
+    _width = 6
+    _depth = 3
+    _height = 2.2
+    _code = "VP-G"
+endif
+if sizeMode = "Custom" then
+    _width = A
+    _depth = B
+    _height = ZZYZX
+endif
+
+_isEnvelope = _code = "VP-P" or _code = "VP-G"
+_car = not(_isEnvelope) and _code <> "VP-T"
+_overlay = _isEnvelope or (showBay and _car)
+_garage = _code = "VP-G" or (not(_isEnvelope) and envelopeType = "Garage clearance")
+_bayL = bayLength
+_bayW = bayWidth
+_bayH = bayHeight
+if _isEnvelope then
+    _bayL = _width
+    _bayW = _depth
+    _bayH = _height
+endif
+_minL = 5.4
+_minW = 2.4
+if _garage then
+    _minL = 6
+    _minW = 3
+endif
+_bx = 0
+_by = 0
+if _car then
+    _bx = (_width-_bayL)/2
+    _by = (_depth-_bayW)/2
+endif
+_review = ""
+if _overlay then
+    _review = "REVIEW AS 2890.1 bay classification and obstructions"
+    if _bayL < _minL or _bayW < _minW or _bayH < 2.2 then _review = "CHECK footprint or height against reference envelope"
+    if _car and (_bayL < _width or _bayW < _depth or _bayH < _height) then _review = "CHECK vehicle exceeds envelope"
+endif
+
+_envelopeSize = ""
+if _overlay then _envelopeSize = str(_bayL*1000,1,0)+" x "+str(_bayW*1000,1,0)+" x "+str(_bayH*1000,1,0)
